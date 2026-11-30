@@ -198,19 +198,23 @@ argument gives you access to all required data:</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simulation.agents()</span></code></p></td>
 <td><p>Iterator over all <code class="xref py py-class docutils literal notranslate"><span class="pre">Agent</span></code> objects</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simulation.agent_count()</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simulation.agent_locations()</span></code></p></td>
+<td><p>Ids, positions and region ids of all agents as numpy arrays; faster
+than reading <code class="docutils literal notranslate"><span class="pre">agent.location</span></code> per agent</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simulation.agent_count()</span></code></p></td>
 <td><p>Number of agents currently in the simulation</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simulation.iteration_count()</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simulation.iteration_count()</span></code></p></td>
 <td><p>Current iteration number (starts at 0)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simulation.elapsed_time()</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simulation.elapsed_time()</span></code></p></td>
 <td><p>Elapsed simulation time in seconds</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simulation.delta_time()</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simulation.delta_time()</span></code></p></td>
 <td><p>Time step length in seconds</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simulation.get_geometry()</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simulation.get_geometry()</span></code></p></td>
 <td><p>The simulation geometry; <code class="docutils literal notranslate"><span class="pre">.polygon(region_id=...)</span></code> provides the 2D polygon
 of a region.</p></td>
 </tr>
@@ -278,15 +282,14 @@ of a region.</p></td>
             <span class="k">return</span>
 
         <span class="n">frame</span> <span class="o">=</span> <span class="n">iteration</span> <span class="o">//</span> <span class="bp">self</span><span class="o">.</span><span class="n">_every_nth_frame</span>
-        <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agents</span><span class="p">():</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_csv_writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span>
-                <span class="n">frame</span><span class="p">,</span>
-                <span class="n">agent</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
-                <span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">x</span><span class="p">,</span>
-                <span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">y</span><span class="p">,</span>
-                <span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">z</span><span class="p">,</span>
-                <span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">region_id</span><span class="p">,</span>
-            <span class="p">])</span>
+        <span class="c1"># One call for all agents instead of reading agent.location per agent.</span>
+        <span class="n">ids</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">region_ids</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_locations</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_csv_writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">frame</span><span class="p">,</span> <span class="n">agent_id</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">region_id</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">agent_id</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">),</span> <span class="n">region_id</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
+                <span class="n">ids</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">xyz</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">region_ids</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">every_nth_frame</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_every_nth_frame</span>
@@ -452,7 +455,7 @@ reading the file with h5py:</p>
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-11-27</footer>
+<footer class="report-footer">Last updated 2026-11-30</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="routing.html" rel="prev"><small>Previous</small>Routing</a><a class="book-pagenav-next" href="../pedestrian_models/index.html" rel="next"><small>Next</small>Pedestrian Models</a>
 </nav>

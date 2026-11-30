@@ -2086,14 +2086,16 @@ lie in this region.</p>
 <dt class="sig sig-object py" id="jupedsim.RoundRobinTransition">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">RoundRobinTransition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Source</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><span class="pre">collections.abc.Mapping</span></a><span class="p"><span class="pre">[</span></span><span class="pre">jupedsim.target.RouteTarget</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/jupedsim/route.html#RoundRobinTransition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#jupedsim.RoundRobinTransition" title="Link to this definition">#</a></dt>
 <dd><p>Distributes the agents reaching <code class="docutils literal notranslate"><span class="pre">source</span></code> over targets by weight.</p>
-<p>The agents deciding here go to the targets in turn, as many in a row to each as
-its weight says: with weights <code class="docutils literal notranslate"><span class="pre">{a:</span> <span class="pre">2,</span> <span class="pre">b:</span> <span class="pre">1}</span></code> the sequence is a, a, b, a, a, b,
-… The sequence is counted per route and source.</p>
+<p>The targets take turns in proportion to their weights, mixed as evenly as
+possible: with weights <code class="docutils literal notranslate"><span class="pre">{a:</span> <span class="pre">2,</span> <span class="pre">b:</span> <span class="pre">1}</span></code> the sequence is a, b, a, a, b, a,
+… Only the ratio matters, <code class="docutils literal notranslate"><span class="pre">{a:</span> <span class="pre">60,</span> <span class="pre">b:</span> <span class="pre">40}</span></code> gives the same sequence as
+<code class="docutils literal notranslate"><span class="pre">{a:</span> <span class="pre">3,</span> <span class="pre">b:</span> <span class="pre">2}</span></code>. The sequence is counted per route and source.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>source</strong> – The target the transition leaves, or <a class="reference internal" href="#jupedsim.AGENT_LOCATION" title="jupedsim.AGENT_LOCATION"><code class="xref py py-data docutils literal notranslate"><span class="pre">AGENT_LOCATION</span></code></a>.</p></li>
-<li><p><strong>weights</strong> – Positive integer weight of every target that can follow.</p></li>
+<li><p><strong>weights</strong> – Integer weight from 1 to 1000000000 of every target that can
+follow.</p></li>
 </ul>
 </dd>
 </dl>
@@ -2298,6 +2300,31 @@ access and stays valid across <a class="reference internal" href="#jupedsim.Simu
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Number of agents in the simulation.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="jupedsim.Simulation.agent_locations">
+<span class="sig-name descname"><span class="pre">agent_locations</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><span class="pre">numpy.typing.NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.uint64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">numpy.typing.NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">numpy.typing.NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.uint64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/jupedsim/simulation.html#Simulation.agent_locations"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#jupedsim.Simulation.agent_locations" title="Link to this definition">#</a></dt>
+<dd><p>Ids, positions and region ids of all agents as numpy arrays.</p>
+<p>Reads all agents in one call, which is much faster than reading
+<code class="docutils literal notranslate"><span class="pre">agent.location</span></code> for each agent from <a class="reference internal" href="#jupedsim.Simulation.agents" title="jupedsim.Simulation.agents"><code class="xref py py-func docutils literal notranslate"><span class="pre">agents()</span></code></a>, for example in
+trajectory writers or plotting loops. The arrays are a copy taken when
+this method is called, in ascending agent id order; they do not change
+when the simulation advances.</p>
+<div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">ids</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">region_ids</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">agent_locations</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">xyz</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">xyz</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the agent ids with shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code>, the
+positions <code class="docutils literal notranslate"><span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">z</span></code> with shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> and the region ids with
+shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(ids,</span> <span class="pre">xyz,</span> <span class="pre">region_ids)</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -3604,7 +3631,7 @@ a target, and no transition can lead to it.</p>
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-11-27</footer>
+<footer class="report-footer">Last updated 2026-11-30</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../../disclaimer.html" rel="prev"><small>Previous</small>Disclaimer</a><a class="book-pagenav-next" href="../../citation/citation.html" rel="next"><small>Next</small>Cite JuPedSim</a>
 </nav>
@@ -3856,6 +3883,7 @@ a target, and no transition can lead to it.</p>
 <li><a class="reference internal" href="#jupedsim.Simulation.add_target"><code class="docutils literal notranslate"><span class="pre">Simulation.add_target()</span></code></a></li>
 <li><a class="reference internal" href="#jupedsim.Simulation.agent"><code class="docutils literal notranslate"><span class="pre">Simulation.agent()</span></code></a></li>
 <li><a class="reference internal" href="#jupedsim.Simulation.agent_count"><code class="docutils literal notranslate"><span class="pre">Simulation.agent_count()</span></code></a></li>
+<li><a class="reference internal" href="#jupedsim.Simulation.agent_locations"><code class="docutils literal notranslate"><span class="pre">Simulation.agent_locations()</span></code></a></li>
 <li><a class="reference internal" href="#jupedsim.Simulation.agents"><code class="docutils literal notranslate"><span class="pre">Simulation.agents()</span></code></a></li>
 <li><a class="reference internal" href="#jupedsim.Simulation.agents_in_polygon"><code class="docutils literal notranslate"><span class="pre">Simulation.agents_in_polygon()</span></code></a></li>
 <li><a class="reference internal" href="#jupedsim.Simulation.agents_in_range"><code class="docutils literal notranslate"><span class="pre">Simulation.agents_in_range()</span></code></a></li>

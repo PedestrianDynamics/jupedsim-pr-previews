@@ -122,6 +122,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Self</span><span class="p">,</span> <span class="n">TypeVar</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
 
@@ -850,6 +851,34 @@
         <span class="k">return</span> <span class="p">(</span><span class="n">agent</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">handles</span> <span class="k">if</span> <span class="nb">filter</span><span class="p">(</span><span class="n">agent</span><span class="p">))</span></div>
 
 
+<div class="viewcode-block" id="Simulation.agent_locations">
+<a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.Simulation.agent_locations">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">agent_locations</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span>
+        <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">],</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">]</span>
+    <span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Ids, positions and region ids of all agents as numpy arrays.</span>
+
+<span class="sd">        Reads all agents in one call, which is much faster than reading</span>
+<span class="sd">        ``agent.location`` for each agent from :func:`agents`, for example in</span>
+<span class="sd">        trajectory writers or plotting loops. The arrays are a copy taken when</span>
+<span class="sd">        this method is called, in ascending agent id order; they do not change</span>
+<span class="sd">        when the simulation advances.</span>
+
+<span class="sd">        .. code:: python</span>
+
+<span class="sd">            ids, xyz, region_ids = sim.agent_locations()</span>
+<span class="sd">            plt.scatter(xyz[:, 0], xyz[:, 1])</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ``(ids, xyz, region_ids)``: the agent ids with shape ``(n,)``, the</span>
+<span class="sd">            positions ``x, y, z`` with shape ``(n, 3)`` and the region ids with</span>
+<span class="sd">            shape ``(n,)``.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">agent_locations</span><span class="p">()</span></div>
+
+
 <div class="viewcode-block" id="Simulation.agent">
 <a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.Simulation.agent">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">agent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Agent</span><span class="p">:</span>
@@ -1051,7 +1080,7 @@
 
 </pre></div>
 </div>
-<footer class="report-footer">Last updated 2026-11-27</footer>
+<footer class="report-footer">Last updated 2026-11-30</footer>
 </article>
 </div>
 </main><footer class="site-footer"><div class="site-footer-inner">
