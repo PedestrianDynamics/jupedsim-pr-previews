@@ -89,7 +89,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html#download">Download</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Journeys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html#download">Download</a></li>
@@ -1162,7 +1162,7 @@ iteration.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="jupedsim.FloorfieldOptions">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">FloorfieldOptions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wall_influence_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#jupedsim.FloorfieldOptions" title="Link to this definition">#</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">FloorfieldOptions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wall_influence_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.3</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#jupedsim.FloorfieldOptions" title="Link to this definition">#</a></dt>
 <dd><p>Parameters of the floor fields used to route agents to their stage areas.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -2086,14 +2086,16 @@ lie in this region.</p>
 <dt class="sig sig-object py" id="jupedsim.RoundRobinTransition">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">RoundRobinTransition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Source</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><span class="pre">collections.abc.Mapping</span></a><span class="p"><span class="pre">[</span></span><span class="pre">jupedsim.target.RouteTarget</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/jupedsim/route.html#RoundRobinTransition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#jupedsim.RoundRobinTransition" title="Link to this definition">#</a></dt>
 <dd><p>Distributes the agents reaching <code class="docutils literal notranslate"><span class="pre">source</span></code> over targets by weight.</p>
-<p>The agents deciding here go to the targets in turn, as many in a row to each as
-its weight says: with weights <code class="docutils literal notranslate"><span class="pre">{a:</span> <span class="pre">2,</span> <span class="pre">b:</span> <span class="pre">1}</span></code> the sequence is a, a, b, a, a, b,
-… The sequence is counted per route and source.</p>
+<p>The targets take turns in proportion to their weights, mixed as evenly as
+possible: with weights <code class="docutils literal notranslate"><span class="pre">{a:</span> <span class="pre">2,</span> <span class="pre">b:</span> <span class="pre">1}</span></code> the sequence is a, b, a, a, b, a,
+… Only the ratio matters, <code class="docutils literal notranslate"><span class="pre">{a:</span> <span class="pre">60,</span> <span class="pre">b:</span> <span class="pre">40}</span></code> gives the same sequence as
+<code class="docutils literal notranslate"><span class="pre">{a:</span> <span class="pre">3,</span> <span class="pre">b:</span> <span class="pre">2}</span></code>. The sequence is counted per route and source.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>source</strong> – The target the transition leaves, or <a class="reference internal" href="#jupedsim.AGENT_LOCATION" title="jupedsim.AGENT_LOCATION"><code class="xref py py-data docutils literal notranslate"><span class="pre">AGENT_LOCATION</span></code></a>.</p></li>
-<li><p><strong>weights</strong> – Positive integer weight of every target that can follow.</p></li>
+<li><p><strong>weights</strong> – Integer weight from 1 to 1000000000 of every target that can
+follow.</p></li>
 </ul>
 </dd>
 </dl>
@@ -3604,7 +3606,7 @@ a target, and no transition can lead to it.</p>
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-11-27</footer>
+<footer class="report-footer">Last updated 2026-11-30</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../../disclaimer.html" rel="prev"><small>Previous</small>Disclaimer</a><a class="book-pagenav-next" href="../../citation/citation.html" rel="next"><small>Next</small>Cite JuPedSim</a>
 </nav>

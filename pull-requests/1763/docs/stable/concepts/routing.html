@@ -91,7 +91,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html#download">Download</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Journeys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Routes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html#download">Download</a></li>
@@ -266,10 +266,12 @@ Otherwise the agents will be removed from the simulation when they reach the exi
 <section id="round-robin-transition">
 <h4>Round-robin transition<a class="headerlink" href="#round-robin-transition" title="Link to this heading">#</a></h4>
 <p>It is also possible to model a decision making process and split the agents at a target, with a round-robin transition.
-Here, the agents will proceed in a weighted round-robin manner.
-E.g., when defining a round-robin transition with three outgoing targets and the corresponding weights 10, 5, 1, the first 10 agents to make a choice will continue with the first given target.
-The next 5 with the second one, and the next agent will continue with the third target.</p>
-<p>After this, the cycle restarts with the first target.</p>
+The agents choosing here are split over the targets in proportion to their weights.
+The targets alternate as evenly as the weights allow.
+E.g., with two outgoing targets and the weights 3 and 2, out of every 5 agents 3 continue with the first target and 2 with the second, in the order first, second, first, second, first.
+After this, the cycle repeats.</p>
+<p>Only the ratio of the weights matters: 60 and 40 give the same split as 3 and 2.
+Weights are integers from 1 to 1000000000; for a 40 % / 60 % split use 2 and 3 (or 40 and 60).</p>
 <figure class="align-center">
 <a class="reference internal image-reference" href="../_images/round_robin.svg"><img alt="../_images/round_robin.svg" src="../_images/round_robin.svg" style="width: 40%;" />
 </a>
@@ -278,9 +280,8 @@ The next 5 with the second one, and the next agent will continue with the third 
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">jps</span><span class="o">.</span><span class="n">RoundRobinTransition</span><span class="p">(</span>
     <span class="n">start</span><span class="p">,</span>
     <span class="p">{</span>
-        <span class="n">first_candidate</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
-        <span class="n">second_candidate</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
-        <span class="n">third_candidate</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">first_candidate</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="n">second_candidate</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
     <span class="p">},</span>
 <span class="p">)</span>
 </pre></div>
@@ -361,7 +362,7 @@ To determine it, <em>JuPedSim</em> triangulates the geometry and computes the pa
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-11-27</footer>
+<footer class="report-footer">Last updated 2026-11-30</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="geometry.html" rel="prev"><small>Previous</small>Geometry</a><a class="book-pagenav-next" href="custom_serialization.html" rel="next"><small>Next</small>Custom Serialization</a>
 </nav>
