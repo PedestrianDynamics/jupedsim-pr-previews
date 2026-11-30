@@ -89,7 +89,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html#download">Download</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Journeys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Routes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html#download">Download</a></li>
@@ -181,20 +181,65 @@ log level are recorded.</p>
 </section>
 <section id="built-in-timer-keys">
 <h3>Built-in timer keys<a class="headerlink" href="#built-in-timer-keys" title="Link to this heading">#</a></h3>
-<p>The C++ core automatically times these regions during every call to
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">iterate()</span></code>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;Total</span> <span class="pre">Simulation</span> <span class="pre">Time&quot;</span></code> — running total since the simulation was created</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;Total</span> <span class="pre">Iteration&quot;</span></code> — cumulative time spent inside <code class="docutils literal notranslate"><span class="pre">iterate()</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;Agent</span> <span class="pre">Removal</span> <span class="pre">System&quot;</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;Neighborhood</span> <span class="pre">Search&quot;</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;Stage</span> <span class="pre">System&quot;</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;Strategical</span> <span class="pre">Decision</span> <span class="pre">System&quot;</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;Tactical</span> <span class="pre">Decision</span> <span class="pre">System&quot;</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;Operational</span> <span class="pre">Decision</span> <span class="pre">System&quot;</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;Add</span> <span class="pre">Agent&quot;</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;Add</span> <span class="pre">Journey&quot;</span></code></p></li>
-</ul>
+<p>The simulation records these timers if their level is at most the timer log level:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Level</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Recorded in</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>always</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Total</span> <span class="pre">Simulation</span> <span class="pre">Time&quot;</span></code></p></td>
+<td><p>(total time since creation of the simulation)</p></td>
+</tr>
+<tr class="row-odd"><td><p>General</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Total</span> <span class="pre">Iteration&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">iterate()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>General</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Strategical</span> <span class="pre">Decision</span> <span class="pre">System&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">iterate()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>General</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Tactical</span> <span class="pre">Decision</span> <span class="pre">System&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">iterate()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>General</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Operational</span> <span class="pre">Decision</span> <span class="pre">System&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">iterate()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Detailed</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Agent</span> <span class="pre">Removal</span> <span class="pre">System&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">iterate()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Detailed</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Neighborhood</span> <span class="pre">Search&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">iterate()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Detailed</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Add</span> <span class="pre">Target&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_target()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Detailed</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Add</span> <span class="pre">Route&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_route()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Detailed</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Add</span> <span class="pre">Agent&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_agent()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Debug</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Agents</span> <span class="pre">in</span> <span class="pre">Range&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">agents_in_range()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Debug</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Agents</span> <span class="pre">in</span> <span class="pre">Polygon&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">agents_in_polygon()</span></code></p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="python-timer-api">
 <h3>Python timer API<a class="headerlink" href="#python-timer-api" title="Link to this heading">#</a></h3>
@@ -283,7 +328,6 @@ Entries below 0.01 % of total time are suppressed:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">JuPedSim</span> <span class="n">Timings</span><span class="p">:</span>
 <span class="o">-----------------------------------------------------</span>
 <span class="n">Total</span> <span class="n">Iteration</span>               <span class="o">|</span>    <span class="mf">12.34</span> <span class="n">s</span> <span class="p">(</span><span class="mf">98.72</span><span class="o">%</span><span class="p">)</span>
-<span class="n">Neighborhood</span> <span class="n">Search</span>           <span class="o">|</span>     <span class="mf">3.21</span> <span class="n">s</span> <span class="p">(</span><span class="mf">25.69</span><span class="o">%</span><span class="p">)</span>
 <span class="n">Operational</span> <span class="n">Decision</span> <span class="n">System</span>   <span class="o">|</span>     <span class="mf">8.10</span> <span class="n">s</span> <span class="p">(</span><span class="mf">64.82</span><span class="o">%</span><span class="p">)</span>
 <span class="n">Strategical</span> <span class="n">Decision</span> <span class="n">System</span>   <span class="o">|</span>     <span class="mf">0.02</span> <span class="n">s</span> <span class="p">(</span> <span class="mf">0.16</span><span class="o">%</span><span class="p">)</span>
 <span class="o">-----------------------------------------------------</span>

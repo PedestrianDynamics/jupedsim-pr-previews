@@ -83,7 +83,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html#download">Download</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Journeys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html#download">Download</a></li>
@@ -122,7 +122,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.pyjupedsim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Location</span><span class="p">,</span> <span class="n">_CustomModelState</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.pyjupedsim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Location</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.route</span><span class="w"> </span><span class="kn">import</span> <span class="n">Route</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.target</span><span class="w"> </span><span class="kn">import</span> <span class="n">RouteTarget</span>
 
@@ -288,14 +288,12 @@
 <span class="sd">        returns the user supplied state object.</span>
 <span class="sd">        """</span>
         <span class="n">sim</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_simulation</span>
-        <span class="c1"># Built-in model states need no read here; a missing agent still</span>
-        <span class="c1"># raises from the lookup below.</span>
-        <span class="k">if</span> <span class="n">sim</span><span class="o">.</span><span class="n">_default_state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">sim</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">has_agent</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_id</span><span class="p">):</span>
-            <span class="k">return</span> <span class="n">_ModelStateHandle</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_id</span><span class="p">)</span>
-        <span class="n">raw_state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve</span><span class="p">()</span><span class="o">.</span><span class="n">state</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_state</span><span class="p">,</span> <span class="n">_CustomModelState</span><span class="p">):</span>
-            <span class="k">return</span> <span class="n">raw_state</span><span class="o">.</span><span class="n">model</span>
-        <span class="k">return</span> <span class="n">_ModelStateHandle</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_simulation</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sim</span><span class="o">.</span><span class="n">_uses_custom_model</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve</span><span class="p">()</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">model</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">sim</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">has_agent</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_id</span><span class="p">):</span>
+            <span class="c1"># Raises the same error as for custom models.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_resolve</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">_ModelStateHandle</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_id</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Agent.reroute">
 <a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.Agent.reroute">[docs]</a>

@@ -83,7 +83,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html#download">Download</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Journeys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html#download">Download</a></li>
@@ -430,7 +430,7 @@
             <span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_frame_idx</span> <span class="o">=</span> <span class="mi">0</span>
 
-        <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">agents</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agents</span><span class="p">():</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_records_written</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="n">loc</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">location</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_trajectory_buffer</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_record_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
