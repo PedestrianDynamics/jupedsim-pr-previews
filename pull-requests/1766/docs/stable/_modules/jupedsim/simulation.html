@@ -83,7 +83,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html#download">Download</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Journeys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html#download">Download</a></li>
@@ -119,7 +119,7 @@
 <span></span><span class="c1"># SPDX-License-Identifier: LGPL-3.0-or-later</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">types</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Self</span><span class="p">,</span> <span class="n">TypeVar</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -820,9 +820,7 @@
 
 <div class="viewcode-block" id="Simulation.agents">
 <a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.Simulation.agents">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">agents</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="nb">filter</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Agent</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Agent</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">agents</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Agent</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Agents in the simulation.</span>
 
 <span class="sd">        The set of agents is snapshot when this method is called; agents added or removed afterwards</span>
@@ -830,25 +828,19 @@
 
 <span class="sd">        .. code:: python</span>
 
-<span class="sd">            for agent in sim.agents(</span>
-<span class="sd">                filter=lambda a: a.route == route_c and a.current_target == wp2</span>
+<span class="sd">            # Reroute a subset of agents using filter().</span>
+<span class="sd">            for agent in filter(</span>
+<span class="sd">                lambda a: a.route == route_c and a.current_target == wp2,</span>
+<span class="sd">                sim.agents(),</span>
 <span class="sd">            ):</span>
 <span class="sd">                agent.reroute(first_target=wp3)</span>
 
-<span class="sd">        Args:</span>
-<span class="sd">            filter: Selects the agents for which it returns ``True``; all agents if not</span>
-<span class="sd">                given.</span>
-
 <span class="sd">        Returns:</span>
-<span class="sd">            Iterator over handles to the agents. The handles resolve the agent on every</span>
-<span class="sd">            attribute access and stay valid across :func:`iterate` as long as the agent</span>
+<span class="sd">            Iterator over handles to all agents in the simulation. The handles resolve the agent on</span>
+<span class="sd">            every attribute access and stay valid across :func:`iterate` as long as the agent</span>
 <span class="sd">            exists.</span>
 <span class="sd">        """</span>
-        <span class="n">ids</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">agent_ids</span><span class="p">()</span>
-        <span class="n">handles</span> <span class="o">=</span> <span class="p">(</span><span class="n">Agent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">agent_id</span><span class="p">)</span> <span class="k">for</span> <span class="n">agent_id</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">filter</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">handles</span>
-        <span class="k">return</span> <span class="p">(</span><span class="n">agent</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">handles</span> <span class="k">if</span> <span class="nb">filter</span><span class="p">(</span><span class="n">agent</span><span class="p">))</span></div>
+        <span class="k">return</span> <span class="p">(</span><span class="n">Agent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">agent_id</span><span class="p">)</span> <span class="k">for</span> <span class="n">agent_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">agent_ids</span><span class="p">())</span></div>
 
 
 <div class="viewcode-block" id="Simulation.agent_locations">
@@ -863,8 +855,9 @@
 <span class="sd">        Reads all agents in one call, which is much faster than reading</span>
 <span class="sd">        ``agent.location`` for each agent from :func:`agents`, for example in</span>
 <span class="sd">        trajectory writers or plotting loops. The arrays are a copy taken when</span>
-<span class="sd">        this method is called, in ascending agent id order; they do not change</span>
-<span class="sd">        when the simulation advances.</span>
+<span class="sd">        this method is called; they do not change when the simulation advances.</span>
+<span class="sd">        Row ``i`` of all three arrays belongs to the same agent; the order of</span>
+<span class="sd">        the agents is unspecified.</span>
 
 <span class="sd">        .. code:: python</span>
 
