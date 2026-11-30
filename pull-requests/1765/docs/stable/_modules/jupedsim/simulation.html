@@ -825,12 +825,21 @@
 <span class="sd">        The set of agents is snapshot when this method is called; agents added or removed afterwards</span>
 <span class="sd">        are not reflected by the returned iterator.</span>
 
+<span class="sd">        .. code:: python</span>
+
+<span class="sd">            # Reroute a subset of agents using filter().</span>
+<span class="sd">            for agent in filter(</span>
+<span class="sd">                lambda a: a.route == route_c and a.current_target == wp2,</span>
+<span class="sd">                sim.agents(),</span>
+<span class="sd">            ):</span>
+<span class="sd">                agent.reroute(first_target=wp3)</span>
+
 <span class="sd">        Returns:</span>
 <span class="sd">            Iterator over handles to all agents in the simulation. The handles resolve the agent on</span>
 <span class="sd">            every attribute access and stay valid across :func:`iterate` as long as the agent</span>
 <span class="sd">            exists.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="nb">iter</span><span class="p">(</span><span class="n">Agent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">agent_id</span><span class="p">)</span> <span class="k">for</span> <span class="n">agent_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">agent_ids</span><span class="p">())</span></div>
+        <span class="k">return</span> <span class="p">(</span><span class="n">Agent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">agent_id</span><span class="p">)</span> <span class="k">for</span> <span class="n">agent_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">agent_ids</span><span class="p">())</span></div>
 
 
 <div class="viewcode-block" id="Simulation.agent">
@@ -1034,7 +1043,7 @@
 
 </pre></div>
 </div>
-<footer class="report-footer">Last updated 2026-11-27</footer>
+<footer class="report-footer">Last updated 2026-11-30</footer>
 </article>
 </div>
 </main><footer class="site-footer"><div class="site-footer-inner">
