@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
+    <title>Routing &#8212; JuPedSim  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupedsim-style.css?v=df79899f" />
+    <link rel="stylesheet" type="text/css" href="../_static/chroma-dark.css?v=9526b014" />
+    <link rel="stylesheet" type="text/css" href="../_static/book.css?v=7f8b60bd" />
+    <link rel="stylesheet" type="text/css" href="../_static/site.css?v=34df8e08" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx.css?v=164699b4" />
+    <script src="../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../_static/theme.js?v=07cb4702"></script>
+    <script defer="defer" src="../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/concepts/routing.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Custom Serialization" href="custom_serialization.html" />
+    <link rel="prev" title="Geometry" href="geometry.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1778/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1778/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1778/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1778/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1778/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1778/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1778/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1778/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1778/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1778/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1778/docs/versions.json" data-match="v2.0.0" data-page="concepts/routing.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Concepts</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="geometry.html">Geometry</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_serialization.html">Custom Serialization</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../pedestrian_models/index.html">Pedestrian Models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pedestrian_models/motivation_collision_free_speed_model.html">MotivationCollisionFreeSpeedModel (Rotational Steering)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pedestrian_models/warp_driver_model.html">WarpDriver Model</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Notebooks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/getting_started.html">Getting started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html">Movement around Corners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html#download">Download</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html#download">Download</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html#download">Download</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html#download">Download</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/motivation.html">Modelling Motivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/motivation.html#download">Download</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html#download">Download</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/single-file.html">Simulating Single-File Movement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/single-file.html#download">Download</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation/citation.html">Cite JuPedSim</a></li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Routing">
+<header class="report-header">
+<p class="report-kicker">Docs</p>
+<h1 class="report-title">Routing</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<section class="tex2jax_ignore mathjax_ignore" id="routing">
+<h1>Routing<a class="headerlink" href="#routing" title="Link to this heading">#</a></h1>
+<p>Routing in pedestrian dynamics simulations refers to the process of
+determining how individuals navigate through a physical environment, such as
+a street, building, or public space. In <em>JuPedSim</em> this consists of two
+fundamental parts:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#route-planning">Route planning</a>: the decision-making process of the
+agents on their route through the simulation. The route determines the
+target of an agent. Decisions may depend on conditions, so agents on the
+same route may take different ways.</p></li>
+<li><p><a class="reference internal" href="#way-finding">Way finding</a>: how an agent gets to its current target
+through the layout of the walkable area.</p></li>
+</ul>
+<p>All code on this page runs as shown, and every plot is drawn from the
+simulation the code above it builds. The examples share one walkable area, a
+20 m by 10 m room with a pillar in the middle, and the start positions of the
+agents. Expand the next cell to see how they are made.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">collections</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.notebook_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_simulation</span>
+
+<span class="n">geo_builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+<span class="n">region</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">7</span><span class="p">)),</span>
+    <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">geometry</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+
+<span class="n">start_positions</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">distribute_by_number</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mf">9.5</span><span class="p">),</span>
+    <span class="n">number_of_agents</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+    <span class="n">distance_to_agents</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
+    <span class="n">distance_to_polygon</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<section id="route-planning">
+<h2>Route planning<a class="headerlink" href="#route-planning" title="Link to this heading">#</a></h2>
+<p>For complex scenarios, in which agents move through several targets on their
+way, you define routes. A route is a network of:</p>
+<ul class="simple">
+<li><p>targets as nodes (see <a class="reference internal" href="#targets">Targets</a>),</p></li>
+<li><p>directed connections between these targets as edges, indicating the next
+target (so called <a class="reference internal" href="#transitions">Transitions</a>).</p></li>
+</ul>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/route-planning.svg"><img alt="A graphical representation of a directed graph." src="../_images/route-planning.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The routing network of a more complex simulation. Each circle is a target,
+each arrow a transition.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<section id="targets">
+<h3>Targets<a class="headerlink" href="#targets" title="Link to this heading">#</a></h3>
+<p>A target is an area that the agent aims to reach. A target counts as reached
+when the agent stands in it; the agent then continues to the next target.</p>
+<p>A target consists of one or more areas, each given together with the region
+of the walkable area it lies in. The region is the handle
+<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.GeometryBuilder.add_region" title="jupedsim.GeometryBuilder.add_region"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_region()</span></code></a> returned for it, see
+<a class="reference internal" href="geometry.html"><span class="doc">Geometry</span></a>. Every area has to overlap its region.</p>
+<section id="waypoint">
+<h4>Waypoint<a class="headerlink" href="#waypoint" title="Link to this heading">#</a></h4>
+<p>The most fundamental kind of target is a <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Waypoint" title="jupedsim.Waypoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">Waypoint</span></code></a>. An
+agent reaches it once it stands in its area. A circular waypoint around
+<code class="docutils literal notranslate"><span class="pre">(4,</span> <span class="pre">8)</span></code> with a radius of 1 m:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">)</span>
+<span class="n">waypoint</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+    <span class="n">jps</span><span class="o">.</span><span class="n">Waypoint</span><span class="p">([(</span><span class="n">jps</span><span class="o">.</span><span class="n">circle_to_polygon</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">radius</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">region</span><span class="p">)]),</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"waypoint"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exit">
+<h4>Exit<a class="headerlink" href="#exit" title="Link to this heading">#</a></h4>
+<p>An <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Exit" title="jupedsim.Exit"><code class="xref py py-class docutils literal notranslate"><span class="pre">Exit</span></code></a> is an area where agents leave the simulation:
+they are marked for removal on arrival, and removed at the beginning of the
+next iteration. The agents head for the part of the exit area they reach
+soonest, which need not be its centre. An area can be a shapely polygon or a
+list of points:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">exit_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+    <span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">19.5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">region</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"exit"</span>
+<span class="p">)</span>
+<span class="n">plot_simulation</span><span class="p">(</span><span class="n">simulation</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/bb7d3ae001725f16e4f996904213d6fadb31e64763b413db1ae4defa06720c58.png" src="../_images/bb7d3ae001725f16e4f996904213d6fadb31e64763b413db1ae4defa06720c58.png" />
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When adding exits close to the boundary of the walkable area, make sure that
+there is enough room for the agents to enter the exit area. Otherwise they
+cannot reach the exit at all.</p>
+</div>
+</section>
+</section>
+<section id="routes">
+<h3>Routes<a class="headerlink" href="#routes" title="Link to this heading">#</a></h3>
+<p>A route connects the targets. An agent continues along the transitions of
+its route each time it reaches its current target:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">waypoint</span><span class="p">),</span>
+        <span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">waypoint</span><span class="p">,</span> <span class="n">exit_</span><span class="p">),</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">start_positions</span><span class="p">:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="o">*</span><span class="n">position</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">route</span><span class="p">)</span>
+<span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+<span class="n">plot_simulation</span><span class="p">(</span><span class="n">simulation</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/1c8a16e36c885c22af78cb7f33530dfc34089e4898e74989f5a8beb09639f04b.png" src="../_images/1c8a16e36c885c22af78cb7f33530dfc34089e4898e74989f5a8beb09639f04b.png" />
+</div>
+</div>
+<p>After 10 s, the agents have passed the waypoint and walk to the exit.</p>
+</section>
+<section id="transitions">
+<h3>Transitions<a class="headerlink" href="#transitions" title="Link to this heading">#</a></h3>
+<p>A transition specifies which target an agent heads for after reaching its
+current one. The transition from <code class="docutils literal notranslate"><span class="pre">jps.AGENT_LOCATION</span></code> decides which target an
+agent that joins the route heads for first. <em>JuPedSim</em> offers different types
+of transitions to model decision making.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Put exits only at the end of a route. Agents leave the simulation when they
+reach an exit and do not advance to a next target.</p>
+</div>
+<section id="fixed-transition">
+<h4>Fixed transition<a class="headerlink" href="#fixed-transition" title="Link to this heading">#</a></h4>
+<p>The agent proceeds with one specific next target, as in the route above.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/fixed.svg"><img alt="../_images/fixed.svg" src="../_images/fixed.svg" style="width: 40%;" />
+</a>
+</figure>
+</section>
+<section id="round-robin-transition">
+<h4>Round-robin transition<a class="headerlink" href="#round-robin-transition" title="Link to this heading">#</a></h4>
+<p>A round-robin transition splits the agents over several targets in
+proportion to their weights. The targets alternate as evenly as the weights
+allow: with the weights 3, 2 and 1, out of every 6 agents 3 continue with
+the first target, 2 with the second and 1 with the third, in the order
+first, second, first, third, second, first. After this, the cycle repeats.</p>
+<p>Only the ratio of the weights matters: 60 and 40 give the same split as 3
+and 2. Weights are integers from 1 to 1000000000.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/round_robin.svg"><img alt="../_images/round_robin.svg" src="../_images/round_robin.svg" style="width: 40%;" />
+</a>
+</figure>
+<p>Here the 30 agents are split 3 : 2 : 1 over three exits:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">)</span>
+<span class="n">first</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+    <span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mf">9.5</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">region</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"first"</span>
+<span class="p">)</span>
+<span class="n">second</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+    <span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">19.5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">region</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"second"</span>
+<span class="p">)</span>
+<span class="n">third</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+    <span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="n">region</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"third"</span>
+<span class="p">)</span>
+<span class="n">route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">jps</span><span class="o">.</span><span class="n">RoundRobinTransition</span><span class="p">(</span>
+            <span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="p">{</span><span class="n">first</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="n">third</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+        <span class="p">)</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">start_positions</span><span class="p">:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="o">*</span><span class="n">position</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">route</span><span class="p">)</span>
+<span class="n">plot_simulation</span><span class="p">(</span><span class="n">simulation</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/029d9f19a6bdca1d5f39601972a26b7733676d98cd554eddde49d974038c751d.png" src="../_images/029d9f19a6bdca1d5f39601972a26b7733676d98cd554eddde49d974038c751d.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">agents_per_exit</span> <span class="o">=</span> <span class="n">collections</span><span class="o">.</span><span class="n">Counter</span><span class="p">()</span>
+<span class="k">while</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_count</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">()</span>
+    <span class="n">agents_per_exit</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">exit</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">removed_agents</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">agents_per_exit</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Counter({'first': 15, 'second': 10, 'third': 5})
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="least-targeted-transition">
+<h4>Least-targeted transition<a class="headerlink" href="#least-targeted-transition" title="Link to this heading">#</a></h4>
+<p>A least-targeted transition chooses, from a list of candidates, the target
+that the fewest agents head for at that moment. On a tie, the first candidate
+in the list wins.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/least_targeted.svg"><img alt="../_images/least_targeted.svg" src="../_images/least_targeted.svg" style="width: 40%;" />
+</a>
+</figure>
+<p>Here 10 agents are sent to the first exit on a fixed route. The 20 agents that
+join a least-targeted route afterwards avoid the first exit and fill up the
+second and third exits, until all three are targeted equally:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">)</span>
+<span class="n">first</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+    <span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mf">9.5</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">region</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"first"</span>
+<span class="p">)</span>
+<span class="n">second</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+    <span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">19.5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">region</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"second"</span>
+<span class="p">)</span>
+<span class="n">third</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+    <span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="n">region</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"third"</span>
+<span class="p">)</span>
+<span class="n">to_first</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">first</span><span class="p">)]</span>
+<span class="p">)</span>
+<span class="n">least_targeted</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">jps</span><span class="o">.</span><span class="n">LeastTargetedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="p">[</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">third</span><span class="p">])]</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">start_positions</span><span class="p">[:</span><span class="mi">10</span><span class="p">]:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="o">*</span><span class="n">position</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">to_first</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">start_positions</span><span class="p">[</span><span class="mi">10</span><span class="p">:]:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="o">*</span><span class="n">position</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">least_targeted</span><span class="p">)</span>
+
+<span class="n">agents_per_exit</span> <span class="o">=</span> <span class="n">collections</span><span class="o">.</span><span class="n">Counter</span><span class="p">()</span>
+<span class="k">while</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_count</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">()</span>
+    <span class="n">agents_per_exit</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">exit</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">removed_agents</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">agents_per_exit</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Counter({'third': 10, 'first': 10, 'second': 10})
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="direct-steering">
+<h3>Direct steering<a class="headerlink" href="#direct-steering" title="Link to this heading">#</a></h3>
+<p>Sometimes, e.g., when developing a behaviour model, you want to bypass the
+routes. With direct steering, an agent walks to a location on the shortest
+path (see <a class="reference internal" href="#way-finding">Way finding</a>) and stops there. Add the agent with
+<code class="docutils literal notranslate"><span class="pre">steer_to</span></code> instead of a route. The cross marks where it is steered to:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">)</span>
+<span class="n">agent</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">steer_to</span><span class="o">=</span><span class="n">region</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="mi">800</span><span class="p">)</span>
+<span class="n">plot_simulation</span><span class="p">(</span><span class="n">simulation</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/74ec4c75ab919a7d3e2edcf7692a06a9a8fc7ae4da2c13eee0f1d3382b28719a.png" src="../_images/74ec4c75ab919a7d3e2edcf7692a06a9a8fc7ae4da2c13eee0f1d3382b28719a.png" />
+</div>
+</div>
+<p>You can send the agent somewhere else at any time:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">agent</span><span class="o">.</span><span class="n">reroute</span><span class="p">(</span><span class="n">steer_to</span><span class="o">=</span><span class="n">region</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">9</span><span class="p">))</span>
+<span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+<span class="n">plot_simulation</span><span class="p">(</span><span class="n">simulation</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/642c34f44b10db4e665d9f407f9a11c338cae61e8f6c1730a269bd6291b01566.png" src="../_images/642c34f44b10db4e665d9f407f9a11c338cae61e8f6c1730a269bd6291b01566.png" />
+</div>
+</div>
+<p>A steered agent does not walk to an exit, so it stays in the simulation.
+Remove it with <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.mark_agent_for_removal" title="jupedsim.Simulation.mark_agent_for_removal"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mark_agent_for_removal()</span></code></a>, or put
+it on a route.</p>
+</section>
+<section id="switch-route">
+<h3>Switch route<a class="headerlink" href="#switch-route" title="Link to this heading">#</a></h3>
+<p>Agents can switch to another route at any time, for example when a condition
+in the simulation is met. Here the steered agent from above joins a route
+to the exit:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">exit_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+    <span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">19.5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">region</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"exit"</span>
+<span class="p">)</span>
+<span class="n">to_exit</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">exit_</span><span class="p">)]</span>
+<span class="p">)</span>
+<span class="n">agent</span><span class="o">.</span><span class="n">reroute</span><span class="p">(</span><span class="n">route</span><span class="o">=</span><span class="n">to_exit</span><span class="p">,</span> <span class="n">first_target</span><span class="o">=</span><span class="n">exit_</span><span class="p">)</span>
+<span class="k">while</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_count</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The agent left at t = </span><span class="si">{</span><span class="n">simulation</span><span class="o">.</span><span class="n">elapsed_time</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The agent left at t = 16.2 s
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="way-finding">
+<h2>Way finding<a class="headerlink" href="#way-finding" title="Link to this heading">#</a></h2>
+<p>Every agent on a route has a current target. Way finding decides the path
+the agent takes to reach it.</p>
+<p>Agents on a route are led by floor fields. For every target, <em>JuPedSim</em>
+computes the estimated travel time to it from every place of the walkable
+area, around obstacles, through the openings between regions and across
+stairs. An agent follows decreasing travel times towards its target. This is
+the floor field of the exit from the last example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">travel_times</span><span class="p">(</span><span class="n">exit_</span><span class="p">)[</span><span class="n">region</span><span class="p">]</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_invalid</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">values</span><span class="p">),</span> <span class="n">origin</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">extent</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"travel time to the exit [s]"</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/dd6913ac507f0424eceea9e081eb860a2e1dce3cd7a752185e81bcafa4365a80.png" src="../_images/dd6913ac507f0424eceea9e081eb860a2e1dce3cd7a752185e81bcafa4365a80.png" />
+</div>
+</div>
+<p>Agents under <a class="reference internal" href="#direct-steering">direct steering</a> walk the shortest path to
+their location instead. To determine it, <em>JuPedSim</em> triangulates the
+geometry and computes the path through the triangulation:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">engine</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">SurfaceMeshShortestPathRoutingEngine</span><span class="p">(</span><span class="n">geometry</span><span class="p">)</span>
+<span class="n">path</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">engine</span><span class="o">.</span><span class="n">get_shortest_path</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">)))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plot_simulation</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">path</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">path</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:orange"</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/f5dabda9d7c3c1cf9272ed9fb9587a1b5c882734e1a980282f91d86a85607233.png" src="../_images/f5dabda9d7c3c1cf9272ed9fb9587a1b5c882734e1a980282f91d86a85607233.png" />
+</div>
+</div>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-02</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="geometry.html" rel="prev"><small>Previous</small>Geometry</a><a class="book-pagenav-next" href="custom_serialization.html" rel="next"><small>Next</small>Custom Serialization</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">Routing</a><ul>
+<li><a class="reference internal" href="#route-planning">Route planning</a><ul>
+<li><a class="reference internal" href="#targets">Targets</a><ul>
+<li><a class="reference internal" href="#waypoint">Waypoint</a></li>
+<li><a class="reference internal" href="#exit">Exit</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#routes">Routes</a></li>
+<li><a class="reference internal" href="#transitions">Transitions</a><ul>
+<li><a class="reference internal" href="#fixed-transition">Fixed transition</a></li>
+<li><a class="reference internal" href="#round-robin-transition">Round-robin transition</a></li>
+<li><a class="reference internal" href="#least-targeted-transition">Least-targeted transition</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#direct-steering">Direct steering</a></li>
+<li><a class="reference internal" href="#switch-route">Switch route</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#way-finding">Way finding</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1778/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1778/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>
