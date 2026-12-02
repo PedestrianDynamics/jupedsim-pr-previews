@@ -395,7 +395,12 @@ Plot them over the geometry and check that every passage agents should use is co
 <p>Here <code class="docutils literal notranslate"><span class="pre">exit_</span></code> is the target returned by <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.add_target" title="jupedsim.Simulation.add_target"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_target()</span></code></a>, <code class="docutils literal notranslate"><span class="pre">region</span></code> the region returned by <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.GeometryBuilder.add_region" title="jupedsim.GeometryBuilder.add_region"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_region()</span></code></a> and <code class="docutils literal notranslate"><span class="pre">polygon</span></code> the shapely polygon of that region.</p>
 <p>The figure and the numbers on this page come from
 <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/blob/master/jupedsim.org/docs/concepts/floor_field_pitfalls/make_figures.py">make_figures.py</a>,
-next to the source of this page.</p>
+next to the source of this page.
+To reproduce them, run it from the root of the repository with a build of <em>JuPedSim</em> on the path:</p>
+<div class="highlight-bash notranslate" data-lang="bash"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>&lt;build-dir&gt;/stage<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>jupedsim.org/docs/concepts/floor_field_pitfalls/make_figures.py
+</pre></div>
+</div>
+<p>The script prints the numbers and writes the figures next to itself.</p>
 </section>
 </section>
 
