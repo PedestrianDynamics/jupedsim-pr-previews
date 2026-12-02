@@ -289,6 +289,21 @@ a.btn-solid,
     padding: 3rem 0;
   }
 }
+.hero-headline { margin: 0 0 1.5rem; }
+a.hero-headline-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  text-decoration: none;
+}
+a.hero-headline-link:hover { border-color: var(--ink); }
+a.hero-headline-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hero-headline-tag { color: var(--accent); }
 .hero-kicker { margin: 0; }
 .hero-title {
   margin: 1rem 0 0;
