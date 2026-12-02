@@ -722,6 +722,9 @@
 <span class="sd">        Args:</span>
 <span class="sd">            count: Number of iterations to advance</span>
 <span class="sd">        """</span>
+        <span class="c1"># Before the writer and the records are touched: called from a model</span>
+        <span class="c1"># callback, iterate is rejected and must leave them as they are.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">check_can_enter</span><span class="p">(</span><span class="s2">"iterate"</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_writer</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">iteration_count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_writer</span><span class="o">.</span><span class="n">begin_writing</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_writer</span><span class="o">.</span><span class="n">write_iteration_state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
@@ -763,6 +766,8 @@
 <span class="sd">        The simulation cannot be used afterwards: any further use raises a</span>
 <span class="sd">        SimulationError.</span>
 <span class="sd">        """</span>
+        <span class="c1"># Before the writer is closed, see iterate. Closing twice is fine.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">check_not_running</span><span class="p">(</span><span class="s2">"close"</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_writer</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_writer</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
@@ -1101,7 +1106,7 @@
 
 </pre></div>
 </div>
-<footer class="report-footer">Last updated 2026-12-01</footer>
+<footer class="report-footer">Last updated 2026-12-02</footer>
 </article>
 </div>
 </main><footer class="site-footer"><div class="site-footer-inner">
