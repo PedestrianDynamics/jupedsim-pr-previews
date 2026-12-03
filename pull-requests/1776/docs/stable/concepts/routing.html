@@ -30,7 +30,7 @@
     <link rel="canonical" href="https://www.jupedsim.org/docs/stable/concepts/routing.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Floor fields: what to watch for" href="floor_field_pitfalls.html" />
+    <link rel="next" title="Custom Serialization" href="custom_serialization.html" />
     <link rel="prev" title="Geometry" href="geometry.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
@@ -77,7 +77,6 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Concepts</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="geometry.html">Geometry</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="floor_field_pitfalls.html">Floor fields: what to watch for</a></li>
 <li class="toctree-l2"><a class="reference internal" href="custom_serialization.html">Custom Serialization</a></li>
 </ul>
 </li>
@@ -354,7 +353,7 @@ This involves calculating the most efficient or desired paths from their current
 <p>Agents on a route are led by floor fields.
 For every target, <em>JuPedSim</em> computes the estimated travel time to it from every place of the walkable area, around obstacles, through the openings between regions and across stairs.
 An agent follows decreasing travel times towards its target.
-The floor field is computed on a grid, so narrow passages can behave differently from what the geometry suggests, see <a class="reference internal" href="floor_field_pitfalls.html"><span class="doc">Floor fields: what to watch for</span></a>.</p>
+The floor field is computed on a grid, so narrow passages can behave differently from what the geometry suggests, see <a class="reference internal" href="../understanding/floor_field_pitfalls.html"><span class="doc">Floor fields: what to watch for</span></a>.</p>
 <p>Agents under <a class="reference internal" href="#direct-steering"><span class="std std-ref">direct steering</span></a> walk the shortest path to their point instead.
 To determine it, <em>JuPedSim</em> triangulates the geometry and computes the path through the triangulation.</p>
 <p>How the shortest path is distinguished for different target points, you can see in the animation below:</p>
@@ -364,9 +363,9 @@ To determine it, <em>JuPedSim</em> triangulates the geometry and computes the pa
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-02</footer>
+<footer class="report-footer">Last updated 2026-12-03</footer>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="geometry.html" rel="prev"><small>Previous</small>Geometry</a><a class="book-pagenav-next" href="floor_field_pitfalls.html" rel="next"><small>Next</small>Floor fields: what to watch for</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="geometry.html" rel="prev"><small>Previous</small>Geometry</a><a class="book-pagenav-next" href="custom_serialization.html" rel="next"><small>Next</small>Custom Serialization</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">

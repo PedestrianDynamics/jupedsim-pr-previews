@@ -25,11 +25,9 @@
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/concepts/floor_field_pitfalls.html" />
+    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/understanding/floor_field_pitfalls.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Custom Serialization" href="custom_serialization.html" />
-    <link rel="prev" title="Routing" href="routing.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
   </head><body>
@@ -68,15 +66,14 @@
 <li><a class="bracket-label" href="/pull-requests/1776/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
 </ul>
 </nav>
-<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1776/docs/versions.json" data-match="v2.0.0" data-page="concepts/floor_field_pitfalls.html" hidden></select>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1776/docs/versions.json" data-match="v2.0.0" data-page="understanding/floor_field_pitfalls.html" hidden></select>
 <nav class="book-tree" aria-label="Documentation">
-<ul class="current">
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../notebooks/getting_started.html">Getting started</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">Concepts</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="geometry.html">Geometry</a></li>
-<li class="toctree-l2"><a class="reference internal" href="routing.html">Routing</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Floor fields: what to watch for</a></li>
-<li class="toctree-l2"><a class="reference internal" href="custom_serialization.html">Custom Serialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/custom_serialization.html">Custom Serialization</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../pedestrian_models/index.html">Pedestrian Models</a><ul>
@@ -124,7 +121,7 @@
 <div class="report-body" data-pagefind-body>
 <section id="floor-fields-what-to-watch-for">
 <h1>Floor fields: what to watch for<a class="headerlink" href="#floor-fields-what-to-watch-for" title="Link to this heading">#</a></h1>
-<p>Agents on a route are led by floor fields (see <a class="reference internal" href="routing.html#way-finding"><span class="std std-ref">Way finding</span></a>).
+<p>Agents on a route are led by floor fields (see <a class="reference internal" href="../concepts/routing.html#way-finding"><span class="std std-ref">Way finding</span></a>).
 The article <a class="reference external" href="/pull-requests/1776/articles/floor-fields.html">Floor fields in JuPedSim 2.0</a> explains what a floor field is, how to look at one and how to change it.
 A floor field is computed on a grid of square cells, not on the exact geometry.
 Most of the time this is invisible.
@@ -154,7 +151,7 @@ This keeps routes away from walls.</p></li>
 </ul>
 <p>Two other parts of <em>JuPedSim</em> use the exact geometry instead of the grid:</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="routing.html#direct-steering"><span class="std std-ref">Direct steering</span></a> walks the shortest path through a triangulation of the geometry.</p></li>
+<li><p><a class="reference internal" href="../concepts/routing.html#direct-steering"><span class="std std-ref">Direct steering</span></a> walks the shortest path through a triangulation of the geometry.</p></li>
 <li><p>Positions, for example of agents, are checked against the polygon.</p></li>
 </ul>
 <p>So a narrow passage can be walkable for the geometry and for direct steering, but closed for the floor field.</p>
@@ -183,11 +180,11 @@ This keeps routes away from walls.</p></li>
 <td><p>The passage closed on the grid without leaving walkable cells inside it, and another way exists.</p></td>
 <td><p><a class="reference internal" href="#the-silent-case"><span class="std std-ref">The silent case</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_agent</span></code> fails with <code class="docutils literal notranslate"><span class="pre">Floor</span> <span class="pre">field:</span> <span class="pre">(x,</span> <span class="pre">y)</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">walkable</span> <span class="pre">in</span> <span class="pre">region</span> <span class="pre">0</span></code>.</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_agent</span></code> fails with <code class="docutils literal notranslate"><span class="pre">location</span> <span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">region=0)</span> <span class="pre">cannot</span> <span class="pre">be</span> <span class="pre">routed:</span> <span class="pre">the</span> <span class="pre">floor</span> <span class="pre">field</span> <span class="pre">has</span> <span class="pre">no</span> <span class="pre">walkable</span> <span class="pre">cell</span> <span class="pre">within</span> <span class="pre">two</span> <span class="pre">cells</span> <span class="pre">of</span> <span class="pre">it.</span></code></p></td>
 <td><p>The agent is placed in a closed passage.</p></td>
 <td><p><a class="reference internal" href="#agents-in-a-closed-passage"><span class="std std-ref">Agents in a closed passage</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">iterate()</span></code> fails with the same message in the middle of a simulation, and keeps failing.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">iterate()</span></code> fails with <code class="docutils literal notranslate"><span class="pre">Floor</span> <span class="pre">field:</span> <span class="pre">(x,</span> <span class="pre">y)</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">walkable</span> <span class="pre">in</span> <span class="pre">region</span> <span class="pre">0</span></code> in the middle of a simulation, and keeps failing.</p></td>
 <td><p>An agent got into a closed passage: by direct steering, by overshooting a waypoint, or squeezed in by other agents.</p></td>
 <td><p><a class="reference internal" href="#agents-in-a-closed-passage"><span class="std std-ref">Agents in a closed passage</span></a></p></td>
 </tr>
@@ -255,7 +252,7 @@ This is easy to miss, so check the floor field of every geometry with narrow pas
 <section id="agents-in-a-closed-passage">
 <span id="id3"></span><h2>Agents in a closed passage<a class="headerlink" href="#agents-in-a-closed-passage" title="Link to this heading">#</a></h2>
 <p>An agent on a route needs a walkable cell near it: the floor field takes the direction of the nearest walkable cell within about two cells.
-Further into a closed passage, <code class="docutils literal notranslate"><span class="pre">add_agent</span></code> fails with <code class="docutils literal notranslate"><span class="pre">Floor</span> <span class="pre">field:</span> <span class="pre">(x,</span> <span class="pre">y)</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">walkable</span> <span class="pre">in</span> <span class="pre">region</span> <span class="pre">0</span></code>.
+Further into a closed passage, <code class="docutils literal notranslate"><span class="pre">add_agent</span></code> fails with <code class="docutils literal notranslate"><span class="pre">location</span> <span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">region=0)</span> <span class="pre">cannot</span> <span class="pre">be</span> <span class="pre">routed:</span> <span class="pre">the</span> <span class="pre">floor</span> <span class="pre">field</span> <span class="pre">has</span> <span class="pre">no</span> <span class="pre">walkable</span> <span class="pre">cell</span> <span class="pre">within</span> <span class="pre">two</span> <span class="pre">cells</span> <span class="pre">of</span> <span class="pre">it.</span></code>
 In a 0.35 m corridor with <code class="docutils literal notranslate"><span class="pre">cell_size=0.2</span></code>, agents placed 0.1 m and 0.3 m into the closed corridor were accepted, at 0.5 m they were rejected.</p>
 <p>An agent can still get there during the simulation:</p>
 <ul class="simple">
@@ -277,7 +274,7 @@ Top: an agent under direct steering (blue path) walks into it; put on a route th
 Bottom: a crowd waiting 1.5 m before the corridor squeezes an agent (red) into it.</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>Every following <code class="docutils literal notranslate"><span class="pre">iterate()</span></code> fails with the same message, as long as the agent stays there.
+<p>Then <code class="docutils literal notranslate"><span class="pre">iterate()</span></code> fails with <code class="docutils literal notranslate"><span class="pre">Floor</span> <span class="pre">field:</span> <span class="pre">(x,</span> <span class="pre">y)</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">walkable</span> <span class="pre">in</span> <span class="pre">region</span> <span class="pre">0</span></code>, and so does every following <code class="docutils literal notranslate"><span class="pre">iterate()</span></code> as long as the agent stays there.
 Steering the agent out of the passage, for example with <code class="docutils literal notranslate"><span class="pre">agent.reroute(steer_to=...)</span></code>, lets the simulation continue.
 The better fix is to avoid closed passages in the first place: choose a cell size at which the passage is open, or remove the passage from the geometry if agents are not meant to use it.</p>
 </section>
@@ -288,7 +285,8 @@ In a corridor, the field therefore points from both walls towards the centre lin
 In the 1 m corridor of the figure, the field direction is 29° to 37° off the corridor axis with the default radius, and 41° to 49° with 0.5 m.
 Agents keep to a few lanes near the centre line instead of using the width.
 With 0.1 m, the field points along the corridor; agents spread out, and many walk right next to the walls.
-In discussion <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/discussions/1756">#1756</a>, the flow of 100 agents through such a corridor was about 1.4 /s with a radius of 0.5 m and 1.57 /s with 0.1 m.</p>
+In the run of the figure, the flow of 50 agents through the corridor was 1.47 /s with a radius of 0.5 m, 1.39 /s with the default and 1.57 /s with 0.1 m.
+Discussion <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/discussions/1756">#1756</a> reports the flow of 100 agents through such a corridor.</p>
 <figure class="align-center" id="id9">
 <a class="reference internal image-reference" href="../_images/centre_line.png"><img alt="../_images/centre_line.png" src="../_images/centre_line.png" style="width: 100%;" />
 </a>
@@ -394,10 +392,10 @@ Plot them over the geometry and check that every passage agents should use is co
 </div>
 <p>Here <code class="docutils literal notranslate"><span class="pre">exit_</span></code> is the target returned by <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.add_target" title="jupedsim.Simulation.add_target"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_target()</span></code></a>, <code class="docutils literal notranslate"><span class="pre">region</span></code> the region returned by <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.GeometryBuilder.add_region" title="jupedsim.GeometryBuilder.add_region"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_region()</span></code></a> and <code class="docutils literal notranslate"><span class="pre">polygon</span></code> the shapely polygon of that region.</p>
 <p>The figure and the numbers on this page come from
-<a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/blob/master/jupedsim.org/docs/concepts/floor_field_pitfalls/make_figures.py">make_figures.py</a>,
+<a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/blob/master/jupedsim.org/docs/understanding/floor_field_pitfalls/make_figures.py">make_figures.py</a>,
 next to the source of this page.
 To reproduce them, run it from the root of the repository with a build of <em>JuPedSim</em> on the path:</p>
-<div class="highlight-bash notranslate" data-lang="bash"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>&lt;build-dir&gt;/stage<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>jupedsim.org/docs/concepts/floor_field_pitfalls/make_figures.py
+<div class="highlight-bash notranslate" data-lang="bash"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>&lt;build-dir&gt;/stage<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>jupedsim.org/docs/understanding/floor_field_pitfalls/make_figures.py
 </pre></div>
 </div>
 <p>The script prints the numbers and writes the figures next to itself.</p>
@@ -405,10 +403,8 @@ To reproduce them, run it from the root of the repository with a build of <em>Ju
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-02</footer>
+<footer class="report-footer">Last updated 2026-12-03</footer>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="routing.html" rel="prev"><small>Previous</small>Routing</a><a class="book-pagenav-next" href="custom_serialization.html" rel="next"><small>Next</small>Custom Serialization</a>
-</nav>
 </div>
 <aside class="book-toc" id="book-toc">
 <p class="book-toc-title">On this page</p>
