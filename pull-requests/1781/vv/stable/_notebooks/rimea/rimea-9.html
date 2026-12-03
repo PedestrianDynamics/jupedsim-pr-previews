@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>RiMEA Test 9: Crowd leaving a large public space &#8212; JuPedSim V+V  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=374d1bfc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/components.css?v=1571118e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments-dark.css?v=37dd6961" />
+    <link rel="stylesheet" type="text/css" href="../../_static/vv.css?v=2a0a1e37" />
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/vv/stable/_notebooks/rimea/rimea-9.html" />
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Test 10: Allocation of escape routes" href="../../rimea/rimea-10.html" />
+    <link rel="prev" title="Test 9: Crowd leaving a large public space" href="../../rimea/rimea-9.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1781/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1781/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1781/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1781/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1781/vv/stable/" aria-current="page">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1781/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1781/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1781/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1781/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1781/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1781/vv/stable/" aria-current="page">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1781/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1781/vv/versions.json" data-match="v2.0.0" data-page="_notebooks/rimea/rimea-9.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../imo/index.html">IMO MSC.1/Circ.1533</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-1.html">IMO 1: Maintaining a set walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-2.html">IMO 2: Maintaining a set walking speed up a staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-3.html">IMO 3: Maintaining a set walking speed down a staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-4.html">IMO 4: Exit flow rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-5.html">IMO 5: Response duration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-6.html">IMO 6: Rounding corners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-7.html">IMO 7: Assignment of population demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-8.html">IMO 8: Counterflow: two rooms connected by a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-9.html">IMO 9: Exit flow: crowd dissipation from a large public room</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-10.html">IMO 10: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-11.html">IMO 11: Staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-12.html">IMO 12: Flow-density relation</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../rimea/index.html">RiMEA 4.1.1</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-1.html">Test 1: Walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-2.html">Test 2: Walking speed up stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-3.html">Test 3: Walking speed down stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-4.html">Test 4: Measurement of the fundamental diagram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-5.html">Test 5: Premovement time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-6.html">Test 6: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-7.html">Test 7: Allocation of demographic parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-8.html">Test 8: Parameter study on a three-storey plan</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../rimea/rimea-9.html">Test 9: Crowd leaving a large public space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-10.html">Test 10: Allocation of escape routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-11.html">Test 11: Choice of escape route</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12a.html">Test 12a: Position of the goal behind a bottleneck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12b.html">Test 12b: Length of a bottleneck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12c.html">Test 12c: Influence of congestion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12d.html">Test 12d: Bottleneck width and flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-13.html">Test 13: Fundamental diagram on stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-14.html">Test 14: Choice of route</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-15.html">Test 15: Large crowd around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-16.html">Test 16: 1D fundamental diagram</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../nist/index.html">NIST TN 1822</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-1-1.html">Verif.1.1: Pre-evacuation time distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-1.html">Verif.2.1: Speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-2-stairs-up.html">Verif.2.2: Speed on stairs, upward</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-2-stairs-down.html">Verif.2.2: Speed on stairs, downward</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-3.html">Verif.2.3: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-4.html">Verif.2.4: Assigned occupant demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-5.html">Verif.2.5: Reduced visibility vs walking speed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-6.html">Verif.2.6: Occupant incapacitation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-7.html">Verif.2.7: Elevator usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-8.html">Verif.2.8: Horizontal counter-flows in rooms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-9.html">Verif.2.9: Group behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-10.html">Verif.2.10: People with movement disabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-3-1.html">Verif.3.1: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-3-2.html">Verif.3.2: Social influence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-3-3.html">Verif.3.3: Affiliation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-4-1.html">Verif.4.1: Dynamic availability of exits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-5-1.html">Verif.5.1: Congestion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-5-2.html">Verif.5.2: Maximum flow rates</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../iso/index.html">ISO 20414:2020</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-1.html">Test 1: Pre-evacuation time assignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-2.html">Test 2: Walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-3.html">Test 3: Walking speed on stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-4.html">Test 4: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-5.html">Test 5: Assigned occupant demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-6.html">Test 6: Horizontal counter-flows (rooms)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-7.html">Test 7: Overtaking people with movement disabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-8.html">Test 8: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-9.html">Test 9: Dynamic availability of exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-10.html">Test 10: Congestion in front of a flight of stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-11.html">Test 11: Maximum flow rates at an opening/exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-12.html">Test 12: Stair flow rates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-13.html">Test 13: Relationship between flow rate, density and walking speeds in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-14.html">Test 14: Group behaviour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-15.html">Test 15: Social influence on exit choice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-16.html">Test 16: Affiliation to familiar exits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-17.html">Test 17: Route choice based on geometric layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-18.html">Test 18: Reduced visibility vs walking speed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-19.html">Test 19: Occupant incapacitation by fire/smoke</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-20.html">Test 20: Lift usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-21.html">Test 21: Escalator usage</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:V+V" data-pagefind-meta="title:RiMEA Test 9: Crowd leaving a large public space">
+<header class="report-header">
+<p class="report-kicker">V+V</p>
+<h1 class="report-title">RiMEA Test 9: Crowd leaving a large public space</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<section class="tex2jax_ignore mathjax_ignore" id="rimea-test-9-crowd-leaving-a-large-public-space">
+<h1>RiMEA Test 9: Crowd leaving a large public space<a class="headerlink" href="#rimea-test-9-crowd-leaving-a-large-public-space" title="Link to this heading">#</a></h1>
+<p><strong>Definition</strong> (RiMEA 4.1.1, Test 9, p. 34, Fig. 8, footnotes 7 and 8). A public space of 30 m by 20 m has four doors, each 1 m wide: two in the top wall and two in the bottom wall, 4 m from the side walls. A population of 1000 adults from Fig. 3, with immediate reaction, is spread evenly over the room and its speeds are distributed over the 1000 persons. Step 1 records the time at which the last person leaves. In step 2 doors 1 and 2 (the top doors) are locked and step 1 is repeated.</p>
+<p><strong>Expected result.</strong> RiMEA expects the time to leave the room to roughly double with two doors locked. Footnote 7 (p. 34) says denser queues in front of the doors may raise the flow, so the test is not to be used as an exclusion criterion and only documents model behaviour. RiMEA sets no pass limit.</p>
+<p><strong>Deviations from RiMEA.</strong></p>
+<ul class="simple">
+<li><p>The pass rule is the suite's own: all agents evacuate in both runs and the evacuation with two exits takes longer than with four. The ratio of the two times is reported and is not asserted.</p></li>
+<li><p>The scenario is loaded from <code class="docutils literal notranslate"><span class="pre">rimea-09-large-public</span></code> (30 m by 20 m, doors 1 m wide as in Fig. 8, 1000 agents with Gaussian speeds, mean 1.6 m/s and standard deviation 0.2 m/s) and, for step 2, <code class="docutils literal notranslate"><span class="pre">rimea-09-large-public-locked</span></code>. The locked file keeps all four door polygons and locks the two doors in the top wall by routing: its journeys lead only to the two doors in the bottom wall, so no agent is sent to the others. The notebook loads the same two files.</p></li>
+<li><p>Agents do not choose a door. Journey weights fix the exit of each group: in the scenario files the weights split the agents evenly over the open doors.</p></li>
+<li><p>Agents have no premovement time, the default radius of 0.15 m and one seed (42). The speeds are not drawn from the RiMEA population of Fig. 3.</p></li>
+</ul>
+<section id="about-this-notebook">
+<h2>About this notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
+<p>A public space with four exits and 1000 persons equally distributed in space. The scenario files fix each group's exit through journey weights (see the deviations). In Scenario 1 the time at which the last person leaves the space is recorded. In Scenario 2, door 1 and door 2 (the two doors on one long wall) are locked and Scenario 1 is repeated in this way. The expected result is the double time compared to Scenario 1.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"Executed on </span><span class="si">{</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">astimezone</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'</span><span class="si">%d</span><span class="s1"> %B %Y, %H:%M %Z'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Executed on 03 December 2026, 14:56 UTC
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="kn">import</span> <span class="n">validation_verification</span> <span class="k">as</span> <span class="n">vv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.scenarios</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_scenario</span><span class="p">,</span> <span class="n">run_scenario</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.validation_verification</span><span class="w"> </span><span class="kn">import</span> <span class="n">helpers</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"figure.facecolor"</span><span class="p">:</span> <span class="s2">"white"</span><span class="p">,</span>
+        <span class="s2">"axes.facecolor"</span><span class="p">:</span> <span class="s2">"#f7f7f5"</span><span class="p">,</span>
+        <span class="s2">"axes.edgecolor"</span><span class="p">:</span> <span class="s2">"#3a3a3a"</span><span class="p">,</span>
+        <span class="s2">"axes.labelcolor"</span><span class="p">:</span> <span class="s2">"#1d1d1d"</span><span class="p">,</span>
+        <span class="s2">"axes.titleweight"</span><span class="p">:</span> <span class="s2">"bold"</span><span class="p">,</span>
+        <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+        <span class="s2">"font.size"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>
+        <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="c1"># House style for the V&amp;V figures (plain matplotlib; applied per figure via rc_context).</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_rgba</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Patch</span><span class="p">,</span> <span class="n">PathPatch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Polygon</span> <span class="k">as</span> <span class="n">MplPolygon</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.path</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span> <span class="k">as</span> <span class="n">MplPath</span>
+
+<span class="n">VV_BLUE</span><span class="p">,</span> <span class="n">VV_ORANGE</span><span class="p">,</span> <span class="n">VV_RED</span><span class="p">,</span> <span class="n">VV_GREEN</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"#0072B2"</span><span class="p">,</span>
+    <span class="s2">"#E69F00"</span><span class="p">,</span>
+    <span class="s2">"#D55E00"</span><span class="p">,</span>
+    <span class="s2">"#009E73"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">VV_RC</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"figure.facecolor"</span><span class="p">:</span> <span class="s2">"white"</span><span class="p">,</span>
+    <span class="s2">"axes.facecolor"</span><span class="p">:</span> <span class="s2">"white"</span><span class="p">,</span>
+    <span class="s2">"figure.dpi"</span><span class="p">:</span> <span class="mi">150</span><span class="p">,</span>
+    <span class="s2">"font.family"</span><span class="p">:</span> <span class="s2">"DejaVu Sans"</span><span class="p">,</span>
+    <span class="s2">"font.size"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+    <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">"grid.color"</span><span class="p">:</span> <span class="s2">"#e5e5e5"</span><span class="p">,</span>
+    <span class="s2">"grid.linewidth"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span>
+    <span class="s2">"axes.axisbelow"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">"axes.edgecolor"</span><span class="p">:</span> <span class="s2">"lightgrey"</span><span class="p">,</span>
+    <span class="s2">"axes.labelcolor"</span><span class="p">:</span> <span class="s2">"dimgrey"</span><span class="p">,</span>
+    <span class="s2">"axes.titlecolor"</span><span class="p">:</span> <span class="s2">"#333333"</span><span class="p">,</span>
+    <span class="s2">"axes.titleweight"</span><span class="p">:</span> <span class="s2">"normal"</span><span class="p">,</span>
+    <span class="s2">"axes.titlesize"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>
+    <span class="s2">"axes.spines.left"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">"axes.spines.bottom"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">"xtick.color"</span><span class="p">:</span> <span class="s2">"dimgrey"</span><span class="p">,</span>
+    <span class="s2">"ytick.color"</span><span class="p">:</span> <span class="s2">"dimgrey"</span><span class="p">,</span>
+    <span class="s2">"xtick.major.size"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"ytick.major.size"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"legend.frameon"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">"legend.facecolor"</span><span class="p">:</span> <span class="s2">"white"</span><span class="p">,</span>
+    <span class="s2">"legend.framealpha"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span>
+    <span class="s2">"legend.edgecolor"</span><span class="p">:</span> <span class="s2">"lightgrey"</span><span class="p">,</span>
+    <span class="s2">"legend.labelcolor"</span><span class="p">:</span> <span class="s2">"dimgrey"</span><span class="p">,</span>
+    <span class="s2">"legend.fontsize"</span><span class="p">:</span> <span class="mi">9</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">vv_polygon_patch</span><span class="p">(</span><span class="n">geom</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Matplotlib patch for a shapely (Multi)Polygon, holes included."""</span>
+    <span class="n">verts</span><span class="p">,</span> <span class="n">codes</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">geom</span><span class="p">,</span> <span class="s2">"geoms"</span><span class="p">,</span> <span class="p">[</span><span class="n">geom</span><span class="p">]):</span>
+        <span class="k">for</span> <span class="n">ring</span> <span class="ow">in</span> <span class="p">[</span><span class="n">part</span><span class="o">.</span><span class="n">exterior</span><span class="p">,</span> <span class="o">*</span><span class="n">part</span><span class="o">.</span><span class="n">interiors</span><span class="p">]:</span>
+            <span class="n">xy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ring</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span>
+            <span class="n">verts</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">xy</span><span class="p">)</span>
+            <span class="n">codes</span> <span class="o">+=</span> <span class="p">(</span>
+                <span class="p">[</span><span class="n">MplPath</span><span class="o">.</span><span class="n">MOVETO</span><span class="p">]</span>
+                <span class="o">+</span> <span class="p">[</span><span class="n">MplPath</span><span class="o">.</span><span class="n">LINETO</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">xy</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>
+                <span class="o">+</span> <span class="p">[</span><span class="n">MplPath</span><span class="o">.</span><span class="n">CLOSEPOLY</span><span class="p">]</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="n">PathPatch</span><span class="p">(</span><span class="n">MplPath</span><span class="p">(</span><span class="n">verts</span><span class="p">,</span> <span class="n">codes</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">vv_draw_scenario</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">scenario</span><span class="p">,</span> <span class="n">starts</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.04</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw walkable area, exits and start areas of a loaded scenario; return legend handles."""</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+        <span class="n">vv_polygon_patch</span><span class="p">(</span>
+            <span class="n">scenario</span><span class="o">.</span><span class="n">walkable_polygon</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="s2">"#eeeeee"</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"dimgrey"</span><span class="p">,</span>
+            <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span>
+            <span class="n">zorder</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">handles</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">Patch</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="s2">"#eeeeee"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"dimgrey"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"walkable area"</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="n">starts</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">dist</span> <span class="ow">in</span> <span class="n">scenario</span><span class="o">.</span><span class="n">distributions</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+                <span class="n">MplPolygon</span><span class="p">(</span>
+                    <span class="n">dist</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">],</span>
+                    <span class="n">closed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="n">facecolor</span><span class="o">=</span><span class="n">to_rgba</span><span class="p">(</span><span class="n">VV_BLUE</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">),</span>
+                    <span class="n">edgecolor</span><span class="o">=</span><span class="n">VV_BLUE</span><span class="p">,</span>
+                    <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+                    <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span>
+                    <span class="n">hatch</span><span class="o">=</span><span class="s2">".."</span><span class="p">,</span>
+                    <span class="n">zorder</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="n">handles</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">Patch</span><span class="p">(</span>
+                <span class="n">facecolor</span><span class="o">=</span><span class="n">to_rgba</span><span class="p">(</span><span class="n">VV_BLUE</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">),</span>
+                <span class="n">edgecolor</span><span class="o">=</span><span class="n">VV_BLUE</span><span class="p">,</span>
+                <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+                <span class="n">hatch</span><span class="o">=</span><span class="s2">".."</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="s2">"start area"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">ex</span> <span class="ow">in</span> <span class="n">scenario</span><span class="o">.</span><span class="n">exits</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+            <span class="n">MplPolygon</span><span class="p">(</span>
+                <span class="n">ex</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">],</span>
+                <span class="n">closed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">facecolor</span><span class="o">=</span><span class="n">to_rgba</span><span class="p">(</span><span class="n">VV_RED</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">),</span>
+                <span class="n">edgecolor</span><span class="o">=</span><span class="n">VV_RED</span><span class="p">,</span>
+                <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span>
+                <span class="n">hatch</span><span class="o">=</span><span class="s2">"///"</span><span class="p">,</span>
+                <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">scenario</span><span class="o">.</span><span class="n">exits</span><span class="p">:</span>
+        <span class="n">handles</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">Patch</span><span class="p">(</span>
+                <span class="n">facecolor</span><span class="o">=</span><span class="n">to_rgba</span><span class="p">(</span><span class="n">VV_RED</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">),</span>
+                <span class="n">edgecolor</span><span class="o">=</span><span class="n">VV_RED</span><span class="p">,</span>
+                <span class="n">hatch</span><span class="o">=</span><span class="s2">"///"</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="s2">"exit"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="n">minx</span><span class="p">,</span> <span class="n">miny</span><span class="p">,</span> <span class="n">maxx</span><span class="p">,</span> <span class="n">maxy</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">walkable_polygon</span><span class="o">.</span><span class="n">bounds</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">pad</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="n">maxx</span> <span class="o">-</span> <span class="n">minx</span><span class="p">,</span> <span class="n">maxy</span> <span class="o">-</span> <span class="n">miny</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">minx</span> <span class="o">-</span> <span class="n">m</span><span class="p">,</span> <span class="n">maxx</span> <span class="o">+</span> <span class="n">m</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">miny</span> <span class="o">-</span> <span class="n">m</span><span class="p">,</span> <span class="n">maxy</span> <span class="o">+</span> <span class="n">m</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"x [m]"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y [m]"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">handles</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">vv_agent_count</span><span class="p">(</span><span class="n">scenario</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Total number of agents placed by the scenario's start areas."""</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span>
+        <span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"parameters"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"number"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">scenario</span><span class="o">.</span><span class="n">distributions</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="load-and-run-scenario-1">
+<h2>Load and Run Scenario 1<a class="headerlink" href="#load-and-run-scenario-1" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">SLUG</span> <span class="o">=</span> <span class="s2">"rimea-9"</span>
+<span class="n">SEED</span> <span class="o">=</span> <span class="n">helpers</span><span class="o">.</span><span class="n">DEFAULT_SEED</span>
+<span class="n">OPEN</span><span class="p">,</span> <span class="n">LOCKED</span> <span class="o">=</span> <span class="s2">"rimea-09-large-public"</span><span class="p">,</span> <span class="s2">"rimea-09-large-public-locked"</span>
+<span class="n">scenario1</span> <span class="o">=</span> <span class="n">load_scenario</span><span class="p">(</span><span class="n">helpers</span><span class="o">.</span><span class="n">scenario_path</span><span class="p">(</span><span class="s2">"rimea"</span><span class="p">,</span> <span class="n">OPEN</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scenario1</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<span class="n">result1</span> <span class="o">=</span> <span class="n">run_scenario</span><span class="p">(</span><span class="n">scenario1</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span>
+<span class="n">walkable1</span> <span class="o">=</span> <span class="n">scenario1</span><span class="o">.</span><span class="n">walkable_polygon</span>
+<span class="n">df1</span> <span class="o">=</span> <span class="n">result1</span><span class="o">.</span><span class="n">trajectory_dataframe</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Scenario: jupedsim/validation_verification/scenarios/rimea/rimea-09-large-public.json
+  Model:         CollisionFreeSpeedModel
+  Seed:          420
+  Max time:      300s
+  Exits:         4
+  Distributions: 1
+  Stages:        0
+  Zones:         0
+  Journeys:      0
+  Agents:        ~1000
+    jps-distributions_0: 1000 agents
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exit-time-of-scenario-1">
+<h2>Exit Time of Scenario 1<a class="headerlink" href="#exit-time-of-scenario-1" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">exit_times</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">df1</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"frame"</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">1</span><span class="p">)[[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"frame"</span><span class="p">]]</span>
+    <span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"frame"</span><span class="p">:</span> <span class="s2">"exit_frame"</span><span class="p">})</span>
+<span class="p">)</span>
+
+<span class="n">exit_times</span><span class="p">[</span><span class="s2">"exit_time"</span><span class="p">]</span> <span class="o">=</span> <span class="n">exit_times</span><span class="p">[</span><span class="s2">"exit_frame"</span><span class="p">]</span> <span class="o">/</span> <span class="n">result1</span><span class="o">.</span><span class="n">frame_rate</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Max exit time:"</span><span class="p">,</span> <span class="n">exit_times</span><span class="p">[</span><span class="s2">"exit_time"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Evacuation time:"</span><span class="p">,</span> <span class="n">result1</span><span class="o">.</span><span class="n">evacuation_time</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Max exit time: 64.3
+Evacuation time: 64.4
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="load-and-run-scenario-2">
+<h2>Load and Run Scenario 2<a class="headerlink" href="#load-and-run-scenario-2" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">scenario2</span> <span class="o">=</span> <span class="n">load_scenario</span><span class="p">(</span><span class="n">helpers</span><span class="o">.</span><span class="n">scenario_path</span><span class="p">(</span><span class="s2">"rimea"</span><span class="p">,</span> <span class="n">LOCKED</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scenario2</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<span class="n">result2</span> <span class="o">=</span> <span class="n">run_scenario</span><span class="p">(</span><span class="n">scenario2</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span>
+<span class="n">walkable2</span> <span class="o">=</span> <span class="n">scenario2</span><span class="o">.</span><span class="n">walkable_polygon</span>
+<span class="n">df2</span> <span class="o">=</span> <span class="n">result2</span><span class="o">.</span><span class="n">trajectory_dataframe</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Scenario: jupedsim/validation_verification/scenarios/rimea/rimea-09-large-public-locked.json
+  Model:         CollisionFreeSpeedModel
+  Seed:          420
+  Max time:      300s
+  Exits:         4
+  Distributions: 1
+  Stages:        0
+  Zones:         0
+  Journeys:      0
+  Agents:        ~1000
+    jps-distributions_0: 1000 agents
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="scenario-figure">
+<h2>Scenario figure<a class="headerlink" href="#scenario-figure" title="Link to this heading">#</a></h2>
+<p>Public space of Scenario 1 (all exits open) and of the locked-exit Scenario 2. Both scenario files define the same four exit polygons, so the locking is not visible in the picture: the locked variant keeps the polygons but routes all agents to the two doors on the y = 0 m wall, so the two doors on the y = 20 m wall are not used.</p>
+<div class="cell tag_vv-scenario docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="c1"># Scenario geometry of each variant from the scenario files.</span>
+<span class="k">with</span> <span class="n">plt</span><span class="o">.</span><span class="n">rc_context</span><span class="p">(</span><span class="n">VV_RC</span><span class="p">):</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mf">5.6</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">scen</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
+        <span class="n">axes</span><span class="p">,</span>
+        <span class="p">[</span>
+            <span class="p">(</span><span class="n">scenario1</span><span class="p">,</span> <span class="s2">"Scenario 1: all exits open"</span><span class="p">),</span>
+            <span class="p">(</span><span class="n">scenario2</span><span class="p">,</span> <span class="s2">"Scenario 2: locked-exit variant"</span><span class="p">),</span>
+        <span class="p">],</span>
+    <span class="p">):</span>
+        <span class="n">handles</span> <span class="o">=</span> <span class="n">vv_draw_scenario</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">scen</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">handles</span><span class="o">=</span><span class="n">handles</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"outside lower center"</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/378fa8d1aee86a26769e65d6edce7f5007c4746e215a19458905ee66e7b40125.png" src="../../_images/378fa8d1aee86a26769e65d6edce7f5007c4746e215a19458905ee66e7b40125.png" />
+</div>
+</div>
+</section>
+<section id="exit-time-of-scenario-2">
+<h2>Exit Time of Scenario 2<a class="headerlink" href="#exit-time-of-scenario-2" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">exit_times_2</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">df2</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"frame"</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">1</span><span class="p">)[[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"frame"</span><span class="p">]]</span>
+    <span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"frame"</span><span class="p">:</span> <span class="s2">"exit_frame"</span><span class="p">})</span>
+<span class="p">)</span>
+
+<span class="n">exit_times_2</span><span class="p">[</span><span class="s2">"exit_time"</span><span class="p">]</span> <span class="o">=</span> <span class="n">exit_times_2</span><span class="p">[</span><span class="s2">"exit_frame"</span><span class="p">]</span> <span class="o">/</span> <span class="n">result2</span><span class="o">.</span><span class="n">frame_rate</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Max exit time with locked doors:"</span><span class="p">,</span> <span class="n">exit_times_2</span><span class="p">[</span><span class="s2">"exit_time"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Evacuation time with locked doors:"</span><span class="p">,</span> <span class="n">result2</span><span class="o">.</span><span class="n">evacuation_time</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Max exit time with locked doors: 129.5
+Evacuation time with locked doors: 129.55
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="result-figure">
+<h2>Result figure<a class="headerlink" href="#result-figure" title="Link to this heading">#</a></h2>
+<p>Evacuation time of the two scenarios. Acceptance: closing exits lengthens the evacuation; RiMEA expects about a factor of 2 (documentation only).</p>
+<div class="cell tag_vv-result docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="c1"># Evacuation time with all exits open against the locked-exit scenario.</span>
+<span class="n">t_four</span> <span class="o">=</span> <span class="n">result1</span><span class="o">.</span><span class="n">evacuation_time</span>
+<span class="n">t_two</span> <span class="o">=</span> <span class="n">result2</span><span class="o">.</span><span class="n">evacuation_time</span>
+<span class="k">with</span> <span class="n">plt</span><span class="o">.</span><span class="n">rc_context</span><span class="p">(</span><span class="n">VV_RC</span><span class="p">):</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.5</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">))</span>
+    <span class="n">bars</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
+        <span class="p">[</span><span class="s2">"Scenario 1</span><span class="se">\n</span><span class="s2">all exits open"</span><span class="p">,</span> <span class="s2">"Scenario 2</span><span class="se">\n</span><span class="s2">exits locked"</span><span class="p">],</span>
+        <span class="p">[</span><span class="n">t_four</span><span class="p">,</span> <span class="n">t_two</span><span class="p">],</span>
+        <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="n">to_rgba</span><span class="p">(</span><span class="n">VV_BLUE</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">),</span> <span class="n">to_rgba</span><span class="p">(</span><span class="n">VV_ORANGE</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">)],</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="p">[</span><span class="n">VV_BLUE</span><span class="p">,</span> <span class="n">VV_ORANGE</span><span class="p">],</span>
+        <span class="n">hatch</span><span class="o">=</span><span class="s2">"//"</span><span class="p">,</span>
+        <span class="n">width</span><span class="o">=</span><span class="mf">0.55</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">bar_label</span><span class="p">(</span><span class="n">bars</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">"</span><span class="si">%.1f</span><span class="s2"> s"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"dimgrey"</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"semibold"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span>
+        <span class="mi">2</span> <span class="o">*</span> <span class="n">t_four</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="s2">"dimgrey"</span><span class="p">,</span>
+        <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+        <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s2">"RiMEA: about 2x Scenario 1 (documentation only)"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
+        <span class="mf">0.5</span><span class="p">,</span>
+        <span class="mf">0.97</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"Scenario 2 / Scenario 1 = </span><span class="si">{</span><span class="n">t_two</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">t_four</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">; required: greater than 1"</span><span class="p">,</span>
+        <span class="n">transform</span><span class="o">=</span><span class="n">ax</span><span class="o">.</span><span class="n">transAxes</span><span class="p">,</span>
+        <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+        <span class="n">va</span><span class="o">=</span><span class="s2">"top"</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="s2">"dimgrey"</span><span class="p">,</span>
+        <span class="n">fontweight</span><span class="o">=</span><span class="s2">"semibold"</span><span class="p">,</span>
+        <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"time the last person leaves [s]"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">t_two</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">t_four</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1.25</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
+        <span class="s2">"Evacuation time, all exits open vs locked"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">14</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">visible</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
+</pre></div>
+</div>
+<img alt="../../_images/177e2e9a0f0cb24c65c83fb015f6f00c76f43d5167d4560ca421ee93993fd0ee.png" src="../../_images/177e2e9a0f0cb24c65c83fb015f6f00c76f43d5167d4560ca421ee93993fd0ee.png" />
+</div>
+</div>
+</section>
+<section id="acceptance">
+<h2>Acceptance<a class="headerlink" href="#acceptance" title="Link to this heading">#</a></h2>
+<p>RiMEA 4.1.1 Test 9 expects closing doors 1 and 2 to roughly double the evacuation time, but states (footnote 7) that this documents model behaviour and is not a pass/fail criterion. As in the former V+V test <code class="docutils literal notranslate"><span class="pre">TestRiMEA09LargePublicSpace</span></code>, the check requires that all agents evacuate in both runs and that closing two of the four exits lengthens the evacuation; the ratio is reported only.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">t_four</span><span class="p">,</span> <span class="n">remaining_4</span><span class="p">,</span> <span class="n">total</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">result1</span><span class="o">.</span><span class="n">evacuation_time</span><span class="p">,</span>
+    <span class="n">result1</span><span class="o">.</span><span class="n">agents_remaining</span><span class="p">,</span>
+    <span class="n">result1</span><span class="o">.</span><span class="n">total_agents</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">t_two</span><span class="p">,</span> <span class="n">remaining_2</span> <span class="o">=</span> <span class="n">result2</span><span class="o">.</span><span class="n">evacuation_time</span><span class="p">,</span> <span class="n">result2</span><span class="o">.</span><span class="n">agents_remaining</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"evacuation time, 4 exits open: </span><span class="si">{</span><span class="n">t_four</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"evacuation time, 2 exits open: </span><span class="si">{</span><span class="n">t_two</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ratio: </span><span class="si">{</span><span class="n">t_two</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">t_four</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> (RiMEA: about 2, documentation only)"</span><span class="p">)</span>
+<span class="n">vv</span><span class="o">.</span><span class="n">check</span><span class="p">(</span>
+    <span class="n">SLUG</span><span class="p">,</span>
+    <span class="n">passed</span><span class="o">=</span><span class="n">remaining_4</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">remaining_2</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">t_two</span> <span class="o">&gt;</span> <span class="n">t_four</span><span class="p">,</span>
+    <span class="n">quantity</span><span class="o">=</span><span class="s2">"evacuation_time_4_exits_vs_2_exits"</span><span class="p">,</span>
+    <span class="n">measured</span><span class="o">=</span><span class="p">[</span><span class="n">t_four</span><span class="p">,</span> <span class="n">t_two</span><span class="p">],</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"s"</span><span class="p">,</span>
+    <span class="n">n</span><span class="o">=</span><span class="n">total</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"CollisionFreeSpeedModel"</span><span class="p">,</span>
+    <span class="n">scenario_file</span><span class="o">=</span><span class="p">[</span>
+        <span class="sa">f</span><span class="s2">"scenarios/rimea/</span><span class="si">{</span><span class="n">OPEN</span><span class="si">}</span><span class="s2">.json"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"scenarios/rimea/</span><span class="si">{</span><span class="n">LOCKED</span><span class="si">}</span><span class="s2">.json"</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="n">rule</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"bound: agents_remaining = 0 in both runs; comparison: "</span>
+        <span class="s2">"evacuation_time(2 exits) &gt; evacuation_time(4 exits)"</span>
+    <span class="p">),</span>
+    <span class="n">note</span><span class="o">=</span><span class="sa">f</span><span class="s2">"agents remaining: </span><span class="si">{</span><span class="n">remaining_4</span><span class="si">}</span><span class="s2"> (4 exits), </span><span class="si">{</span><span class="n">remaining_2</span><span class="si">}</span><span class="s2"> (2 exits)"</span>
+    <span class="k">if</span> <span class="n">remaining_4</span> <span class="ow">or</span> <span class="n">remaining_2</span>
+    <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>evacuation time, 4 exits open: 64.4 s
+evacuation time, 2 exits open: 129.6 s
+ratio: 2.01 (RiMEA: about 2, documentation only)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">result1</span><span class="o">.</span><span class="n">cleanup</span><span class="p">()</span>
+<span class="n">result2</span><span class="o">.</span><span class="n">cleanup</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span>
+    <span class="s2">"outcome:"</span><span class="p">,</span>
+    <span class="n">vv</span><span class="o">.</span><span class="n">outcome</span><span class="p">(</span><span class="s2">"rimea-9"</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+    <span class="s2">"| expected:"</span><span class="p">,</span>
+    <span class="n">vv</span><span class="o">.</span><span class="n">expected_outcomes</span><span class="p">()[</span><span class="s2">"rimea-9"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>outcome: Pass | expected: Pass
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-03</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../../rimea/rimea-9.html" rel="prev"><small>Previous</small>Test 9: Crowd leaving a large public space</a><a class="book-pagenav-next" href="../../rimea/rimea-10.html" rel="next"><small>Next</small>Test 10: Allocation of escape routes</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">RiMEA Test 9: Crowd leaving a large public space</a><ul>
+<li><a class="reference internal" href="#about-this-notebook">About this notebook</a></li>
+<li><a class="reference internal" href="#load-and-run-scenario-1">Load and Run Scenario 1</a></li>
+<li><a class="reference internal" href="#exit-time-of-scenario-1">Exit Time of Scenario 1</a></li>
+<li><a class="reference internal" href="#load-and-run-scenario-2">Load and Run Scenario 2</a></li>
+<li><a class="reference internal" href="#scenario-figure">Scenario figure</a></li>
+<li><a class="reference internal" href="#exit-time-of-scenario-2">Exit Time of Scenario 2</a></li>
+<li><a class="reference internal" href="#result-figure">Result figure</a></li>
+<li><a class="reference internal" href="#acceptance">Acceptance</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1781/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1781/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>

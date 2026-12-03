@@ -8,18 +8,18 @@
     <title>Test 6: Movement around a corner &#8212; JuPedSim V+V  documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupedsim-style.css?v=df79899f" />
-    <link rel="stylesheet" type="text/css" href="../_static/chroma-dark.css?v=9526b014" />
-    <link rel="stylesheet" type="text/css" href="../_static/book.css?v=7f8b60bd" />
-    <link rel="stylesheet" type="text/css" href="../_static/site.css?v=34df8e08" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=374d1bfc" />
+    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=1571118e" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
     <link rel="stylesheet" type="text/css" href="../_static/vv.css?v=2a0a1e37" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx.css?v=164699b4" />
     <script src="../_static/documentation_options.js?v=7f41d439"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script defer="defer" src="../_static/theme.js?v=07cb4702"></script>
+    <script defer="defer" src="../_static/theme.js?v=385cc215"></script>
     <script defer="defer" src="../_static/search.js?v=322617c8"></script>
     <script defer="defer" src="../_static/switcher.js?v=bc5f7bca"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,8 +28,8 @@
     <link rel="icon" href="../_static/logo.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Test 7: Allocation of demographic parameters" href="rimea-7.html" />
-    <link rel="prev" title="Test 5: Premovement time" href="rimea-5.html" />
+    <link rel="next" title="RiMEA Test 6: Movement around a corner" href="../_notebooks/rimea/rimea-6.html" />
+    <link rel="prev" title="RiMEA Test 5: Premovement time" href="../_notebooks/rimea/rimea-5.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
   </head><body>
@@ -192,16 +192,18 @@
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">scenarios/rimea/rimea-06-corner.json</span></code></p></li>
 </ul>
-<p class="vv-note">Scenario figure: not available in this build.</p></section>
+<figure class="vv-figure"><img src="../_vv_figures/rimea/rimea-6/vv-scenario-0.png" alt="Scenario figure from the executed notebook." loading="lazy"><figcaption>Scenario figure from the executed notebook.</figcaption></figure></section>
 <section id="result">
 <h2>Result<a class="headerlink" href="#result" title="Link to this heading">#</a></h2>
-<div class="vv-row"><p class="vv-status"><span class="vv-label">Outcome</span> <span class="vv-badge vv-badge-not-run">Not run</span> <span class="vv-label">Expected</span> <span class="vv-badge vv-badge-pass">Pass</span></p><p class="vv-note">No V+V run result for this row in this build.</p><p class="vv-notebook">Executed notebook: not available in this build.</p></div></section>
+<div class="vv-row"><p class="vv-status"><span class="vv-label">Outcome</span> <span class="vv-badge vv-badge-pass">Pass</span> <span class="vv-label">Expected</span> <span class="vv-badge vv-badge-pass">Pass</span></p><ul class="vv-records"><li class="vv-record"><p class="vv-record-head"><span class="vv-badge vv-badge-pass">Pass</span> <strong>agents_remaining</strong></p><p class="vv-measured">0 count<br><span class="vv-range">accepted 0 – 0 count</span></p><p class="vv-run">n = 20 &middot; seed 42 &middot; model <code>CollisionFreeSpeedModel</code></p><ul class="vv-record-notes"><li>Scenario: <code>scenarios/rimea/rimea-06-corner.json</code></li><li>Rule: bound: 0 &lt;= measured &lt;= 0</li></ul></li><li class="vv-record"><p class="vv-record-head"><span class="vv-badge vv-badge-pass">Pass</span> <strong>out_of_bounds_samples</strong></p><p class="vv-measured">0 count<br><span class="vv-range">accepted 0 – 0 count</span></p><p class="vv-run">n = 20 &middot; seed 42 &middot; model <code>CollisionFreeSpeedModel</code></p><ul class="vv-record-notes"><li>Scenario: <code>scenarios/rimea/rimea-06-corner.json</code></li><li>Rule: bound: 0 &lt;= measured &lt;= 0 (samples outside the walkable area)</li></ul></li></ul><figure class="vv-figure"><img src="../_vv_figures/rimea/rimea-6/vv-result-0.png" alt="Result figure from the executed notebook." loading="lazy"><figcaption>Result figure from the executed notebook.</figcaption></figure><p class="vv-notebook">Executed notebook: <a href="../_notebooks/rimea/rimea-6.html">rimea-6</a></p><p class="vv-download"><a href="../_vv_downloads/rimea/rimea-6.ipynb" download="rimea-6.ipynb">Download rimea-6.ipynb</a> (executed)</p></div><div class="toctree-wrapper compound">
+</div>
+</section>
 </section>
 
 </div>
 <footer class="report-footer">Last updated 2026-12-03</footer>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="rimea-5.html" rel="prev"><small>Previous</small>Test 5: Premovement time</a><a class="book-pagenav-next" href="rimea-7.html" rel="next"><small>Next</small>Test 7: Allocation of demographic parameters</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../_notebooks/rimea/rimea-5.html" rel="prev"><small>Previous</small>RiMEA Test 5: Premovement time</a><a class="book-pagenav-next" href="../_notebooks/rimea/rimea-6.html" rel="next"><small>Next</small>RiMEA Test 6: Movement around a corner</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
