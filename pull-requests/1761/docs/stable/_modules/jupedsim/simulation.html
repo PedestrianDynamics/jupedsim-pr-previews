@@ -83,7 +83,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html#download">Download</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Journeys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html#download">Download</a></li>
@@ -119,9 +119,10 @@
 <span></span><span class="c1"># SPDX-License-Identifier: LGPL-3.0-or-later</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">types</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Self</span><span class="p">,</span> <span class="n">TypeVar</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
 
@@ -148,6 +149,7 @@
     <span class="n">NotFoundError</span><span class="p">,</span>
     <span class="n">OperationalModel</span><span class="p">,</span>
     <span class="n">Region</span><span class="p">,</span>
+    <span class="n">SimulationError</span><span class="p">,</span>
     <span class="n">SocialForceModel</span><span class="p">,</span>
     <span class="n">SocialForceModelState</span><span class="p">,</span>
     <span class="n">SpeedGrid</span><span class="p">,</span>
@@ -250,6 +252,7 @@
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">model</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_writer</span> <span class="o">=</span> <span class="n">trajectory_writer</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__uses_custom_model</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">CustomOperationalModel</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_default_state</span> <span class="o">=</span> <span class="n">_STATE_TYPES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">model</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">floorfield_options</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">floorfield_options</span> <span class="o">=</span> <span class="n">FloorfieldOptions</span><span class="p">()</span>
@@ -276,7 +279,7 @@
 <div class="viewcode-block" id="Simulation.add_target">
 <a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.Simulation.add_target">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">add_target</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">description</span><span class="p">:</span> <span class="n">Waypoint</span> <span class="o">|</span> <span class="n">Exit</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">description</span><span class="p">:</span> <span class="n">Waypoint</span> <span class="o">|</span> <span class="n">Exit</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RouteTarget</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Add a waypoint or an exit.</span>
 
@@ -289,13 +292,15 @@
 
 <span class="sd">        Args:</span>
 <span class="sd">            description: The :class:`~jupedsim.Waypoint` or :class:`~jupedsim.Exit`.</span>
-<span class="sd">            name: Unique among the targets of this simulation, if given. Used in</span>
-<span class="sd">                reprs, error messages and :meth:`target`.</span>
+<span class="sd">            name: Unique among the targets of this simulation, unless empty, which</span>
+<span class="sd">                means no name. Used in reprs, error messages and :meth:`target`.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Handle to the new target.</span>
 
 <span class="sd">        Raises:</span>
+<span class="sd">            TypeError: if ``description`` is neither, or ``name`` is not a ``str``,</span>
+<span class="sd">                e.g. ``None``.</span>
 <span class="sd">            ValueError: if an area has holes, or a region belongs to another geometry.</span>
 <span class="sd">            SimulationError: if an area does not overlap its region, or the name is</span>
 <span class="sd">                already used.</span>
@@ -305,6 +310,7 @@
                 <span class="s2">"description must be a jupedsim.Waypoint or jupedsim.Exit, got "</span>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">description</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_checked_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="n">areas</span> <span class="o">=</span> <span class="p">[</span>
             <span class="p">(</span><span class="n">area</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_region_id</span><span class="p">(</span><span class="n">region</span><span class="p">))</span>
             <span class="k">for</span> <span class="n">area</span><span class="p">,</span> <span class="n">region</span> <span class="ow">in</span> <span class="n">description</span><span class="o">.</span><span class="n">areas</span>
@@ -321,7 +327,7 @@
 <div class="viewcode-block" id="Simulation.add_route">
 <a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.Simulation.add_route">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">add_route</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">transitions</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Transition</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">transitions</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Transition</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Route</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Add a route: a directed graph of targets, given by its transitions.</span>
 
@@ -337,17 +343,19 @@
 <span class="sd">                directions are ignored. A target that cannot be reached from</span>
 <span class="sd">                :data:`~jupedsim.AGENT_LOCATION` but leads into the route is a side</span>
 <span class="sd">                entry, see ``first_target`` of :meth:`add_agent`.</span>
-<span class="sd">            name: Unique among the routes of this simulation, if given. Used in</span>
-<span class="sd">                reprs, error messages and :meth:`route`.</span>
+<span class="sd">            name: Unique among the routes of this simulation, unless empty, which</span>
+<span class="sd">                means no name. Used in reprs, error messages and :meth:`route`.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Handle to the new route.</span>
 
 <span class="sd">        Raises:</span>
+<span class="sd">            TypeError: if ``name`` is not a ``str``, e.g. ``None``.</span>
 <span class="sd">            ValueError: if a target belongs to another simulation.</span>
 <span class="sd">            SimulationError: if the transitions do not form a route as described,</span>
 <span class="sd">                or the name is already used.</span>
 <span class="sd">        """</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_checked_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="n">native</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">transition</span> <span class="ow">in</span> <span class="n">transitions</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">transition</span><span class="o">.</span><span class="n">_targets</span><span class="p">():</span>
@@ -383,7 +391,7 @@
             <span class="o">|</span> <span class="n">WarpDriverModelState</span>
             <span class="o">|</span> <span class="n">Any</span>
         <span class="p">)</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Agent</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Add an agent to the simulation.</span>
 
@@ -408,20 +416,25 @@
 <span class="sd">                whatever type your :class:`~jupedsim.CustomOperationalModel` expects;</span>
 <span class="sd">                required. When adding agents with invalid parameters, or too close to</span>
 <span class="sd">                the boundary or other agents, this will cause an error.</span>
-<span class="sd">            name: Unique among the agents of this simulation, if given; free again</span>
-<span class="sd">                once its agent has left. Used in :meth:`agent`.</span>
+<span class="sd">            name: Unique among the agents of this simulation, unless empty, which</span>
+<span class="sd">                means no name; free again once its agent has left. Used in</span>
+<span class="sd">                :meth:`agent`.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Handle to the new agent.</span>
 
 <span class="sd">        Raises:</span>
-<span class="sd">            TypeError: if ``location`` is not a :class:`~jupedsim.Location`.</span>
+<span class="sd">            TypeError: if ``location`` is not a :class:`~jupedsim.Location`, or</span>
+<span class="sd">                ``name`` is not a ``str``, e.g. ``None``.</span>
 <span class="sd">            ValueError: if neither or both of ``route`` and ``steer_to`` are given,</span>
 <span class="sd">                or a handle belongs to another simulation.</span>
 <span class="sd">            SimulationError: if ``first_target`` is not part of the route, a location</span>
-<span class="sd">                belongs to another geometry, or the name is already used.</span>
+<span class="sd">                belongs to another geometry or cannot be routed (the floor field has</span>
+<span class="sd">                no walkable cell within two cells of it, which takes a dead end</span>
+<span class="sd">                narrower than two cells), or the name is already used.</span>
 <span class="sd">        """</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_checked_location</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">)</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_checked_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">state</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_default_state</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">InvalidValueError</span><span class="p">(</span>
@@ -712,6 +725,9 @@
 <span class="sd">        Args:</span>
 <span class="sd">            count: Number of iterations to advance</span>
 <span class="sd">        """</span>
+        <span class="c1"># Before the writer and the records are touched: called from a model</span>
+        <span class="c1"># callback, iterate is rejected and must leave them as they are.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">check_can_enter</span><span class="p">(</span><span class="s2">"iterate"</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_writer</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">iteration_count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_writer</span><span class="o">.</span><span class="n">begin_writing</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_writer</span><span class="o">.</span><span class="n">write_iteration_state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
@@ -753,6 +769,8 @@
 <span class="sd">        The simulation cannot be used afterwards: any further use raises a</span>
 <span class="sd">        SimulationError.</span>
 <span class="sd">        """</span>
+        <span class="c1"># Before the writer is closed, see iterate. Closing twice is fine.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">check_not_running</span><span class="p">(</span><span class="s2">"close"</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_writer</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_writer</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
@@ -821,9 +839,7 @@
 
 <div class="viewcode-block" id="Simulation.agents">
 <a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.Simulation.agents">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">agents</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="nb">filter</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Agent</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Agent</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">agents</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Agent</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Agents in the simulation.</span>
 
 <span class="sd">        The set of agents is snapshot when this method is called; agents added or removed afterwards</span>
@@ -831,25 +847,48 @@
 
 <span class="sd">        .. code:: python</span>
 
-<span class="sd">            for agent in sim.agents(</span>
-<span class="sd">                filter=lambda a: a.route == route_c and a.current_target == wp2</span>
+<span class="sd">            # Reroute a subset of agents using filter().</span>
+<span class="sd">            for agent in filter(</span>
+<span class="sd">                lambda a: a.route == route_c and a.current_target == wp2,</span>
+<span class="sd">                sim.agents(),</span>
 <span class="sd">            ):</span>
 <span class="sd">                agent.reroute(first_target=wp3)</span>
 
-<span class="sd">        Args:</span>
-<span class="sd">            filter: Selects the agents for which it returns ``True``; all agents if not</span>
-<span class="sd">                given.</span>
-
 <span class="sd">        Returns:</span>
-<span class="sd">            Iterator over handles to the agents. The handles resolve the agent on every</span>
-<span class="sd">            attribute access and stay valid across :func:`iterate` as long as the agent</span>
+<span class="sd">            Iterator over handles to all agents in the simulation. The handles resolve the agent on</span>
+<span class="sd">            every attribute access and stay valid across :func:`iterate` as long as the agent</span>
 <span class="sd">            exists.</span>
 <span class="sd">        """</span>
-        <span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">agent</span><span class="o">.</span><span class="n">id</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">agents</span><span class="p">()]</span>
-        <span class="n">handles</span> <span class="o">=</span> <span class="p">(</span><span class="n">Agent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">agent_id</span><span class="p">)</span> <span class="k">for</span> <span class="n">agent_id</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">filter</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">handles</span>
-        <span class="k">return</span> <span class="p">(</span><span class="n">agent</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">handles</span> <span class="k">if</span> <span class="nb">filter</span><span class="p">(</span><span class="n">agent</span><span class="p">))</span></div>
+        <span class="k">return</span> <span class="p">(</span><span class="n">Agent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">agent_id</span><span class="p">)</span> <span class="k">for</span> <span class="n">agent_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">agent_ids</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="Simulation.agent_locations">
+<a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.Simulation.agent_locations">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">agent_locations</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span>
+        <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">],</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">]</span>
+    <span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Ids, positions and region ids of all agents as numpy arrays.</span>
+
+<span class="sd">        Reads all agents in one call, which is much faster than reading</span>
+<span class="sd">        ``agent.location`` for each agent from :func:`agents`, for example in</span>
+<span class="sd">        trajectory writers or plotting loops. The arrays are a copy taken when</span>
+<span class="sd">        this method is called; they do not change when the simulation advances.</span>
+<span class="sd">        Row ``i`` of all three arrays belongs to the same agent; the order of</span>
+<span class="sd">        the agents is unspecified.</span>
+
+<span class="sd">        .. code:: python</span>
+
+<span class="sd">            ids, xyz, region_ids = sim.agent_locations()</span>
+<span class="sd">            plt.scatter(xyz[:, 0], xyz[:, 1])</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ``(ids, xyz, region_ids)``: the agent ids with shape ``(n,)``, the</span>
+<span class="sd">            positions ``x, y, z`` with shape ``(n, 3)`` and the region ids with</span>
+<span class="sd">            shape ``(n,)``.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">agent_locations</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="Simulation.agent">
@@ -874,12 +913,9 @@
             <span class="k">raise</span> <span class="n">InvalidTypeError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"key must be an agent id or name, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
-        <span class="c1"># Fails on a closed simulation with its own error, unlike the lookup below.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">agent_count</span><span class="p">()</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">agent</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
-        <span class="k">except</span> <span class="n">NotFoundError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">NotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no agent with id </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="c1"># Fails on a closed simulation with its own error.</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">has_agent</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">NotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no agent with id </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">Agent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span></div>
 
 
@@ -919,11 +955,16 @@
         <span class="k">return</span> <span class="p">[</span><span class="n">Route</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">route_ids</span><span class="p">()]</span></div>
 
 
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_uses_custom_model</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__uses_custom_model</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">_lookup</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="n">handles</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">_Handle</span><span class="p">],</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_Handle</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="k">for</span> <span class="n">handle</span> <span class="ow">in</span> <span class="n">handles</span><span class="p">:</span>
+            <span class="c1"># The empty name is the name of nothing: whatever has none has it.</span>
+            <span class="k">for</span> <span class="n">handle</span> <span class="ow">in</span> <span class="n">handles</span> <span class="k">if</span> <span class="n">key</span> <span class="k">else</span> <span class="p">():</span>
                 <span class="k">if</span> <span class="n">handle</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">key</span><span class="p">:</span>
                     <span class="k">return</span> <span class="n">handle</span>
             <span class="k">raise</span> <span class="n">NotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2"> named </span><span class="si">{</span><span class="n">key</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
@@ -944,8 +985,14 @@
             <span class="p">)</span>
         <span class="k">if</span> <span class="n">handle</span><span class="o">.</span><span class="n">_simulation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="p">:</span>
             <span class="n">word</span> <span class="o">=</span> <span class="s2">"Target"</span> <span class="k">if</span> <span class="n">kind</span> <span class="ow">is</span> <span class="n">RouteTarget</span> <span class="k">else</span> <span class="n">kind</span><span class="o">.</span><span class="vm">__name__</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">label</span> <span class="o">=</span> <span class="n">id_and_name</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">SimulationError</span><span class="p">:</span>
+                <span class="c1"># The name of an agent that has left its simulation cannot be</span>
+                <span class="c1"># read any more; whose handle it is still has to be said.</span>
+                <span class="n">label</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">handle</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
             <span class="k">raise</span> <span class="n">InvalidValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">word</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">id_and_name</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span><span class="si">}</span><span class="s2"> belongs to another simulation"</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">word</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> belongs to another simulation"</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="n">handle</span>
 
@@ -969,6 +1016,17 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_by_region</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">_Value</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Region</span><span class="p">,</span> <span class="n">_Value</span><span class="p">]:</span>
         <span class="n">geometry</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">geometry</span>
         <span class="k">return</span> <span class="p">{</span><span class="n">geometry</span><span class="o">.</span><span class="n">region</span><span class="p">(</span><span class="n">region_id</span><span class="p">):</span> <span class="n">v</span> <span class="k">for</span> <span class="n">region_id</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">by_id</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_checked_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="c1"># The bindings reject anything but a string with a list of their</span>
+        <span class="c1"># overloads that never mentions the name. None is the likely mistake:</span>
+        <span class="c1"># it is not "no name", the empty string is.</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">InvalidTypeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s1">'name must be a str, "" for no name, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">'</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">name</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_checked_location</span><span class="p">(</span><span class="n">location</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">what</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Location</span><span class="p">:</span>
@@ -1053,7 +1111,7 @@
 
 </pre></div>
 </div>
-<footer class="report-footer">Last updated 2026-11-26</footer>
+<footer class="report-footer">Last updated 2026-12-03</footer>
 </article>
 </div>
 </main><footer class="site-footer"><div class="site-footer-inner">
