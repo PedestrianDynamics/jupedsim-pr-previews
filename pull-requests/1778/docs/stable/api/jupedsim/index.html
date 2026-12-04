@@ -8,18 +8,18 @@
     <title>jupedsim &#8212; JuPedSim  documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
-    <link rel="stylesheet" type="text/css" href="../../_static/jupedsim-style.css?v=df79899f" />
-    <link rel="stylesheet" type="text/css" href="../../_static/chroma-dark.css?v=9526b014" />
-    <link rel="stylesheet" type="text/css" href="../../_static/book.css?v=7f8b60bd" />
-    <link rel="stylesheet" type="text/css" href="../../_static/site.css?v=29997707" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx.css?v=164699b4" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/content.css?v=f72f0f1e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=374d1bfc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/components.css?v=1571118e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments-dark.css?v=37dd6961" />
     <script src="../../_static/documentation_options.js?v=7f41d439"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script defer="defer" src="../../_static/theme.js?v=07cb4702"></script>
+    <script defer="defer" src="../../_static/theme.js?v=385cc215"></script>
     <script defer="defer" src="../../_static/search.js?v=322617c8"></script>
     <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,8 +28,8 @@
     <link rel="canonical" href="https://www.jupedsim.org/docs/stable/api/jupedsim/index.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Cite JuPedSim" href="../../citation/citation.html" />
-    <link rel="prev" title="Disclaimer" href="../../disclaimer.html" />
+    <link rel="next" title="Tools for Debugging" href="../../debugging/index.html" />
+    <link rel="prev" title="Leader–Follower Dynamics with Direct Steering" href="../../notebooks/direct_steering.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
   </head><body>
@@ -71,46 +71,44 @@
 <select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1778/docs/versions.json" data-match="v2.0.0" data-page="api/jupedsim/index.html" hidden></select>
 <nav class="book-tree" aria-label="Documentation">
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../concepts/index.html">Concepts</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/index.html">User guide</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../concepts/geometry.html">Geometry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../concepts/routing.html">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../concepts/custom_serialization.html">Custom Serialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pedestrian_models/index.html">Pedestrian models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../concepts/output.html">Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Understanding simulation behaviour</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../pedestrian_models/index.html">Pedestrian Models</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../pedestrian_models/motivation_collision_free_speed_model.html">MotivationCollisionFreeSpeedModel (Rotational Steering)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../pedestrian_models/warp_driver_model.html">WarpDriver Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/models.html">Pedestrian models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/output.html">Output</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../notebooks/index.html">Notebooks</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/getting_started.html">Getting started</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html">Movement around Corners</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html#download">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/index.html">Examples</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html#download">Download</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html#download">Download</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html">Movement around Corners</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html#download">Download</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/motivation.html#download">Download</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html#download">Download</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/single-file.html">Simulating Single-File Movement</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/single-file.html#download">Download</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/motivation.html">Modelling Motivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
 </ul>
 </li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../debugging/index.html">Debugging</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation/citation.html">Cite JuPedSim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../history.html">History</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../disclaimer.html">Disclaimer</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../citation/citation.html">Cite JuPedSim</a></li>
 </ul>
 
 </nav>
@@ -344,8 +342,8 @@
 <dl class="py exception">
 <dt class="sig sig-object py" id="jupedsim.AgentNumberError">
 <em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">AgentNumberError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/jupedsim/distributions.html#AgentNumberError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#jupedsim.AgentNumberError" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#Exception" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Exception</span></code></a></p>
-<p>Common base class for all non-exit exceptions.</p>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
+<p>Inappropriate argument value (of correct type).</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="jupedsim.AgentNumberError.message">
 <span class="sig-name descname"><span class="pre">message</span></span><a class="headerlink" href="#jupedsim.AgentNumberError.message" title="Link to this definition">#</a></dt>
@@ -356,8 +354,8 @@
 <dl class="py exception">
 <dt class="sig sig-object py" id="jupedsim.IncorrectParameterError">
 <em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">IncorrectParameterError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/jupedsim/distributions.html#IncorrectParameterError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#jupedsim.IncorrectParameterError" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#Exception" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Exception</span></code></a></p>
-<p>Common base class for all non-exit exceptions.</p>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
+<p>Inappropriate argument value (of correct type).</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="jupedsim.IncorrectParameterError.message">
 <span class="sig-name descname"><span class="pre">message</span></span><a class="headerlink" href="#jupedsim.IncorrectParameterError.message" title="Link to this definition">#</a></dt>
@@ -366,10 +364,36 @@
 </dd></dl>
 
 <dl class="py exception">
+<dt class="sig sig-object py" id="jupedsim.InvalidTypeError">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">InvalidTypeError</span></span><a class="headerlink" href="#jupedsim.InvalidTypeError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#jupedsim.SimulationError" title="jupedsim.SimulationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SimulationError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TypeError</span></code></a></p>
+<p>Raised when an object has the wrong type, e.g. a state that belongs to
+another model. It is both a <a class="reference internal" href="#jupedsim.SimulationError" title="jupedsim.SimulationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationError</span></code></a> and a
+<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TypeError</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="jupedsim.InvalidValueError">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">InvalidValueError</span></span><a class="headerlink" href="#jupedsim.InvalidValueError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#jupedsim.SimulationError" title="jupedsim.SimulationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SimulationError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
+<p>Raised when a value is not allowed, e.g. an invalid polygon or a model
+parameter out of range. It is both a <a class="reference internal" href="#jupedsim.SimulationError" title="jupedsim.SimulationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationError</span></code></a> and a
+<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="jupedsim.JupedsimInternalError">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">JupedsimInternalError</span></span><a class="headerlink" href="#jupedsim.JupedsimInternalError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RuntimeError</span></code></a></p>
+<p>Raised when a check fails that should never fail. This is a bug in
+JuPedSim, please report it.</p>
+</dd></dl>
+
+<dl class="py exception">
 <dt class="sig sig-object py" id="jupedsim.NegativeValueError">
 <em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NegativeValueError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/jupedsim/distributions.html#NegativeValueError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#jupedsim.NegativeValueError" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#Exception" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Exception</span></code></a></p>
-<p>Common base class for all non-exit exceptions.</p>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
+<p>Inappropriate argument value (of correct type).</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="jupedsim.NegativeValueError.message">
 <span class="sig-name descname"><span class="pre">message</span></span><a class="headerlink" href="#jupedsim.NegativeValueError.message" title="Link to this definition">#</a></dt>
@@ -378,10 +402,18 @@
 </dd></dl>
 
 <dl class="py exception">
+<dt class="sig sig-object py" id="jupedsim.NotFoundError">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NotFoundError</span></span><a class="headerlink" href="#jupedsim.NotFoundError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#jupedsim.SimulationError" title="jupedsim.SimulationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SimulationError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KeyError</span></code></a></p>
+<p>Raised when an id refers to nothing, e.g. an unknown region or agent id.
+It is both a <a class="reference internal" href="#jupedsim.SimulationError" title="jupedsim.SimulationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationError</span></code></a> and a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeyError</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py exception">
 <dt class="sig sig-object py" id="jupedsim.OverlappingCirclesError">
 <em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">OverlappingCirclesError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/jupedsim/distributions.html#OverlappingCirclesError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#jupedsim.OverlappingCirclesError" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#Exception" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Exception</span></code></a></p>
-<p>Common base class for all non-exit exceptions.</p>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
+<p>Inappropriate argument value (of correct type).</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="jupedsim.OverlappingCirclesError.message">
 <span class="sig-name descname"><span class="pre">message</span></span><a class="headerlink" href="#jupedsim.OverlappingCirclesError.message" title="Link to this definition">#</a></dt>
@@ -3640,9 +3672,9 @@ a target, and no transition can lead to it.</p>
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-03</footer>
+<footer class="report-footer">Last updated 2026-12-04</footer>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../../disclaimer.html" rel="prev"><small>Previous</small>Disclaimer</a><a class="book-pagenav-next" href="../../citation/citation.html" rel="next"><small>Next</small>Cite JuPedSim</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../../notebooks/direct_steering.html" rel="prev"><small>Previous</small>Leader–Follower Dynamics with Direct Steering</a><a class="book-pagenav-next" href="../../debugging/index.html" rel="next"><small>Next</small>Tools for Debugging</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
@@ -3662,10 +3694,14 @@ a target, and no transition can lead to it.</p>
 <li><a class="reference internal" href="#jupedsim.IncorrectParameterError.message"><code class="docutils literal notranslate"><span class="pre">IncorrectParameterError.message</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#jupedsim.InvalidTypeError"><code class="docutils literal notranslate"><span class="pre">InvalidTypeError</span></code></a></li>
+<li><a class="reference internal" href="#jupedsim.InvalidValueError"><code class="docutils literal notranslate"><span class="pre">InvalidValueError</span></code></a></li>
+<li><a class="reference internal" href="#jupedsim.JupedsimInternalError"><code class="docutils literal notranslate"><span class="pre">JupedsimInternalError</span></code></a></li>
 <li><a class="reference internal" href="#jupedsim.NegativeValueError"><code class="docutils literal notranslate"><span class="pre">NegativeValueError</span></code></a><ul>
 <li><a class="reference internal" href="#jupedsim.NegativeValueError.message"><code class="docutils literal notranslate"><span class="pre">NegativeValueError.message</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#jupedsim.NotFoundError"><code class="docutils literal notranslate"><span class="pre">NotFoundError</span></code></a></li>
 <li><a class="reference internal" href="#jupedsim.OverlappingCirclesError"><code class="docutils literal notranslate"><span class="pre">OverlappingCirclesError</span></code></a><ul>
 <li><a class="reference internal" href="#jupedsim.OverlappingCirclesError.message"><code class="docutils literal notranslate"><span class="pre">OverlappingCirclesError.message</span></code></a></li>
 </ul>

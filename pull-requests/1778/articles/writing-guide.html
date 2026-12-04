@@ -8,17 +8,17 @@
     <title>Writing for jupedsim.org &#8212; JuPedSim  documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupedsim-style.css?v=df79899f" />
-    <link rel="stylesheet" type="text/css" href="../_static/chroma-dark.css?v=9526b014" />
-    <link rel="stylesheet" type="text/css" href="../_static/book.css?v=7f8b60bd" />
-    <link rel="stylesheet" type="text/css" href="../_static/site.css?v=29997707" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx.css?v=164699b4" />
+    <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../_static/content.css?v=f72f0f1e" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=374d1bfc" />
+    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=1571118e" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
     <script src="../_static/documentation_options.js?v=7f41d439"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script defer="defer" src="../_static/theme.js?v=07cb4702"></script>
+    <script defer="defer" src="../_static/theme.js?v=385cc215"></script>
     <script defer="defer" src="../_static/search.js?v=322617c8"></script>
     <script defer="defer" src="../_static/switcher.js?v=bc5f7bca"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -74,7 +74,7 @@
 <p class="report-kicker">Article</p>
 <h1 class="report-title">Writing for jupedsim.org</h1>
 <p class="report-subtitle">How to write articles and notes for jupedsim.org, and a live reference of the markup the website supports.</p>
-<p class="report-meta"><span class="meta-item">JuPedSim team</span><span class="meta-item"><time datetime="2026-09-28" data-pagefind-meta="date[datetime]">2026-09-28</time></span><span class="meta-item">739 words</span><span class="meta-item">4 min read</span>
+<p class="report-meta"><span class="meta-item">JuPedSim team</span><span class="meta-item"><time datetime="2026-09-28" data-pagefind-meta="date[datetime]">2026-09-28</time></span><span class="meta-item">1232 words</span><span class="meta-item">6 min read</span>
 </p>
 </header>
 <div class="report-body" data-pagefind-body>
@@ -96,6 +96,57 @@ first.</p>
 <code class="docutils literal notranslate"><span class="pre">jupedsim.org/www/notes/YYYY-MM-DD-slug.md</span></code>; the notes index picks it up automatically,
 newest first, and the note appears in the RSS feed at <code class="docutils literal notranslate"><span class="pre">/notes/feed.xml</span></code> and on
 the landing page.</p>
+</section>
+<section id="cookbook-recipes">
+<h2>Cookbook recipes<a class="headerlink" href="#cookbook-recipes" title="Link to this heading">#</a></h2>
+<p>The cookbook in the documentation (<code class="docutils literal notranslate"><span class="pre">jupedsim.org/docs/cookbook/</span></code>) answers
+questions of the form <em>How do I …?</em>. Each recipe solves one task with a
+complete script. Keep the runnable recipe beside its documentation: the script
+for the page <code class="docutils literal notranslate"><span class="pre">cookbook/routing.rst</span></code> lives in <code class="docutils literal notranslate"><span class="pre">cookbook/routing/</span></code>. Include code
+from that file, offer the complete script for download, and have CI run it.
+When the recipe promises a specific outcome, check that outcome.</p>
+<ul class="simple">
+<li><p>Show the whole script when the task is the whole script, for example a
+minimal simulation. Otherwise mark the part that matters with
+<code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">[recipe-start]</span></code> and <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">[recipe-end]</span></code> and include only that part with
+<code class="docutils literal notranslate"><span class="pre">literalinclude</span></code> and <code class="docutils literal notranslate"><span class="pre">:start-after:</span></code> / <code class="docutils literal notranslate"><span class="pre">:end-before:</span></code>. Markers keep the
+excerpt in place when the script changes; line numbers do not.</p></li>
+<li><p>Give the complete script with <code class="docutils literal notranslate"><span class="pre">:download:</span></code> and state the result the reader
+should see.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">python_modules/jupedsim/tests/test_examples.py</span></code> runs every script under
+<code class="docutils literal notranslate"><span class="pre">cookbook/</span></code> and the model examples in <code class="docutils literal notranslate"><span class="pre">pedestrian_models/</span></code>. When the page
+promises a result, print it in a fixed order and add the end of the printed
+line to <code class="docutils literal notranslate"><span class="pre">EXPECTED_OUTPUT</span></code> in that test. Leave out times and other values
+that can differ in the last digit between platforms.</p></li>
+</ul>
+</section>
+<section id="pages-that-explain-simulation-behaviour">
+<h2>Pages that explain simulation behaviour<a class="headerlink" href="#pages-that-explain-simulation-behaviour" title="Link to this heading">#</a></h2>
+<p>The user guide section <em>Understanding simulation behaviour</em> in the
+documentation (<code class="docutils literal notranslate"><span class="pre">jupedsim.org/docs/understanding/</span></code>) collects pages that start
+from behaviour users see in their own runs. A user brings their own simulation
+and wants to interpret it. A study, in contrast, follows an investigation we
+did, such as removing a column at a stair. Both need the same care
+with evidence; what the reader came to do decides where a page belongs.</p>
+<p>For each behaviour you explain, start with what the user sees, show a small
+example, explain the mechanism, and give the reader a check they can run. Each
+page covers several behaviours and keeps its symptom table and shared setup;
+each example follows these steps:</p>
+<ol class="arabic simple">
+<li><p><strong>Start with what the user sees</strong>, in the words they would use, for example
+“a single agent stops in front of the door”.</p></li>
+<li><p><strong>Show the smallest run that produces it</strong>, with a figure or a short clip.</p></li>
+<li><p><strong>Explain the mechanism</strong>, with values: which force, which parameter, which
+grid cell.</p></li>
+<li><p><strong>Give one check</strong> the reader can run on their own simulation, and say what
+each result of that check tells them.</p></li>
+</ol>
+<p>Keep figures, clips and parameter sweeps where they help with the check.
+A remedy without the mechanism (“try a smaller <code class="docutils literal notranslate"><span class="pre">dt</span></code>”) can hide the cause and
+leave the reader with a simulation they still misunderstand. Add each new
+symptom as a row to the table <em>What did you observe?</em> on the landing page
+<code class="docutils literal notranslate"><span class="pre">understanding/index.rst</span></code>, and put the script that reproduces the figures and
+numbers next to the page.</p>
 </section>
 <section id="front-matter">
 <h2>Front matter<a class="headerlink" href="#front-matter" title="Link to this heading">#</a></h2>
@@ -445,6 +496,10 @@ is reported as a build warning with the file and line.</p>
 <p><span class="caption-text">A figure with a caption. Put images next to the article or in <code class="docutils literal notranslate"><span class="pre">jupedsim.org/www/_static/</span></code>.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
+<p>Draw plots with the site’s plot style: a script that makes figures loads
+<code class="docutils literal notranslate"><span class="pre">jupedsim.org/theme/jupedsim.mplstyle</span></code> with <code class="docutils literal notranslate"><span class="pre">plt.style.use(...)</span></code> and picks
+colours from the slots <code class="docutils literal notranslate"><span class="pre">&quot;C0&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;C5&quot;</span></code>. Notebooks in the documentation get
+the style without loading it.</p>
 </section>
 <section id="footnotes">
 <h2>Footnotes<a class="headerlink" href="#footnotes" title="Link to this heading">#</a></h2>
@@ -474,6 +529,8 @@ is reported as a build warning with the file and line.</p>
 <ul>
 <li><a class="reference internal" href="#">Writing for jupedsim.org</a><ul>
 <li><a class="reference internal" href="#articles-and-notes">Articles and notes</a></li>
+<li><a class="reference internal" href="#cookbook-recipes">Cookbook recipes</a></li>
+<li><a class="reference internal" href="#pages-that-explain-simulation-behaviour">Pages that explain simulation behaviour</a></li>
 <li><a class="reference internal" href="#front-matter">Front matter</a></li>
 <li><a class="reference internal" href="#notebook-articles">Notebook articles</a></li>
 <li><a class="reference internal" href="#headings">Headings</a><ul>

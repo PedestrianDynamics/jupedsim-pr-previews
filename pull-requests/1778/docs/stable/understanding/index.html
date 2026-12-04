@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
+    <title>Understanding simulation behaviour &#8212; JuPedSim  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../_static/content.css?v=f72f0f1e" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=374d1bfc" />
+    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=1571118e" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
+    <script src="../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/understanding/index.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Floor fields: what to watch for" href="floor_field_pitfalls.html" />
+    <link rel="prev" title="Output" href="../concepts/output.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1778/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1778/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1778/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1778/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1778/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1778/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1778/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1778/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1778/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1778/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1778/docs/versions.json" data-match="v2.0.0" data-page="understanding/index.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/getting_started.html">Quickstart</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../user_guide/index.html">User guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pedestrian_models/index.html">Pedestrian models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/output.html">Output</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Understanding simulation behaviour</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/models.html">Pedestrian models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/output.html">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html">Movement around Corners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/single-file.html">Simulating Single-File Movement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/motivation.html">Modelling Motivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../citation/citation.html">Cite JuPedSim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer</a></li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Understanding simulation behaviour">
+<header class="report-header">
+<p class="report-kicker">Docs</p>
+<h1 class="report-title">Understanding simulation behaviour</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<section id="understanding-simulation-behaviour">
+<h1>Understanding simulation behaviour<a class="headerlink" href="#understanding-simulation-behaviour" title="Link to this heading">#</a></h1>
+<p>Why do agents ignore an open passage, overlap in front of a door, or walk close to the centre of an empty corridor?
+These pages start with behaviour you may see in your own runs.
+Each uses a small <em>JuPedSim</em> example to explain how the behaviour arises and what you can change or measure to understand your result.</p>
+<section id="what-did-you-observe">
+<h2>What did you observe?<a class="headerlink" href="#what-did-you-observe" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 45.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>What you observe</p></th>
+<th class="head"><p>Where to look</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Agents take a detour although the passage is open in your geometry.</p></td>
+<td><p>Plot the floor field and check whether the passage is open on the routing grid: <a class="reference internal" href="floor_field_pitfalls.html#the-silent-case"><span class="std std-ref">The silent case</span></a>, <a class="reference internal" href="floor_field_pitfalls.html#check-the-floor-field"><span class="std std-ref">Check the floor field</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Agents walk in lanes at a fixed distance from the walls of a corridor.</p></td>
+<td><p>Inspect the direction field and the effect of <code class="docutils literal notranslate"><span class="pre">wall_influence_radius</span></code>: <a class="reference internal" href="floor_field_pitfalls.html#speed-near-walls"><span class="std std-ref">Speed near walls</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>The bottleneck flow changes when you change <code class="docutils literal notranslate"><span class="pre">dt</span></code>.</p></td>
+<td><p>Compare the flow at <code class="docutils literal notranslate"><span class="pre">dt</span></code> and <code class="docutils literal notranslate"><span class="pre">dt</span> <span class="pre">/</span> <span class="pre">2</span></code> over several seeds: <a class="reference internal" href="time_step.html#dt-sweep"><span class="std std-ref">What a larger time step does</span></a>, <a class="reference internal" href="time_step.html#choosing-dt"><span class="std std-ref">Choosing the time step</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>The run stops with <code class="docutils literal notranslate"><span class="pre">move_on_surface():</span> <span class="pre">path</span> <span class="pre">hit</span> <span class="pre">a</span> <span class="pre">wall</span></code>.</p></td>
+<td><p>Check when it happens.
+If agents accelerate abruptly just after they were added, inspect their initial spacing and the forces: <a class="reference internal" href="model_parameters.html#overlapping-start"><span class="std std-ref">overlapping start</span></a>, <a class="reference internal" href="model_parameters.html#neighbour-repulsion"><span class="std std-ref">Neighbour repulsion: overlaps and oscillations</span></a>.
+Also check how far agents move in one time step: <a class="reference internal" href="time_step.html#dt-sweep"><span class="std std-ref">What a larger time step does</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Agents overlap each other or the walls.</p></td>
+<td><p>Inspect the initial positions.
+If bodies already overlap, check the spacing used to place the agents: <a class="reference internal" href="model_parameters.html#overlapping-start"><span class="std std-ref">overlapping start</span></a>.
+If overlaps develop during the run, check the neighbour or wall repulsion and repeat with a smaller time step: <a class="reference internal" href="model_parameters.html#neighbour-repulsion"><span class="std std-ref">Neighbour repulsion: overlaps and oscillations</span></a>, <a class="reference internal" href="model_parameters.html#wall-repulsion"><span class="std std-ref">Wall repulsion: agents leave the area or get stuck</span></a>, <a class="reference internal" href="time_step.html#dt-sweep"><span class="std std-ref">What a larger time step does</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>With the social force model, even a single agent stops in front of a narrow door.</p></td>
+<td><p>Look at the wall repulsion from the two door corners: <a class="reference internal" href="model_parameters.html#single-agent-door"><span class="std std-ref">Why does a single agent stop in front of an open door?</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>The flow through a door stops and does not resume.</p></td>
+<td><p>Plot the number of agents through the door against time, for several seeds: <a class="reference internal" href="model_parameters.html#clogging"><span class="std std-ref">Clogging at narrow doors</span></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-pages">
+<h2>The pages<a class="headerlink" href="#the-pages" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="floor_field_pitfalls.html"><span class="doc">Floor fields</span></a></p></td>
+<td><p>How the routing grid sees the geometry: closed passages, detours, and lanes along walls.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="time_step.html"><span class="doc">Time step</span></a></p></td>
+<td><p>What a larger <code class="docutils literal notranslate"><span class="pre">dt</span></code> does to overlaps, flows and thin targets, and how to choose it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="model_parameters.html"><span class="doc">Model parameters</span></a></p></td>
+<td><p>Overlaps, agents pushed into walls, single agents stuck at doors, and clogging.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-04</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../concepts/output.html" rel="prev"><small>Previous</small>Output</a><a class="book-pagenav-next" href="floor_field_pitfalls.html" rel="next"><small>Next</small>Floor fields: what to watch for</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">Understanding simulation behaviour</a><ul>
+<li><a class="reference internal" href="#what-did-you-observe">What did you observe?</a></li>
+<li><a class="reference internal" href="#the-pages">The pages</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1778/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1778/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>
