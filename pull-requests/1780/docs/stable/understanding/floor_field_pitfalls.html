@@ -72,6 +72,15 @@
 <nav class="book-tree" aria-label="Documentation">
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../notebooks/getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/output.html">Output</a></li>
+</ul>
+</li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Understanding simulation behaviour</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Floor fields</a></li>
 <li class="toctree-l2"><a class="reference internal" href="time_step.html">Time step</a></li>
@@ -92,20 +101,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Notebooks</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html">Movement around Corners</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/motivation.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/single-file.html">Simulating Single-File Movement</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/single-file.html#download">Download</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
@@ -402,7 +404,7 @@ Plot them over the geometry and check that every passage agents should use is co
 <p>The figure and the numbers on this page come from
 <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/blob/master/jupedsim.org/docs/understanding/floor_field_pitfalls/make_figures.py">make_figures.py</a>,
 next to the source of this page.
-They were computed with <em>JuPedSim</em> at commit <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/commit/d43237a77">d43237a</a>.
+They were computed with <em>JuPedSim</em> at commit <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/commit/880378eca">880378e</a>.
 To reproduce them, run it from the root of the repository with a build of <em>JuPedSim</em> on the path:</p>
 <div class="highlight-bash notranslate" data-lang="bash"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>&lt;build-dir&gt;/stage<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>jupedsim.org/docs/understanding/floor_field_pitfalls/make_figures.py
 </pre></div>

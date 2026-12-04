@@ -74,6 +74,15 @@
 <nav class="book-tree" aria-label="Documentation">
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../notebooks/getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/output.html">Output</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../understanding/index.html">Understanding simulation behaviour</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../understanding/floor_field_pitfalls.html">Floor fields</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../understanding/time_step.html">Time step</a></li>
@@ -94,20 +103,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Notebooks</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html">Movement around Corners</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/motivation.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/single-file.html">Simulating Single-File Movement</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/single-file.html#download">Download</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
@@ -136,7 +138,8 @@
 <p>JuPedSim allows creating pedestrian simulations with different microscopic
 models. Below is a list of all the models that are currently available. Please
 refer to the links in the respective section for a detailed discussion of the
-respective model.</p>
+respective model. To write a model of your own in Python, see
+<a class="reference internal" href="../cookbook/models.html"><span class="doc">Movement models</span></a>.</p>
 <section id="collision-free-speed-model">
 <h2>Collision Free Speed Model<a class="headerlink" href="#collision-free-speed-model" title="Link to this heading">#</a></h2>
 <p>The collision-free speed model is a mathematical approach designed for
@@ -200,6 +203,42 @@ available on <a class="reference external" href="https://PedestrianDynamics.org/
 <p>The original publication can be found at <a class="reference external" href="https://arxiv.org/abs/1512.05597">https://arxiv.org/abs/1512.05597</a></p>
 <p>How the repulsion and the time gap change overlaps, flows and clogging is shown
 in <a class="reference internal" href="../understanding/model_parameters.html"><span class="doc">Model parameters: what to watch for</span></a>.</p>
+<p class="rubric">Example</p>
+<p>The following script lets 20 agents leave a room through a door with this
+model. The model-wide parameters go to <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModel" title="jupedsim.CollisionFreeSpeedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code></a>, the
+parameters of each agent to <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModelState" title="jupedsim.CollisionFreeSpeedModelState"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModelState</span></code></a>, so agents can differ:</p>
+<div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span>
+    <span class="n">geometry</span><span class="o">=</span><span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">(),</span>
+    <span class="n">trajectory_writer</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">Hdf5TrajectoryWriter</span><span class="p">(</span>
+        <span class="n">output_file</span><span class="o">=</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">"collision_free_speed.h5"</span><span class="p">)</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">exit_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">region</span><span class="p">)]))</span>
+<span class="n">route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">([</span><span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">exit_</span><span class="p">)])</span>
+
+<span class="n">positions</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">distribute_by_number</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+    <span class="n">number_of_agents</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">distance_to_agents</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">distance_to_polygon</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">positions</span><span class="p">:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span>
+        <span class="n">region</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="o">*</span><span class="n">position</span><span class="p">),</span>
+        <span class="n">route</span><span class="o">=</span><span class="n">route</span><span class="p">,</span>
+        <span class="n">state</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModelState</span><span class="p">(</span>
+            <span class="n">desired_speed</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span>  <span class="c1"># m/s</span>
+            <span class="n">radius</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span>  <span class="c1"># m</span>
+            <span class="n">time_gap</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>  <span class="c1"># s, how closely agents follow each other</span>
+            <span class="n">strength_neighbor_repulsion</span><span class="o">=</span><span class="mf">2.8</span><span class="p">,</span>
+            <span class="n">range_neighbor_repulsion</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span>  <span class="c1"># m</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>Full script: <a class="reference download internal" download="" href="../_downloads/0af40140a8803e919eff5730f26abd0e/collision_free_speed.py"><code class="xref download docutils literal notranslate"><span class="pre">collision_free_speed.py</span></code></a></p>
 </section>
 <section id="anticipation-velocity-model">
 <h2>Anticipation Velocity Model<a class="headerlink" href="#anticipation-velocity-model" title="Link to this heading">#</a></h2>
@@ -296,6 +335,45 @@ available on the <a class="reference external" href="https://PedestrianDynamics.
 <a class="reference external" href="https://doi.org/10.1016/j.trc.2021.103464">Transportation Research Part C</a>.</p>
 <p>Why agents of this model can block each other at narrow doors is shown in
 <a class="reference internal" href="../understanding/model_parameters.html#clogging"><span class="std std-ref">Clogging at narrow doors</span></a>.</p>
+<p class="rubric">Example</p>
+<p>The following script lets 20 agents leave a room through a door with this
+model. The model-wide parameters go to <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.AnticipationVelocityModel" title="jupedsim.AnticipationVelocityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnticipationVelocityModel</span></code></a>, the
+parameters of each agent to <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.AnticipationVelocityModelState" title="jupedsim.AnticipationVelocityModelState"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnticipationVelocityModelState</span></code></a>, so agents can differ:</p>
+<div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">AnticipationVelocityModel</span><span class="p">(</span>
+        <span class="n">pushout_strength</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+        <span class="n">rng_seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>  <span class="c1"># agents draw random numbers from this seed</span>
+    <span class="p">),</span>
+    <span class="n">geometry</span><span class="o">=</span><span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">(),</span>
+    <span class="n">trajectory_writer</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">Hdf5TrajectoryWriter</span><span class="p">(</span>
+        <span class="n">output_file</span><span class="o">=</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">"anticipation_velocity.h5"</span><span class="p">)</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">exit_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">region</span><span class="p">)]))</span>
+<span class="n">route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">([</span><span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">exit_</span><span class="p">)])</span>
+
+<span class="n">positions</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">distribute_by_number</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+    <span class="n">number_of_agents</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">distance_to_agents</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">distance_to_polygon</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">positions</span><span class="p">:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span>
+        <span class="n">region</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="o">*</span><span class="n">position</span><span class="p">),</span>
+        <span class="n">route</span><span class="o">=</span><span class="n">route</span><span class="p">,</span>
+        <span class="n">state</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">AnticipationVelocityModelState</span><span class="p">(</span>
+            <span class="n">desired_speed</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span>  <span class="c1"># m/s</span>
+            <span class="n">radius</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>  <span class="c1"># m</span>
+            <span class="n">anticipation_time</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>  <span class="c1"># s, how far ahead agents look</span>
+            <span class="n">reaction_time</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>  <span class="c1"># s</span>
+            <span class="n">time_gap</span><span class="o">=</span><span class="mf">1.06</span><span class="p">,</span>  <span class="c1"># s</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>Full script: <a class="reference download internal" download="" href="../_downloads/ce7834eec2f35d67576cabb2246c5572/anticipation_velocity.py"><code class="xref download docutils literal notranslate"><span class="pre">anticipation_velocity.py</span></code></a></p>
 </section>
 <section id="generalized-centrifugal-force-model">
 <h2>Generalized Centrifugal Force Model<a class="headerlink" href="#generalized-centrifugal-force-model" title="Link to this heading">#</a></h2>
@@ -321,6 +399,48 @@ Espcially the following parameters are defined constant as:</p>
 <p>The original publication can be found at <a class="reference external" href="https://arxiv.org/abs/1008.4297">https://arxiv.org/abs/1008.4297</a></p>
 <p>Overlaps of the ellipses at the default values, and agents thrown against the
 walls by a strong repulsion, are shown in <a class="reference internal" href="../understanding/model_parameters.html#neighbour-repulsion"><span class="std std-ref">Neighbour repulsion: overlaps and oscillations</span></a>.</p>
+<p class="rubric">Example</p>
+<p>The following script lets 20 agents leave a room through a door with this
+model. The model-wide parameters go to <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.GeneralizedCentrifugalForceModel" title="jupedsim.GeneralizedCentrifugalForceModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeneralizedCentrifugalForceModel</span></code></a>, the
+parameters of each agent to <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.GeneralizedCentrifugalForceModelState" title="jupedsim.GeneralizedCentrifugalForceModelState"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeneralizedCentrifugalForceModelState</span></code></a>, so agents can differ:</p>
+<div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">GeneralizedCentrifugalForceModel</span><span class="p">(</span>
+        <span class="n">strength_neighbor_repulsion</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+        <span class="n">strength_wall_repulsion</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+        <span class="n">max_neighbor_interaction_distance</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>  <span class="c1"># m</span>
+        <span class="n">max_geometry_interaction_distance</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>  <span class="c1"># m</span>
+    <span class="p">),</span>
+    <span class="n">geometry</span><span class="o">=</span><span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">(),</span>
+    <span class="n">trajectory_writer</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">Hdf5TrajectoryWriter</span><span class="p">(</span>
+        <span class="n">output_file</span><span class="o">=</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">"generalized_centrifugal_force.h5"</span><span class="p">)</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">exit_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">region</span><span class="p">)]))</span>
+<span class="n">route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">([</span><span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">exit_</span><span class="p">)])</span>
+
+<span class="n">positions</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">distribute_by_number</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+    <span class="n">number_of_agents</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">distance_to_agents</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">distance_to_polygon</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">positions</span><span class="p">:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span>
+        <span class="n">region</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="o">*</span><span class="n">position</span><span class="p">),</span>
+        <span class="n">route</span><span class="o">=</span><span class="n">route</span><span class="p">,</span>
+        <span class="n">state</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">GeneralizedCentrifugalForceModelState</span><span class="p">(</span>
+            <span class="n">desired_speed</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span>  <span class="c1"># m/s</span>
+            <span class="n">tau</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>  <span class="c1"># s, time to reach the desired speed</span>
+            <span class="n">a_v</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>  <span class="c1"># how much the body stretches with speed</span>
+            <span class="n">a_min</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>  <span class="c1"># m, semi-axis in walking direction at rest</span>
+            <span class="n">b_min</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>  <span class="c1"># m, shoulder semi-axis when walking fast</span>
+            <span class="n">b_max</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>  <span class="c1"># m, shoulder semi-axis at rest</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>Full script: <a class="reference download internal" download="" href="../_downloads/edb867860df29f27077d696ac755445d/generalized_centrifugal_force.py"><code class="xref download docutils literal notranslate"><span class="pre">generalized_centrifugal_force.py</span></code></a></p>
 </section>
 <section id="social-force-model">
 <h2>Social Force Model<a class="headerlink" href="#social-force-model" title="Link to this heading">#</a></h2>
@@ -342,6 +462,46 @@ person force to avoid collisions with obstacles in the environment.</p>
 <p>What happens when agents start with overlapping bodies is shown in
 <a class="reference internal" href="../understanding/model_parameters.html#overlapping-start"><span class="std std-ref">overlapping start</span></a>, and why a single agent can stop in
 front of a narrow door in <a class="reference internal" href="../understanding/model_parameters.html#single-agent-door"><span class="std std-ref">Why does a single agent stop in front of an open door?</span></a>.</p>
+<p class="rubric">Example</p>
+<p>The following script lets 20 agents leave a room through a door with this
+model. The model-wide parameters go to <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.SocialForceModel" title="jupedsim.SocialForceModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SocialForceModel</span></code></a>, the
+parameters of each agent to <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.SocialForceModelState" title="jupedsim.SocialForceModelState"><code class="xref py py-class docutils literal notranslate"><span class="pre">SocialForceModelState</span></code></a>, so agents can differ:</p>
+<div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">SocialForceModel</span><span class="p">(</span>
+        <span class="n">body_force</span><span class="o">=</span><span class="mi">120000</span><span class="p">,</span>  <span class="c1"># kg/s², pushing on contact</span>
+        <span class="n">friction</span><span class="o">=</span><span class="mi">240000</span><span class="p">,</span>  <span class="c1"># kg/(m s), sliding friction on contact</span>
+    <span class="p">),</span>
+    <span class="n">geometry</span><span class="o">=</span><span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">(),</span>
+    <span class="n">trajectory_writer</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">Hdf5TrajectoryWriter</span><span class="p">(</span>
+        <span class="n">output_file</span><span class="o">=</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">"social_force.h5"</span><span class="p">)</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">exit_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">region</span><span class="p">)]))</span>
+<span class="n">route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">([</span><span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">exit_</span><span class="p">)])</span>
+
+<span class="n">positions</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">distribute_by_number</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+    <span class="n">number_of_agents</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">distance_to_agents</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">distance_to_polygon</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">positions</span><span class="p">:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span>
+        <span class="n">region</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="o">*</span><span class="n">position</span><span class="p">),</span>
+        <span class="n">route</span><span class="o">=</span><span class="n">route</span><span class="p">,</span>
+        <span class="n">state</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">SocialForceModelState</span><span class="p">(</span>
+            <span class="n">desired_speed</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span>  <span class="c1"># m/s</span>
+            <span class="n">radius</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>  <span class="c1"># m</span>
+            <span class="n">mass</span><span class="o">=</span><span class="mf">80.0</span><span class="p">,</span>  <span class="c1"># kg</span>
+            <span class="n">reaction_time</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>  <span class="c1"># s</span>
+            <span class="n">agent_scale</span><span class="o">=</span><span class="mf">2000.0</span><span class="p">,</span>  <span class="c1"># N, repulsion between agents</span>
+            <span class="n">obstacle_scale</span><span class="o">=</span><span class="mf">2000.0</span><span class="p">,</span>  <span class="c1"># N, repulsion from walls</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>Full script: <a class="reference download internal" download="" href="../_downloads/f30334a775e261a6d0ead11c5c4eaeb1/social_force.py"><code class="xref download docutils literal notranslate"><span class="pre">social_force.py</span></code></a></p>
 </section>
 <section id="warpdriver-model">
 <h2>WarpDriver Model<a class="headerlink" href="#warpdriver-model" title="Link to this heading">#</a></h2>
@@ -375,6 +535,44 @@ parameters.</p>
 <em>WarpDriver: Context-Aware Probabilistic Motion Prediction for Crowd
 Simulation</em>. IEEE Transactions on Visualization and Computer Graphics, 22(12),
 2466–2480.</p>
+<p class="rubric">Example</p>
+<p>The following script lets 20 agents leave a room through a door with this
+model. The model-wide parameters go to <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.WarpDriverModel" title="jupedsim.WarpDriverModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">WarpDriverModel</span></code></a>, the
+parameters of each agent to <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.WarpDriverModelState" title="jupedsim.WarpDriverModelState"><code class="xref py py-class docutils literal notranslate"><span class="pre">WarpDriverModelState</span></code></a>, so agents can differ:</p>
+<div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">WarpDriverModel</span><span class="p">(</span>
+        <span class="n">time_horizon</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>  <span class="c1"># s, how far ahead agents predict collisions</span>
+        <span class="n">step_size</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>  <span class="c1"># gradient descent step size</span>
+        <span class="n">num_samples</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>  <span class="c1"># points sampled on the predicted path</span>
+        <span class="n">rng_seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>  <span class="c1"># agents draw random numbers from this seed</span>
+    <span class="p">),</span>
+    <span class="n">geometry</span><span class="o">=</span><span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">(),</span>
+    <span class="n">trajectory_writer</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">Hdf5TrajectoryWriter</span><span class="p">(</span>
+        <span class="n">output_file</span><span class="o">=</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">"warp_driver.h5"</span><span class="p">)</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">exit_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">region</span><span class="p">)]))</span>
+<span class="n">route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">([</span><span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">exit_</span><span class="p">)])</span>
+
+<span class="n">positions</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">distribute_by_number</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+    <span class="n">number_of_agents</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">distance_to_agents</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">distance_to_polygon</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">positions</span><span class="p">:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span>
+        <span class="n">region</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="o">*</span><span class="n">position</span><span class="p">),</span>
+        <span class="n">route</span><span class="o">=</span><span class="n">route</span><span class="p">,</span>
+        <span class="n">state</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">WarpDriverModelState</span><span class="p">(</span>
+            <span class="n">desired_speed</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span>  <span class="c1"># m/s</span>
+            <span class="n">radius</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span>  <span class="c1"># m</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>Full script: <a class="reference download internal" download="" href="../_downloads/3fc5782c26ded1df2c90c9ed8ea736d7/warp_driver.py"><code class="xref download docutils literal notranslate"><span class="pre">warp_driver.py</span></code></a></p>
 <div class="toctree-wrapper compound">
 </div>
 </section>
