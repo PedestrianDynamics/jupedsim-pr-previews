@@ -74,6 +74,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../notebooks/getting_started.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_guide/index.html">User guide</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../concepts/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/simulation.html">Simulation and agents</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../concepts/routing.html">Routing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../pedestrian_models/index.html">Pedestrian models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../concepts/output.html">Output</a></li>
@@ -122,7 +123,8 @@
 <div class="report-body" data-pagefind-body>
 <section id="agents">
 <h1>Agents<a class="headerlink" href="#agents" title="Link to this heading">#</a></h1>
-<p>These recipes place agents, give them their own parameters, add and remove them while the simulation runs, and find them by position or name.</p>
+<p>These recipes place agents, give them their own parameters, add and remove them while the simulation runs, and find them by position or name.
+How agents, their state and their handles work is explained in <a class="reference internal" href="../concepts/simulation.html"><span class="doc">Simulation and agents</span></a>.</p>
 <section id="place-agents-in-an-area">
 <h2>Place agents in an area<a class="headerlink" href="#place-agents-in-an-area" title="Link to this heading">#</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">distribute_*</span></code> functions compute start positions: lists of <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> points inside a polygon that keep a minimum distance to each other and to the polygon’s boundary.
