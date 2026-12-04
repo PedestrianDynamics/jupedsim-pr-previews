@@ -8,18 +8,18 @@
     <title>Time step: what to watch for &#8212; JuPedSim  documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupedsim-style.css?v=df79899f" />
-    <link rel="stylesheet" type="text/css" href="../_static/chroma-dark.css?v=9526b014" />
-    <link rel="stylesheet" type="text/css" href="../_static/book.css?v=7f8b60bd" />
-    <link rel="stylesheet" type="text/css" href="../_static/site.css?v=34df8e08" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx.css?v=164699b4" />
+    <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=374d1bfc" />
+    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=1571118e" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
     <script src="../_static/documentation_options.js?v=7f41d439"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script defer="defer" src="../_static/theme.js?v=07cb4702"></script>
+    <script defer="defer" src="../_static/theme.js?v=385cc215"></script>
     <script defer="defer" src="../_static/search.js?v=322617c8"></script>
     <script defer="defer" src="../_static/switcher.js?v=bc5f7bca"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -170,7 +170,7 @@ The length of that jump is what to compare with the geometry and with the distan
 </tr>
 </tbody>
 </table>
-<p>For comparison: agents have a radius of 0.15 m to 0.3 m, the wall repulsion of the collision-free speed model decays within about 2 cm (<code class="docutils literal notranslate"><span class="pre">range_geometry_repulsion=0.021</span></code>), and the anticipation velocity model keeps agents 10 cm from walls (<code class="docutils literal notranslate"><span class="pre">wall_buffer_distance=0.1</span></code>).</p>
+<p>For comparison: agents have a radius of 15 cm to 30 cm, the wall repulsion of the collision-free speed model decays within about 2 cm (<code class="docutils literal notranslate"><span class="pre">range_geometry_repulsion=0.021</span></code>), and the anticipation velocity model keeps agents 10 cm from walls (<code class="docutils literal notranslate"><span class="pre">wall_buffer_distance=0.1</span></code>).</p>
 </section>
 <section id="symptoms">
 <h2>Symptoms<a class="headerlink" href="#symptoms" title="Link to this heading">#</a></h2>
@@ -236,24 +236,26 @@ The dotted line marks the default of 0.01 s.</span><a class="headerlink" href="#
 <p>What changes with <code class="docutils literal notranslate"><span class="pre">dt</span></code>:</p>
 <ul class="simple">
 <li><p><strong>Results.</strong>
-The flow of the collision-free speed model varies by up to 9 % between seeds.
-Up to 0.01 s, the differences to the reference stay within that scatter; from 0.02 s on, the flow decreases steadily, by 5 % at 0.02 s and 10 % at 0.1 s.
-The flow of the 2016 variant stays within 7 % of the reference up to 0.02 s, and is 20 % lower at 0.05 s and 35 % at 0.1 s.
-The flows of the WarpDriver model and the social force model change by at most 5 % up to the largest <code class="docutils literal notranslate"><span class="pre">dt</span></code> they ran at, and so does the flow of the generalized centrifugal force model up to 0.02 s.
-The flow of the anticipation velocity model does not change, except at 0.075 s, where one of five runs stopped with 30 of 40 agents through.
+The flow of the collision-free speed model decreases steadily with <code class="docutils literal notranslate"><span class="pre">dt</span></code>: by 3 % at 0.005 s, 8 % at 0.01 s, 10 % at 0.02 s and 15 % at 0.1 s.
+At the reference, its standard deviation between seeds is 8 %, so the decrease at the default is about one standard deviation.
+The flow of the 2016 variant stays within 3 % of the reference up to 0.02 s, and is 8 % lower at 0.05 s and 14 % at 0.1 s.
+The flow of the WarpDriver model changes by at most 4 %, that of the social force model by at most 5 % up to 0.05 s.
+At 0.075 s, two agents of the social force model did not pass the door in every run.
+The flow of the generalized centrifugal force model is 6 % lower at 0.01 s and 10 % at 0.02 s.
+The flow of the anticipation velocity model changes by at most 6 %; at the reference, one of five runs stopped with 30 of 40 agents through.
 This model can clog at a door with any time step, so a single stuck run does not show an effect of <code class="docutils literal notranslate"><span class="pre">dt</span></code>.</p></li>
 <li><p><strong>Overlaps.</strong>
 The collision-free speed model starts to overlap walls at 0.05 s, when a step (6 cm) is several times the 2 cm within which its wall repulsion decays.
 The 2016 variant overlaps walls already at 0.01 s, and the overlap grows with <code class="docutils literal notranslate"><span class="pre">dt</span></code> to 11 cm at 0.1 s, about one step.
-How often grows as well: at 0.02 s, 0.16 % of the checked positions of the 2016 variant overlapped a wall, at 0.1 s 3.5 %; for the collision-free speed model 0.14 % at 0.05 s and 1.3 % at 0.1 s.
-The anticipation velocity model lets agents overlap each other from 0.05 s, the WarpDriver model from 0.075 s; these overlaps are rare, at most 0.14 % of the positions.</p></li>
+How often grows as well: at 0.02 s, 0.22 % of the checked positions of the 2016 variant overlapped a wall, at 0.1 s 4.7 %; for the collision-free speed model 0.23 % at 0.05 s and 1.7 % at 0.1 s.
+The anticipation velocity model lets agents overlap each other from 0.02 s, the WarpDriver model at 0.005 s and from 0.05 s; these overlaps are rare, at most 0.56 % of the positions.</p></li>
 <li><p><strong>Errors.</strong>
-The generalized centrifugal force model failed with <code class="docutils literal notranslate"><span class="pre">move_on_surface():</span> <span class="pre">path</span> <span class="pre">hit</span> <span class="pre">a</span> <span class="pre">wall</span></code> in all runs from 0.05 s on, the social force model in three of five runs at 0.1 s.
+The generalized centrifugal force model failed with <code class="docutils literal notranslate"><span class="pre">move_on_surface():</span> <span class="pre">path</span> <span class="pre">hit</span> <span class="pre">a</span> <span class="pre">wall</span></code> in all runs from 0.05 s on, the social force model in four of five runs at 0.1 s.
 Their forces are stiff: a step that is too long turns a small overlap into a large push.</p></li>
 <li><p><strong>Run time</strong> halves with every doubling of <code class="docutils literal notranslate"><span class="pre">dt</span></code>.</p></li>
 </ul>
-<p>With the default of 0.01 s, no run failed and only the 2016 variant overlapped walls, by 4 mm.
-At 0.02 s, the flow of the collision-free speed model was already 5 % lower than at the reference.
+<p>With the default of 0.01 s, no run failed and only the 2016 variant overlapped walls, by 6 mm.
+At 0.02 s, the flow of the collision-free speed model was 10 % lower than at the reference, 3 % lower than at the default.
 Discussion <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/discussions/1306">#1306</a> found the same direction for the collision-free speed model of <em>JuPedSim</em> 1.x: 2.42/s to 2.57/s at 0.01 s against 2.31/s to 2.38/s at 0.02 s.</p>
 <section id="numerical-or-model">
 <h3>Numerical or model?<a class="headerlink" href="#numerical-or-model" title="Link to this heading">#</a></h3>
@@ -261,7 +263,7 @@ Discussion <a class="reference external" href="https://github.com/PedestrianDyna
 To tell the two apart, compare with a smaller <code class="docutils literal notranslate"><span class="pre">dt</span></code>: an effect that shrinks with <code class="docutils literal notranslate"><span class="pre">dt</span></code> is numerical, one that stays is the model’s or its parameters’, and a smaller <code class="docutils literal notranslate"><span class="pre">dt</span></code> does not remove it.
 In the sweep, the wall overlaps of both collision-free speed models are numerical: they grow with the step.</p>
 <p>The generalized centrifugal force model shows both.
-With its defaults, its flow is low, 0.40 /s, at every <code class="docutils literal notranslate"><span class="pre">dt</span></code> up to 0.02 s, within 3 % of the reference.
+With its defaults, its flow is low, 0.42 /s to 0.46 /s, at every <code class="docutils literal notranslate"><span class="pre">dt</span></code> up to 0.02 s, within 10 % of the reference.
 The low flow therefore comes from the model and its parameters, not from <code class="docutils literal notranslate"><span class="pre">dt</span></code>.
 From 0.05 s on, every run fails, which is numerical.</p>
 <p>For the social force model in general, Köster et al. <a class="footnote-reference brackets" href="#koster2013" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> show that oscillations and collisions near targets come from the equations, which are not smooth there, and occur even with very small time steps.</p>
@@ -274,7 +276,7 @@ From 0.05 s on, every run fails, which is numerical.</p>
 For the model of Tordeux et al. (<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModelTordeux2016" title="jupedsim.CollisionFreeSpeedModelTordeux2016"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModelTordeux2016</span></code></a>), agents stay apart in discrete time if
 <span class="math notranslate nohighlight">\(\Delta t \le \min\{T/2,\ \ell(\sqrt{2}-1)/(v_0\sqrt{2})\}\)</span>,
 with the time gap <span class="math notranslate nohighlight">\(T\)</span>, the agent’s diameter <span class="math notranslate nohighlight">\(\ell\)</span> and its desired speed <span class="math notranslate nohighlight">\(v_0\)</span> <a class="footnote-reference brackets" href="#cfsm" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.
-With its defaults (<span class="math notranslate nohighlight">\(T\)</span> = 1 s, <span class="math notranslate nohighlight">\(\ell\)</span> = 0.4 m, <span class="math notranslate nohighlight">\(v_0\)</span> = 1.2 m/s) this gives 0.098 s, and its agents did not overlap each other in the sweep.
+With its defaults (<span class="math notranslate nohighlight">\(T\)</span> = 1 s, <span class="math notranslate nohighlight">\(\ell\)</span> = 0.4 m, <span class="math notranslate nohighlight">\(v_0\)</span> = 1.2 m/s) this gives 0.098 s, and its agents overlapped each other in the sweep only at 0.1 s, just above that bound.
 For <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModel" title="jupedsim.CollisionFreeSpeedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code></a> it gives 0.076 s (<span class="math notranslate nohighlight">\(T\)</span> = 0.956 s, <span class="math notranslate nohighlight">\(\ell\)</span> = 0.31 m), as an indication only, since that model differs from the 2016 one; its agents did not overlap each other in the sweep either.
 The bound says nothing about walls: both models overlapped walls well below it.</p></li>
 <li><p><strong>Social force model.</strong>
@@ -331,7 +333,7 @@ The same applies to your own loops that count iterations instead of reading <a c
 Run your scenario with <code class="docutils literal notranslate"><span class="pre">dt</span></code> and with <code class="docutils literal notranslate"><span class="pre">dt</span> <span class="pre">/</span> <span class="pre">2</span></code>, with several seeds, and compare the quantities you report, such as flow, evacuation time or densities.
 If the difference is within the scatter between seeds, <code class="docutils literal notranslate"><span class="pre">dt</span></code> is small enough for your question.</p></li>
 <li><p><strong>Do not go above 0.01 s without such a check.</strong>
-At 0.02 s the flow of the collision-free speed model was already 5 % lower, and from 0.05 s on the sweep above shows errors, overlaps or shifted results for most models.</p></li>
+At 0.02 s the flow of the collision-free speed model was 10 % lower than at the reference, and from 0.05 s on the sweep above shows errors, overlaps or shifted results for most models.</p></li>
 <li><p><strong>Keep the step short</strong> compared with the agent radius, the distance the model keeps from walls and the width of the smallest target: at 1.2 m/s, every 0.01 s of <code class="docutils literal notranslate"><span class="pre">dt</span></code> adds 1.2 cm to the step.</p></li>
 <li><p><strong>Use a smaller</strong> <code class="docutils literal notranslate"><span class="pre">dt</span></code> <strong>for stiffer force models</strong>, for example a larger <code class="docutils literal notranslate"><span class="pre">body_force</span></code> or a smaller <code class="docutils literal notranslate"><span class="pre">mass</span></code> in the social force model, and for studies of physical contact between agents.
 Contact forces act on a much shorter time scale than walking; such studies need their own convergence check (see discussion <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/discussions/1632">#1632</a>).</p></li>
@@ -341,6 +343,7 @@ Contact forces act on a much shorter time scale than walking; such studies need 
 <p>The figures and the numbers on this page come from
 <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/blob/master/jupedsim.org/docs/understanding/time_step/make_figures.py">make_figures.py</a>,
 next to the source of this page.
+They were computed with <em>JuPedSim</em> at commit <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/commit/d43237a77">d43237a</a>.
 To reproduce them, run it from the root of the repository with a build of <em>JuPedSim</em> on the path:</p>
 <div class="highlight-bash notranslate" data-lang="bash"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>&lt;build-dir&gt;/stage<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>jupedsim.org/docs/understanding/time_step/make_figures.py
 </pre></div>
@@ -365,7 +368,7 @@ It reuses the sweep results stored in <code class="docutils literal notranslate"
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-03</footer>
+<footer class="report-footer">Last updated 2026-12-04</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="floor_field_pitfalls.html" rel="prev"><small>Previous</small>Floor fields: what to watch for</a><a class="book-pagenav-next" href="model_parameters.html" rel="next"><small>Next</small>Model parameters: what to watch for</a>
 </nav>

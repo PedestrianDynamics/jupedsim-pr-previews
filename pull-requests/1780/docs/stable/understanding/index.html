@@ -8,18 +8,18 @@
     <title>Understanding simulation behaviour &#8212; JuPedSim  documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupedsim-style.css?v=df79899f" />
-    <link rel="stylesheet" type="text/css" href="../_static/chroma-dark.css?v=9526b014" />
-    <link rel="stylesheet" type="text/css" href="../_static/book.css?v=7f8b60bd" />
-    <link rel="stylesheet" type="text/css" href="../_static/site.css?v=34df8e08" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx.css?v=164699b4" />
+    <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=374d1bfc" />
+    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=1571118e" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
     <script src="../_static/documentation_options.js?v=7f41d439"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script defer="defer" src="../_static/theme.js?v=07cb4702"></script>
+    <script defer="defer" src="../_static/theme.js?v=385cc215"></script>
     <script defer="defer" src="../_static/search.js?v=322617c8"></script>
     <script defer="defer" src="../_static/switcher.js?v=bc5f7bca"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -148,7 +148,7 @@ Each uses a small <em>JuPedSim</em> example to explain how the behaviour arises 
 <tr class="row-even"><td><p>Agents take a detour although the passage is open in your geometry.</p></td>
 <td><p>Plot the floor field and check whether the passage is open on the routing grid: <a class="reference internal" href="floor_field_pitfalls.html#the-silent-case"><span class="std std-ref">The silent case</span></a>, <a class="reference internal" href="floor_field_pitfalls.html#check-the-floor-field"><span class="std std-ref">Check the floor field</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Agents form lanes near the centre of an otherwise empty corridor.</p></td>
+<tr class="row-odd"><td><p>Agents walk in lanes at a fixed distance from the walls of a corridor.</p></td>
 <td><p>Inspect the direction field and the effect of <code class="docutils literal notranslate"><span class="pre">wall_influence_radius</span></code>: <a class="reference internal" href="floor_field_pitfalls.html#speed-near-walls"><span class="std std-ref">Speed near walls</span></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p>The bottleneck flow changes when you change <code class="docutils literal notranslate"><span class="pre">dt</span></code>.</p></td>
@@ -182,7 +182,7 @@ If overlaps develop during the run, check the neighbour or wall repulsion and re
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="floor_field_pitfalls.html"><span class="doc">Floor fields</span></a></p></td>
-<td><p>How the routing grid sees the geometry: closed passages, detours, and lanes near the centre line.</p></td>
+<td><p>How the routing grid sees the geometry: closed passages, detours, and lanes along walls.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="time_step.html"><span class="doc">Time step</span></a></p></td>
 <td><p>What a larger <code class="docutils literal notranslate"><span class="pre">dt</span></code> does to overlaps, flows and thin targets, and how to choose it.</p></td>
@@ -198,7 +198,7 @@ If overlaps develop during the run, check the neighbour or wall repulsion and re
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-03</footer>
+<footer class="report-footer">Last updated 2026-12-04</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../notebooks/getting_started.html" rel="prev"><small>Previous</small>Getting started</a><a class="book-pagenav-next" href="floor_field_pitfalls.html" rel="next"><small>Next</small>Floor fields: what to watch for</a>
 </nav>
