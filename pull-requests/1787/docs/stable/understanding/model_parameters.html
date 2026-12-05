@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
+    <title>Model parameters: what to watch for &#8212; JuPedSim  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=374d1bfc" />
+    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=1571118e" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
+    <script src="../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/understanding/model_parameters.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Concepts" href="../concepts/index.html" />
+    <link rel="prev" title="Time step: what to watch for" href="time_step.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1787/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1787/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1787/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1787/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1787/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1787/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1787/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1787/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1787/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1787/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1787/docs/versions.json" data-match="v2.0.0" data-page="understanding/model_parameters.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/output.html">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Understanding simulation behaviour</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="floor_field_pitfalls.html">Floor fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="time_step.html">Time step</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Model parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/custom_serialization.html">Custom Serialization</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../pedestrian_models/index.html">Pedestrian Models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pedestrian_models/motivation_collision_free_speed_model.html">MotivationCollisionFreeSpeedModel (Rotational Steering)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pedestrian_models/warp_driver_model.html">WarpDriver Model</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Notebooks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html">Movement around Corners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/motivation.html">Modelling Motivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/single-file.html">Simulating Single-File Movement</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation/citation.html">Cite JuPedSim</a></li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Model parameters: what to watch for">
+<header class="report-header">
+<p class="report-kicker">Docs</p>
+<h1 class="report-title">Model parameters: what to watch for</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<section id="model-parameters-what-to-watch-for">
+<h1>Model parameters: what to watch for<a class="headerlink" href="#model-parameters-what-to-watch-for" title="Link to this heading">#</a></h1>
+<p>Every operational model has parameters that set how strongly agents repel each other and the walls, how far this repulsion reaches, and how much space an agent keeps in front of it.
+The defaults give plausible motion in simple scenarios.
+However, values far from the defaults can give motion that is plainly wrong, and <em>JuPedSim</em> rejects only values outside wide limits.
+In this page, we show the three problems users report most often: agents that overlap, agents that leave the walkable area, and agents that clog at a door.
+For each, we give the cause, how to recognise it and what to change.</p>
+<p>All results come from one scenario: agents leave an 8 m × 8 m room through a door 2 m long into a second room, as in the clips below.
+Unless stated otherwise, 30 agents start at least 1 m apart, the door is 1.2 m wide, <code class="docutils literal notranslate"><span class="pre">dt</span></code> is 0.01 s, and each value is the mean over 5 seeds.
+We change one parameter at a time, by a factor relative to its default.</p>
+<section id="symptoms">
+<h2>Symptoms<a class="headerlink" href="#symptoms" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 40.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Section</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Agents overlap each other.</p></td>
+<td><p>The neighbour repulsion is too weak, or the generalized centrifugal force model runs with its defaults.</p></td>
+<td><p><a class="reference internal" href="#neighbour-repulsion"><span class="std std-ref">Neighbour repulsion: overlaps and oscillations</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Agents move back and forth, the flow is low.</p></td>
+<td><p>The neighbour repulsion is too strong.</p></td>
+<td><p><a class="reference internal" href="#neighbour-repulsion"><span class="std std-ref">Neighbour repulsion: overlaps and oscillations</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">iterate()</span></code> fails with <code class="docutils literal notranslate"><span class="pre">move_on_surface():</span> <span class="pre">path</span> <span class="pre">hit</span> <span class="pre">a</span> <span class="pre">wall</span></code>.</p></td>
+<td><p>A force model with too strong neighbour repulsion, or a speed model without wall repulsion.</p></td>
+<td><p><a class="reference internal" href="#neighbour-repulsion"><span class="std std-ref">Neighbour repulsion: overlaps and oscillations</span></a>, <a class="reference internal" href="#wall-repulsion"><span class="std std-ref">Wall repulsion: agents leave the area or get stuck</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Agents overlap walls.</p></td>
+<td><p>The wall repulsion is too weak.</p></td>
+<td><p><a class="reference internal" href="#wall-repulsion"><span class="std std-ref">Wall repulsion: agents leave the area or get stuck</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>A single agent stops in front of a door, or just before an exit along a wall.</p></td>
+<td><p>The wall repulsion of the social force model reaches too far.</p></td>
+<td><p><a class="reference internal" href="#single-agent-door"><span class="std std-ref">Why does a single agent stop in front of an open door?</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>The flow through a door stops and does not resume.</p></td>
+<td><p>Clogging: a small time gap, or a door that is narrow compared with the agents.</p></td>
+<td><p><a class="reference internal" href="#clogging"><span class="std std-ref">Clogging at narrow doors</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Nothing looks wrong, but flow or evacuation time differ from data.</p></td>
+<td><p>Parameters that were not calibrated for the scenario.</p></td>
+<td><p><a class="reference internal" href="#silent-parameters"><span class="std std-ref">Parameters that change the result without a symptom</span></a></p></td>
+</tr>
+</tbody>
+</table>
+<p>The figures use these measures:</p>
+<ul class="simple">
+<li><p><strong>Overlap</strong>: share of agents whose body intersects another body (or a wall), sampled every 0.1 s.
+A body is a circle with the agent radius.
+For the generalized centrifugal force model it is an ellipse with the semi-axis <code class="docutils literal notranslate"><span class="pre">a_min</span></code> along the walking direction and the speed-dependent semi-axis between <code class="docutils literal notranslate"><span class="pre">b_min</span></code> and <code class="docutils literal notranslate"><span class="pre">b_max</span></code> across it.</p></li>
+<li><p><strong>Backward steps</strong>: share of steps in which an agent moves against its walking direction, given by the floor field, faster than 0.1 m/s.
+It depends on the scenario, since agents in a queue step back more often than agents walking freely; compare it only within one scenario.</p></li>
+<li><p><strong>Flow</strong>: number of agents that passed the middle of the door, minus one, divided by the time between the first and the last passage.</p></li>
+<li><p><strong>Failed run</strong>: <code class="docutils literal notranslate"><span class="pre">iterate()</span></code> raised a <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.SimulationError" title="jupedsim.SimulationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationError</span></code></a>.</p></li>
+</ul>
+</section>
+<section id="neighbour-repulsion-overlaps-and-oscillations">
+<span id="neighbour-repulsion"></span><h2>Neighbour repulsion: overlaps and oscillations<a class="headerlink" href="#neighbour-repulsion-overlaps-and-oscillations" title="Link to this heading">#</a></h2>
+<p>We vary <code class="docutils literal notranslate"><span class="pre">agent_scale</span></code> of the <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.SocialForceModel" title="jupedsim.SocialForceModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SocialForceModel</span></code></a> (default 2000 N), <code class="docutils literal notranslate"><span class="pre">strength_neighbor_repulsion</span></code> of the <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.GeneralizedCentrifugalForceModel" title="jupedsim.GeneralizedCentrifugalForceModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeneralizedCentrifugalForceModel</span></code></a> (default 0.3) and <code class="docutils literal notranslate"><span class="pre">strength_neighbor_repulsion</span></code> of the <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModel" title="jupedsim.CollisionFreeSpeedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code></a> (default 3.34).</p>
+<figure class="align-default" id="id3">
+<img alt="Four panels against the strength of the neighbour repulsion, from 0.1 to 30 times the default, for three models: share of overlapping agents, share of backward steps, flow through the door and share of failed runs." src="../_images/neighbour_repulsion.png" />
+<figcaption>
+<p><span class="caption-text">Overlaps, backward steps, flow and failed runs against the strength of the neighbour repulsion.
+Mean over 5 seeds; overlaps, backward steps and flow only over runs without an error.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>In a force-based model the repulsion has to do two things.
+It keeps agents apart, and it must not push them backward.
+These two requirements conflict <a class="footnote-reference brackets" href="#chraibi2013" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.
+A repulsion strong enough to prevent overlaps makes agents oscillate, and a repulsion weak enough to avoid oscillations lets them overlap.
+The figure shows this for the social force model.
+At 0.1 times the default, 12.2 % of the agents overlap another agent.
+At the default, no agent overlaps.
+However, 7.4 % of all steps go backward, and at 30 times the default 10.8 %.
+At the same time, the flow drops from 0.48 /s to 0.28 /s.</p>
+<video controls muted playsinline preload="metadata" width="100%" src="../_static/model_parameters/duality.mp4"></video><p>The generalized centrifugal force model overlaps already at its defaults: 23.8 % of the agents overlap another one.
+The flow is 0.44 /s.
+The default ellipse of a standing agent is 0.8 m wide (<code class="docutils literal notranslate"><span class="pre">b_max=0.4</span></code>), so two slow agents do not fit side by side into the 1.2 m door.
+However, the width is not the main reason for the low flow: with <code class="docutils literal notranslate"><span class="pre">b_max=0.2</span></code> the overlaps drop to 10.4 %, but the flow rises only to 0.53 /s.
+At 3 times the default strength, no agent overlaps.
+However, only 16 of 30 agents pass the door within 90 s.
+At 10 times the default, all 5 runs stop after 0.97 s on average with <code class="docutils literal notranslate"><span class="pre">path</span> <span class="pre">hit</span> <span class="pre">a</span> <span class="pre">wall</span></code>.
+The repulsion between the starting positions throws agents against the walls, as the clip shows.</p>
+<video controls muted playsinline preload="metadata" width="100%" src="../_static/model_parameters/strong_repulsion.mp4"></video><p>In <em>JuPedSim</em> 1.x such agents crossed the walls and left the walkable area.
+Since 2.0, an agent’s centre cannot cross a wall.
+Instead, the run stops with <code class="docutils literal notranslate"><span class="pre">move_on_surface():</span> <span class="pre">path</span> <span class="pre">hit</span> <span class="pre">a</span> <span class="pre">wall</span></code>.
+However, the body of an agent can still overlap a wall, see <a class="reference internal" href="#wall-repulsion"><span class="std std-ref">Wall repulsion: agents leave the area or get stuck</span></a>.</p>
+<p id="overlapping-start">The social force model shows the same failure with its default parameters, when the agents start too close.
+We place 80 agents at least 0.5 m apart.
+With the default radius of 0.3 m, many bodies overlap at the start, and <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.add_agent" title="jupedsim.Simulation.add_agent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_agent()</span></code></a> accepts them (see <a class="reference internal" href="#model-checks"><span class="std std-ref">What JuPedSim checks</span></a>).
+The contact force between overlapping bodies (<code class="docutils literal notranslate"><span class="pre">body_force</span></code>, 120000 N/m) accelerates the agents.
+Within a few steps, the speeds grow to up to 310 m/s, i.e. 3 m per step (5 seeds; 248 m/s in the run of the clip).
+All 5 runs stop after 0.05 s to 0.08 s with <code class="docutils literal notranslate"><span class="pre">path</span> <span class="pre">hit</span> <span class="pre">a</span> <span class="pre">wall</span></code>.
+In the clip, the black lines show the next step of the fast agents, which reaches through the walls.</p>
+<video controls muted playsinline preload="metadata" width="100%" src="../_static/model_parameters/sfm_overlapping_start.mp4"></video><p>With half the time step, the runs do not stop.
+However, the agents still reach 25 m/s.
+A smaller time step therefore removes the error, but not its cause.
+The remedy is a start without overlaps: with a radius of 0.26 m at the same positions, no agent is faster than 2 m/s.
+The speed models have no contact force and do not show this failure.</p>
+<p>The collision-free speed model shows no overlaps at any strength, since an agent stops before it touches the agent in front of it.
+However, backward steps increase from 1.1 % at the default to 15.4 % at 30 times the default, and the flow drops from 2.16 /s to 1.56 /s.</p>
+</section>
+<section id="wall-repulsion-agents-leave-the-area-or-get-stuck">
+<span id="wall-repulsion"></span><h2>Wall repulsion: agents leave the area or get stuck<a class="headerlink" href="#wall-repulsion-agents-leave-the-area-or-get-stuck" title="Link to this heading">#</a></h2>
+<p>We vary <code class="docutils literal notranslate"><span class="pre">obstacle_scale</span></code> of the social force model (default 2000 N), <code class="docutils literal notranslate"><span class="pre">strength_wall_repulsion</span></code> of the generalized centrifugal force model (default 0.2) and <code class="docutils literal notranslate"><span class="pre">strength_geometry_repulsion</span></code> of the collision-free speed model (default 5.77).</p>
+<figure class="align-default" id="id4">
+<img alt="Three panels against the strength of the wall repulsion, from 0 to 10 times the default, for three models: share of agents overlapping a wall, flow through the door and share of failed runs." src="../_images/wall_repulsion.png" />
+<figcaption>
+<p><span class="caption-text">Wall overlaps, flow and failed runs against the strength of the wall repulsion (mean over 5 seeds).</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Without wall repulsion, nothing keeps an agent of the collision-free speed model away from a wall.
+All 5 runs stop after 4.7 s on average with <code class="docutils literal notranslate"><span class="pre">path</span> <span class="pre">hit</span> <span class="pre">a</span> <span class="pre">wall</span></code>.
+At 0.1 times the default, the runs complete.
+However, 0.27 % of the agents overlap a wall, and the flow rises from 2.16 /s to 2.37 /s, since the door is effectively wider.
+The social force model does not stop without wall repulsion.
+Instead, 20.0 % of its agents overlap a wall, and 5.5 % at 0.1 times the default.
+The wall repulsion of the generalized centrifugal force model has little effect up to 3 times its default.</p>
+<video controls muted playsinline preload="metadata" width="100%" src="../_static/model_parameters/no_wall_repulsion.mp4"></video><p>Too much wall repulsion makes the door narrower.
+At 10 times the default, only 24 of 30 agents of the social force model pass within 90 s, and the flow drops from 0.48 /s to 0.34 /s.</p>
+<section id="why-does-a-single-agent-stop-in-front-of-an-open-door">
+<span id="single-agent-door"></span><h3>Why does a single agent stop in front of an open door?<a class="headerlink" href="#why-does-a-single-agent-stop-in-front-of-an-open-door" title="Link to this heading">#</a></h3>
+<p>Try the same door with one agent.
+In the social force model, repulsion from the two corners can stop the agent before it enters the opening.
+This happens even with the default values.
+The wall force is <code class="docutils literal notranslate"><span class="pre">obstacle_scale</span></code> × exp((<code class="docutils literal notranslate"><span class="pre">radius</span></code> − <em>d</em>) / <code class="docutils literal notranslate"><span class="pre">force_distance</span></code>), with <em>d</em> the distance of the agent’s centre from the wall.
+It reaches beyond the body.
+An agent walking towards a wall stops where this force equals its driving force <code class="docutils literal notranslate"><span class="pre">mass</span></code> × <code class="docutils literal notranslate"><span class="pre">desired_speed</span></code> / <code class="docutils literal notranslate"><span class="pre">reaction_time</span></code>, i.e. 128 N with the defaults.
+That is 0.52 m from the wall, 0.22 m in front of its body.
+Therefore, an exit area along a wall must reach further than 0.52 m from that wall, otherwise the agent never enters it.
+The two corners of a door push back in the same way.
+From the balance of forces we estimate that a single agent with default values cannot enter a door narrower than 0.92 m.
+In the simulation it gets stuck at 0.88 m and passes at 0.90 m.
+With 3 times <code class="docutils literal notranslate"><span class="pre">obstacle_scale</span></code>, the limit rises to 1.09 m (simulation: stuck at 1.04 m, passes at 1.08 m), and a 1 m door is closed:</p>
+<video controls muted playsinline preload="metadata" width="100%" src="../_static/model_parameters/door_corners.mp4"></video><p>A smaller <code class="docutils literal notranslate"><span class="pre">obstacle_scale</span></code> lowers this limit.
+However, it lets agents overlap walls, as shown above.</p>
+<p>The collision-free speed model has the same limit at a smaller scale: the repulsion of the two corners turns the agent away from the door.
+With its defaults, a single agent with a body 0.24 m wide passes a door of 0.37 m and stops in front of narrower ones.
+With the default <code class="docutils literal notranslate"><span class="pre">cell_size</span></code> of 0.2 m, the floor field already closes doors narrower than 0.4 m (see <a class="reference internal" href="floor_field_pitfalls.html"><span class="doc">Floor fields: what to watch for</span></a>), so this limit only shows with a finer grid or with direct steering.</p>
+</section>
+</section>
+<section id="clogging-at-narrow-doors">
+<span id="clogging"></span><h2>Clogging at narrow doors<a class="headerlink" href="#clogging-at-narrow-doors" title="Link to this heading">#</a></h2>
+<p>Xu et al. <a class="footnote-reference brackets" href="#xu2021" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> studied prolonged clogs in bottleneck simulations with a velocity-based model.
+Clogs became more frequent with a smaller time gap, a narrower door and a smaller ratio of door width to agent radius.
+The time step and the update scheme had no effect.
+For the time gap, the door width and the agent radius, the anticipation velocity model of <em>JuPedSim</em> shows the same; we did not vary the time step here.
+In this section, 80 agents start at least 0.5 m apart, and we run 10 seeds for 150 s.
+We call a run stalled when no agent has passed the door for 30 s while agents are left.</p>
+<figure class="align-default" id="id5">
+<img alt="Left: number of agents through the door against time for 10 runs each of the anticipation velocity model and the collision-free speed model at 0.8 m and 1.2 m doors; the anticipation velocity model at 0.8 m levels off early in every run. Right: positions after 150 s, two agents block each other in front of the 0.8 m door." src="../_images/clogging.png" />
+<figcaption>
+<p><span class="caption-text">Left: agents through the door over time, 10 runs per model and door width.
+Right: one run of the anticipation velocity model with a 0.8 m door after 150 s.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.AnticipationVelocityModel" title="jupedsim.AnticipationVelocityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnticipationVelocityModel</span></code></a> with its default values (radius 0.2 m, time gap 1.06 s) stalls in 10 of 10 runs at a 0.8 m door, i.e. at a ratio of door width to radius of 4.
+Between 4 and 54 of the 80 agents pass before the flow stops.
+Two agents stand side by side in front of the door and block each other.
+After 150 s, the fastest agent moves at about 1 cm/s.
+At a 1.2 m door, no run stalls.
+However, with a time gap of 0.3 s, 3 of 20 runs stall at the 1.2 m door.</p>
+<video controls muted playsinline preload="metadata" width="100%" src="../_static/model_parameters/clogging.mp4"></video><p>The collision-free speed model with its defaults (radius 0.119 m) does not stall in any of the 10 runs at either door.
+With the radius and time gap of Xu et al. (0.2 m and 0.3 s), it does not stall either, and all 80 agents pass at the 0.8 m door in every run.
+Its agents still block each other in front of the door, but an agent that has stopped steps back and lets the other pass (see <a class="reference internal" href="../pedestrian_models/index.html"><span class="doc">Pedestrian Models</span></a>).
+The anticipation velocity model has no such mechanism.</p>
+<p>A clog does not raise an error.
+The simulation runs on with agents at rest until it reaches the end time.
+To detect it, plot the number of agents that passed the door against time and look for a plateau while agents are still waiting.
+Since clogs are random, check several seeds: at the 0.8 m door between 4 and 54 agents passed, depending on the seed.</p>
+</section>
+<section id="parameters-that-change-the-result-without-a-symptom">
+<span id="silent-parameters"></span><h2>Parameters that change the result without a symptom<a class="headerlink" href="#parameters-that-change-the-result-without-a-symptom" title="Link to this heading">#</a></h2>
+<p>Most parameters change the result without any visible problem.
+For example, the time gap of the collision-free speed model sets the flow.
+At the 1.2 m door with 80 agents, the flow is 2.30 ± 0.08 /s with the default of 1.01 s, 4.02 ± 0.17 /s with 0.5 s and 5.57 ± 0.13 /s with 0.3 s (mean ± standard deviation over 10 seeds).
+That is a factor of 2, and every run looks plausible.
+Therefore, choose such parameters on the basis of data for your scenario, for example flows through bottlenecks or the relation between speed and density.
+A match with the same data used for the choice does not validate the model.
+For that, compare with data not used for the calibration.</p>
+</section>
+<section id="what-jupedsim-checks">
+<span id="model-checks"></span><h2>What <em>JuPedSim</em> checks<a class="headerlink" href="#what-jupedsim-checks" title="Link to this heading">#</a></h2>
+<p>When an agent is added, <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.add_agent" title="jupedsim.Simulation.add_agent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_agent()</span></code></a> checks its state once.
+It raises a <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.SimulationError" title="jupedsim.SimulationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationError</span></code></a> when the agent starts too close to another agent or to a wall, or when a parameter is outside the limits of its model.
+The start checks differ between the models:</p>
+<ul class="simple">
+<li><p>the collision-free speed models and the anticipation velocity model reject an agent whose body overlaps another body, or whose centre is closer to a wall than its radius;</p></li>
+<li><p>the social force model and the WarpDriver model reject an agent whose centre is closer to another centre than its own radius, or closer to a wall than half its radius.
+Therefore, they accept agents whose bodies overlap each other or a wall;</p></li>
+<li><p>the generalized centrifugal force model rejects overlapping ellipses, and centres closer to a wall than half of the larger of <code class="docutils literal notranslate"><span class="pre">a_min</span></code> and <code class="docutils literal notranslate"><span class="pre">b_max</span></code>.</p></li>
+</ul>
+<p>The parameter limits are, for example:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Limits</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModel" title="jupedsim.CollisionFreeSpeedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code></a></p></td>
+<td><p>radius in (0, 2] m, desired speed in [0, 10] m/s, <code class="docutils literal notranslate"><span class="pre">time_gap</span></code> in [0.1, 10] s, anisotropy in [0, 1], strengths ≥ 0, ranges &gt; 0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.AnticipationVelocityModel" title="jupedsim.AnticipationVelocityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnticipationVelocityModel</span></code></a></p></td>
+<td><p>radius in (0, 2] m, <code class="docutils literal notranslate"><span class="pre">strength_neighbor_repulsion</span></code> in [0, 20], <code class="docutils literal notranslate"><span class="pre">range_neighbor_repulsion</span></code> in (0, 5] m, <code class="docutils literal notranslate"><span class="pre">wall_buffer_distance</span></code> in [0, 1] m, <code class="docutils literal notranslate"><span class="pre">time_gap</span></code> in (0, 10] s, <code class="docutils literal notranslate"><span class="pre">reaction_time</span></code> in (0, 1] s</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.GeneralizedCentrifugalForceModel" title="jupedsim.GeneralizedCentrifugalForceModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeneralizedCentrifugalForceModel</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mass</span></code> in [1, 100], <code class="docutils literal notranslate"><span class="pre">tau</span></code> in [0.1, 10] s, <code class="docutils literal notranslate"><span class="pre">a_min</span></code> and <code class="docutils literal notranslate"><span class="pre">b_min</span></code> in [0.1, 1] m, <code class="docutils literal notranslate"><span class="pre">b_max</span></code> in [<code class="docutils literal notranslate"><span class="pre">b_min</span></code>, 2] m</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.SocialForceModel" title="jupedsim.SocialForceModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SocialForceModel</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mass</span></code> &gt; 0, <code class="docutils literal notranslate"><span class="pre">reaction_time</span></code> &gt; 0, desired speed ≥ 0, radius ≥ 0</p></td>
+</tr>
+</tbody>
+</table>
+<p>These limits are wide.
+All values used on this page pass them, including a wall repulsion of zero, which stops every run of the collision-free speed model.
+Changes made later through the agent’s state are not checked: setting <code class="docutils literal notranslate"><span class="pre">time_gap=0.01</span></code> and <code class="docutils literal notranslate"><span class="pre">radius=5</span></code> on a running agent of the collision-free speed model raises no error.</p>
+</section>
+<section id="recommendations">
+<h2>Recommendations<a class="headerlink" href="#recommendations" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Start from the defaults</strong> and change one parameter at a time.
+Place agents at least one body width apart, since the social force and WarpDriver models accept overlapping bodies at the start.</p></li>
+<li><p><strong>Watch overlaps and backward motion together</strong> when you change a repulsion.
+With a force model, removing one of them tends to bring the other.</p></li>
+<li><p><strong>Keep the wall repulsion above zero.</strong>
+With the social force model, keep exit areas deeper than 0.52 m from a wall, and doors wider than about 0.9 m for single agents.</p></li>
+<li><p><strong>Plot the passages against time</strong> at every bottleneck, for several seeds, to see clogs.</p></li>
+<li><p><strong>Calibrate</strong> parameters such as the time gap against data, and validate with other data.</p></li>
+<li><p><strong>Repeat the run with half the time step</strong> and inspect the same agents again.
+In the overlapping-start example, the smaller step lets the run finish, but agents still reach 25 m/s.</p></li>
+</ol>
+<p>The figures, clips and numbers on this page come from
+<a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/blob/master/jupedsim.org/docs/understanding/model_parameters/make_figures.py">make_figures.py</a>,
+next to the source of this page.
+They were computed with <em>JuPedSim</em> at commit <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/commit/5487a1629">5487a16</a>.
+To reproduce them, run it from the root of the repository with a build of <em>JuPedSim</em> on the path:</p>
+<div class="highlight-bash notranslate" data-lang="bash"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>&lt;build-dir&gt;/stage<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>jupedsim.org/docs/understanding/model_parameters/make_figures.py
+</pre></div>
+</div>
+<p>The script prints the numbers, writes the figures next to itself and the clips to <code class="docutils literal notranslate"><span class="pre">_static/model_parameters</span></code>.
+It reuses the sweep results stored in <code class="docutils literal notranslate"><span class="pre">sweeps.csv</span></code>; add <code class="docutils literal notranslate"><span class="pre">--sweep</span></code> to run the sweeps again, which takes a few minutes, and <code class="docutils literal notranslate"><span class="pre">--clips</span></code> to write the clips again.</p>
+<p class="rubric">References</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="chraibi2013" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<ol class="upperalpha simple" start="13">
+<li><p>Chraibi, A. Schadschneider, A. Seyfried, <em>On force-based modeling of pedestrian dynamics</em>, in: S. Ali et al. (eds.), Modeling, Simulation and Visual Analysis of Crowds, Springer (2013), <a class="reference external" href="https://doi.org/10.1007/978-1-4614-8483-7_2">doi:10.1007/978-1-4614-8483-7_2</a>.</p></li>
+</ol>
+</aside>
+<aside class="footnote brackets" id="xu2021" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<ol class="upperalpha simple" start="17">
+<li><p>Xu, M. Chraibi, A. Seyfried, <em>Prolonged clogs in bottleneck simulations for pedestrian dynamics</em>, Physica A 573, 125934 (2021), <a class="reference external" href="https://doi.org/10.1016/j.physa.2021.125934">doi:10.1016/j.physa.2021.125934</a>.</p></li>
+</ol>
+</aside>
+</aside>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-05</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="time_step.html" rel="prev"><small>Previous</small>Time step: what to watch for</a><a class="book-pagenav-next" href="../concepts/index.html" rel="next"><small>Next</small>Concepts</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">Model parameters: what to watch for</a><ul>
+<li><a class="reference internal" href="#symptoms">Symptoms</a></li>
+<li><a class="reference internal" href="#neighbour-repulsion-overlaps-and-oscillations">Neighbour repulsion: overlaps and oscillations</a></li>
+<li><a class="reference internal" href="#wall-repulsion-agents-leave-the-area-or-get-stuck">Wall repulsion: agents leave the area or get stuck</a><ul>
+<li><a class="reference internal" href="#why-does-a-single-agent-stop-in-front-of-an-open-door">Why does a single agent stop in front of an open door?</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#clogging-at-narrow-doors">Clogging at narrow doors</a></li>
+<li><a class="reference internal" href="#parameters-that-change-the-result-without-a-symptom">Parameters that change the result without a symptom</a></li>
+<li><a class="reference internal" href="#what-jupedsim-checks">What <em>JuPedSim</em> checks</a></li>
+<li><a class="reference internal" href="#recommendations">Recommendations</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1787/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1787/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>

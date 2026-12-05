@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
+    <title>How stuck agents get free in CSM &#8212; JuPedSim  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=374d1bfc" />
+    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=1571118e" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
+    <script src="../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/articles/csm-stuck-agents.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Writing for jupedsim.org" href="writing-guide.html" />
+    <link rel="prev" title="How the CollisionFreeSpeedModel defaults were calibrated" href="collision-free-speed-model-defaults.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+<link rel="alternate" type="application/rss+xml" href="/pull-requests/1787/notes/feed.xml" title="JuPedSim">
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1787/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1787/articles/" aria-current="page">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1787/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1787/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1787/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1787/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book book--no-tree">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1787/articles/" aria-current="page">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1787/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1787/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1787/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:Article" data-pagefind-meta="title:How stuck agents get free in CSM">
+<header class="report-header">
+<p class="report-kicker">Article</p>
+<h1 class="report-title">How stuck agents get free in CSM</h1>
+<p class="report-subtitle">Why two agents of the collision-free speed model can block each other forever, and how JuPedSim 2.0 lets them get free without pushing anyone into a neighbor.</p>
+<p class="report-meta"><span class="meta-item">JuPedSim team</span><span class="meta-item"><time datetime="2026-12-05" data-pagefind-meta="date[datetime]">2026-12-05</time></span><span class="meta-item">1576 words</span><span class="meta-item">8 min read</span>
+</p>
+</header>
+<div class="report-body" data-pagefind-body>
+<!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
+<section class="tex2jax_ignore mathjax_ignore" id="how-stuck-agents-get-free-in-csm">
+<h1>How stuck agents get free in CSM<a class="headerlink" href="#how-stuck-agents-get-free-in-csm" title="Link to this heading">#</a></h1>
+<p>In the collision-free speed model (CSM), two agents in contact, each in the
+other’s way, can stop and never move again. In this article, we explain where
+this state comes from, why changing the parameters does not remove it, and how
+<code class="docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code> in JuPedSim 2.0 releases such agents.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The release is part of the upcoming JuPedSim 2.0 and available on the
+<code class="docutils literal notranslate"><span class="pre">master</span></code> branch today. It is not in the 1.x releases.</p>
+</div>
+<div class="yt-facade" style="position:relative; aspect-ratio:2250/900; margin:1.5rem 0;">
+<button type="button" aria-label="Play the video of two agents blocking a bottleneck, with and without the release (loads YouTube)" onclick="this.parentElement.innerHTML='<iframe src=&quot;https://www.youtube-nocookie.com/embed/e-4o0fH29Bw?autoplay=1&quot; title=&quot;How stuck agents get free in the collision-free speed model&quot; style=&quot;position:absolute; inset:0; width:100%; height:100%; border:0;&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; allowfullscreen></iframe>'" style="position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; cursor:pointer; background:#fff url('../_static/csm-stuck-agents-poster.jpg') center/contain no-repeat;"><span style="display:inline-block; padding:0.6rem 1.2rem; background:rgba(0,0,0,0.75); color:#fff; font:600 1rem/1 sans-serif; border-radius:4px;">▶ Play the video</span></button>
+</div>
+<p style="font-size:0.85rem;">The bottleneck of the getting-started notebook, with the parameters of the first 2.0 calibration and a radius of 0.12 m. Left: without the release, two agents block the entrance (red), and only 6 of 75 agents ever leave the room. Middle: with the release, one of them steps back (orange), and all 75 agents leave. Right: close-up of the entrance. The current defaults no longer lock in this bottleneck, therefore the video uses the earlier parameters. The video is played from YouTube (youtube-nocookie.com) only after you press play. You can also <a href="https://youtu.be/e-4o0fH29Bw">watch it on YouTube</a>.</p>
+<section id="the-model-in-brief">
+<h2>The model in brief<a class="headerlink" href="#the-model-in-brief" title="Link to this heading">#</a></h2>
+<p>In each time step, agent <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>i</mi>
+</math> first chooses a direction and then a speed along
+it. The direction <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>𝐞</mi>
+    <mi>i</mi>
+  </msub>
+</math> is the desired direction <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>𝐞</mi>
+    <mn>0</mn>
+  </msub>
+</math> of
+the route, bent by the repulsion of neighbors and walls. The speed follows from
+the free space in front of the agent:</p>
+<div class="math" id="equation-stuck-speed"><span class="eqno">(1)<a class="headerlink" href="#equation-stuck-speed" title="">#</a></span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>v</mi>
+    <mi>i</mi>
+  </msub>
+  <mo>=</mo>
+  <mo>min</mo>
+  <mrow>
+    <mo>(</mo>
+    <mo>max</mo>
+    <mrow>
+      <mo>(</mo>
+      <mfrac>
+        <msub>
+          <mi>s</mi>
+          <mi>i</mi>
+        </msub>
+        <mi>T</mi>
+      </mfrac>
+      <mo>,</mo>
+      <mspace width="0.1667em"></mspace>
+      <mn>0</mn>
+      <mo>)</mo>
+    </mrow>
+    <mo>,</mo>
+    <mspace width="0.1667em"></mspace>
+    <msub>
+      <mi>v</mi>
+      <mn>0</mn>
+    </msub>
+    <mo>)</mo>
+  </mrow>
+  <mo>,</mo>
+</math></div>
+<p>where <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>T</mi>
+</math> is the time gap and <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>v</mi>
+    <mn>0</mn>
+  </msub>
+</math> the desired speed. The spacing <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>s</mi>
+    <mi>i</mi>
+  </msub>
+</math> is
+the distance to the closest neighbor in a corridor of width <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mn>2</mn>
+  <mi>ℓ</mi>
+</math> along
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>𝐞</mi>
+    <mi>i</mi>
+  </msub>
+</math>, minus <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>ℓ</mi>
+  <mo>=</mo>
+  <msub>
+    <mi>r</mi>
+    <mi>i</mi>
+  </msub>
+  <mo>+</mo>
+  <msub>
+    <mi>r</mi>
+    <mi>j</mi>
+  </msub>
+</math>, the sum of the two radii. The
+article <a class="reference internal" href="collision-free-speed-model-defaults.html"><span class="std std-doc">How the CollisionFreeSpeedModel defaults were
+calibrated</span></a> gives the full equations.</p>
+<p>The model is of first order: the agent has no inertia and no memory. So its next
+step depends only on the current positions.</p>
+</section>
+<section id="the-trap">
+<h2>The trap<a class="headerlink" href="#the-trap" title="Link to this heading">#</a></h2>
+<p>Assume two agents touch (<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>d</mi>
+    <mrow>
+      <mi>i</mi>
+      <mi>j</mi>
+    </mrow>
+  </msub>
+  <mo>=</mo>
+  <mi>ℓ</mi>
+</math>) and each one is in the corridor of
+the other. Then both spacings are zero, and Eq. <a class="reference internal" href="#equation-stuck-speed">(1)</a> gives both a
+speed of zero. Since nobody moves, the positions stay the same. Therefore, the
+repulsion and the directions stay the same, and the next step gives the same
+result again. In other words, the state is absorbing: once reached, the pair
+never leaves it.</p>
+<figure class="align-default" id="id1">
+<img alt="Two agents wedged at the entrance of a bottleneck. The wall pushes agent i towards j, the push of j away from i is weaker, so the direction of i points into j and j lies in the corridor of i." src="../_images/trap.svg" />
+<figcaption>
+<p><span class="caption-text">A pair at the entrance of a bottleneck. The route points down, the neighbor
+pushes <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>i</mi>
+</math> away to the side, and the wall pushes <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>i</mi>
+</math> towards <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>j</mi>
+</math>. The sum
+points into <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>j</mi>
+</math>, so <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>j</mi>
+</math> lies in the corridor of <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>i</mi>
+</math>, and the same holds for
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>j</mi>
+</math>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Walls make this state likely. At the corner of an entrance, two wall segments
+push an agent towards the middle, i.e. towards its neighbor. The repulsion of
+the neighbor acts against this push. However, at the side of an agent it is
+weaker than in front, and in a narrow entrance it often cannot turn the agent
+away before the two touch.</p>
+</section>
+<section id="why-the-parameters-are-no-remedy">
+<h2>Why the parameters are no remedy<a class="headerlink" href="#why-the-parameters-are-no-remedy" title="Link to this heading">#</a></h2>
+<p>The trap does not depend on the parameter values; it follows from
+Eq. <a class="reference internal" href="#equation-stuck-speed">(1)</a> alone. The parameters only decide how often a crowd
+reaches it.</p>
+<ul class="simple">
+<li><p><strong>Stronger repulsion.</strong> A strong neighbor repulsion turns an agent away
+before contact. <code class="docutils literal notranslate"><span class="pre">CollisionFreeSpeedModelTordeux2016</span></code> with its default
+strength of 8 does not clog in the bottleneck of the figure. However, with
+the strength 2.83 of the first 2.0 calibration, which fits the experiments
+better, it clogs in the same way at radii above 0.12 m.
+Strong repulsion hides the trap; it does not remove it.</p></li>
+<li><p><strong>Recalibration.</strong> The defaults of JuPedSim 2.0 were calibrated so that
+locks are rare in the bottleneck experiments we used. A narrower geometry, a
+denser crowd or other agents can still reach the trap.</p></li>
+<li><p><strong>Smaller agents.</strong> A stuck agent could compute its spacing with a smaller
+radius <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>f</mi>
+  <mspace width="0.1667em"></mspace>
+  <msub>
+    <mi>r</mi>
+    <mi>i</mi>
+  </msub>
+</math> with <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>f</mi>
+  <mo>&lt;</mo>
+  <mn>1</mn>
+</math> and walk on. However, the walls still push the
+pair together, so the agent walks on until the distance equals the new
+contact distance <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>f</mi>
+  <mspace width="0.1667em"></mspace>
+  <msub>
+    <mi>r</mi>
+    <mi>i</mi>
+  </msub>
+  <mo>+</mo>
+  <msub>
+    <mi>r</mi>
+    <mi>j</mi>
+  </msub>
+</math>. Then its spacing is zero again: the same
+trap, now with the bodies overlapping by <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">(</mo>
+  <mn>1</mn>
+  <mo>−</mo>
+  <mi>f</mi>
+  <mo stretchy="false">)</mo>
+  <mspace width="0.1667em"></mspace>
+  <msub>
+    <mi>r</mi>
+    <mi>i</mi>
+  </msub>
+</math>.</p></li>
+</ul>
+<p>The trap is a spacing of zero along a direction that does not change.
+Therefore, a remedy has to change the direction in which the agent moves.</p>
+</section>
+<section id="the-release">
+<h2>The release<a class="headerlink" href="#the-release" title="Link to this heading">#</a></h2>
+<p>After the model has computed <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>𝐞</mi>
+    <mi>i</mi>
+  </msub>
+</math> and <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>v</mi>
+    <mi>i</mi>
+  </msub>
+</math>, each agent goes through
+the decision in the figure below. Almost every agent takes the second branch
+in almost every step, i.e. the plain model.</p>
+<figure class="align-default" id="id2">
+<img alt="Decision flow of the release. A yielding agent steps back. An agent faster than 0.03 m/s walks as in the plain model. A stuck agent walks along its route if it can; otherwise it yields when the rules say so, and waits if not." src="../_images/release.svg" />
+<figcaption>
+<p><span class="caption-text">One decision per agent and time step. Red: the test for being stuck. Orange:
+yielding. Blue: walking.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Detecting a stuck agent.</strong> An agent is stuck if its speed is below
+0.03 m/s and it has a route direction. No history is needed: the trap shows
+in a single step as a spacing close to zero.</p>
+<p><strong>Escape along the route.</strong> The direction <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>𝐞</mi>
+    <mi>i</mi>
+  </msub>
+</math> is bent by the
+repulsion. The route direction <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mover accent="true">
+      <mi>𝐞</mi>
+      <mo stretchy="false">ˆ</mo>
+    </mover>
+    <mi>i</mi>
+  </msub>
+</math> itself may still be free.
+In this case, the agent walks along it, with the speed that
+Eq. <a class="reference internal" href="#equation-stuck-speed">(1)</a> gives for the spacing along <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mover accent="true">
+      <mi>𝐞</mi>
+      <mo stretchy="false">ˆ</mo>
+    </mover>
+    <mi>i</mi>
+  </msub>
+</math>. Since
+the walls no longer steer the agent on this move, it is taken only if the
+agent stays at least its radius away from every wall. This step alone frees a
+lock whenever the route direction is still open.</p>
+<p><strong>Who yields.</strong> If the route direction is blocked too, one of the two agents
+steps back. The agent compares itself with its blocker, the closest neighbor
+along its route:</p>
+<ul class="simple">
+<li><p>If the blocker is already stepping back, the agent waits for it.</p></li>
+<li><p>If the blocker heads away from the agent, the agent waits as well, since the
+blocker will make room by itself. In a queue, nobody steps back.</p></li>
+<li><p>Otherwise, the agent whose last direction points more directly into the
+other steps back. Both compare the same two directions, so exactly one of
+them yields.</p></li>
+<li><p>If the blocker has been stepping back for 0.3 s and the agent is still
+stuck, the blocker cannot make room, e.g. because of a wall or a third agent
+behind it. Then the agent steps back too, and the yield passes backwards
+through the jam until someone has room.</p></li>
+</ul>
+<p><strong>The step back.</strong> For 0.5 s, the agent moves against its route direction at
+0.1 m/s at most, and never faster than the free space behind it allows. That
+is at most 5 cm: enough to end the contact and let the other agent turn, and
+little enough not to push back the crowd. The agent does not step back if this
+would bring it closer than its radius to a wall behind it.</p>
+<p>The four values are internal constants of the model, not parameters of the
+agents. The state of an agent shows whether it is stepping back:
+<code class="docutils literal notranslate"><span class="pre">yield_time</span></code> is the time it keeps stepping back.</p>
+</section>
+<section id="keeping-agents-apart">
+<h2>Keeping agents apart<a class="headerlink" href="#keeping-agents-apart" title="Link to this heading">#</a></h2>
+<p>The spacing in Eq. <a class="reference internal" href="#equation-stuck-speed">(1)</a> only sees neighbors in the corridor
+along the motion. The escape and the step back move an agent close past other
+agents, which may move in the same time step. Therefore, these two moves are
+shortened, if needed, so that they approach no neighbor by more than half of
+the gap between the two bodies, measured along the line between them:</p>
+<div class="math" id="equation-stuck-clearance"><span class="eqno">(2)<a class="headerlink" href="#equation-stuck-clearance" title="">#</a></span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>𝐧</mi>
+    <mrow>
+      <mi>i</mi>
+      <mi>j</mi>
+    </mrow>
+  </msub>
+  <mo>⋅</mo>
+  <mi class="capital-greek">Δ</mi>
+  <msub>
+    <mi>𝐱</mi>
+    <mi>i</mi>
+  </msub>
+  <mo>≤</mo>
+  <mfrac displaystyle="false" scriptlevel="0">
+    <mn>1</mn>
+    <mn>2</mn>
+  </mfrac>
+  <mspace width="0.1667em"></mspace>
+  <mo stretchy="false">(</mo>
+  <msub>
+    <mi>d</mi>
+    <mrow>
+      <mi>i</mi>
+      <mi>j</mi>
+    </mrow>
+  </msub>
+  <mo>−</mo>
+  <mi>ℓ</mi>
+  <mo stretchy="false">)</mo>
+  <mo>,</mo>
+</math></div>
+<p>where <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>𝐧</mi>
+    <mrow>
+      <mi>i</mi>
+      <mi>j</mi>
+    </mrow>
+  </msub>
+</math> is the unit vector from <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>i</mi>
+</math> to <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>j</mi>
+</math> and
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi class="capital-greek">Δ</mi>
+  <msub>
+    <mi>𝐱</mi>
+    <mi>i</mi>
+  </msub>
+</math> the move of <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>i</mi>
+</math>.</p>
+<figure class="align-default" id="id3">
+<img alt="The move of agent i split into a part along the line to neighbor j and a part across it. The part along the line may be at most half of the gap between the bodies." src="../_images/clearance.svg" />
+<figcaption>
+<p><span class="caption-text">Only the part of the move along the line from <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>i</mi>
+</math> to <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>j</mi>
+</math> counts. Agent <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>i</mi>
+</math> may
+use half of the gap; the other half is left for <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>j</mi>
+</math>.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>This is enough to keep the two apart. After both have moved, their distance is
+at least its projection on the old line between them. This projection shrinks
+by the two parts of the moves along the line, and each part is at most half of
+the gap. Therefore, the distance stays at least <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>ℓ</mi>
+</math>, whatever else the two
+agents do. A first version required the new distance to the neighbor’s old
+position to keep half of the gap. However, two agents that both move mostly
+sideways and slightly towards each other passed that test and still
+overlapped. The steps of the plain model are not changed by this limit.</p>
+</section>
+<section id="what-the-release-does-not-do">
+<h2>What the release does not do<a class="headerlink" href="#what-the-release-does-not-do" title="Link to this heading">#</a></h2>
+<p>The release is a safety net for a state that the model equations cannot
+leave. But it does have the following limits:</p>
+<p>First, its constants were tuned in one bottleneck and checked in a few
+others. Second, it does not make a parameter set fit data. If many agents
+step back in a run, the parameters or the geometry make agents block each
+other, and the flow then depends on the release rather than on the model.
+A check is to count the agents with <code class="docutils literal notranslate"><span class="pre">yield_time</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> over a run.
+Third, an agent that cannot step back, e.g. with a wall behind it, can only wait for its
+neighbors to step back. Fourth, two agents walking side by side with slightly
+converging directions can still overlap by a fraction of a millimetre in the
+plain model, since each is just outside the corridor of the other.
+The last limitation is especially more acceptable, since circles are just a simplication of human body and does not account for smal demormation of its shape (think moving shoulder in different angles to pass through).</p>
+<p>Despite these limitations, the release turns a lock that lasted until the end
+of the simulation into a yield of half a second. The rules
+should be tested in more geometries, such as corners and counterflow, where
+the blocker is not in front of the agent.</p>
+</section>
+<section id="further-reading">
+<h2>Further reading<a class="headerlink" href="#further-reading" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The <a class="reference external" href="https://www.jupedsim.org/docs/stable/pedestrian_models/index.html">model description</a> in the
+documentation lists the release next to the other differences from the
+published model.</p></li>
+<li><p><a class="reference internal" href="collision-free-speed-model-defaults.html"><span class="std std-doc">How the CollisionFreeSpeedModel defaults were
+calibrated</span></a> gives the full model,
+its defaults and how close they come to experimental data.</p></li>
+<li><p>Tordeux, A., Chraibi, M., Seyfried, A. (2016). Collision-free speed model
+for pedestrian dynamics. In: Traffic and Granular Flow ‘15, Springer,
+225–232.
+<a class="reference external" href="https://doi.org/10.1007/978-3-319-33482-0_29">doi:10.1007/978-3-319-33482-0_29</a>.</p></li>
+</ul>
+</section>
+</section>
+
+</div>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="collision-free-speed-model-defaults.html" rel="prev"><small>Previous</small>How the CollisionFreeSpeedModel defaults were calibrated</a><a class="book-pagenav-next" href="writing-guide.html" rel="next"><small>Next</small>Writing for jupedsim.org</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">How stuck agents get free in CSM</a><ul>
+<li><a class="reference internal" href="#the-model-in-brief">The model in brief</a></li>
+<li><a class="reference internal" href="#the-trap">The trap</a></li>
+<li><a class="reference internal" href="#why-the-parameters-are-no-remedy">Why the parameters are no remedy</a></li>
+<li><a class="reference internal" href="#the-release">The release</a></li>
+<li><a class="reference internal" href="#keeping-agents-apart">Keeping agents apart</a></li>
+<li><a class="reference internal" href="#what-the-release-does-not-do">What the release does not do</a></li>
+<li><a class="reference internal" href="#further-reading">Further reading</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1787/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1787/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>
