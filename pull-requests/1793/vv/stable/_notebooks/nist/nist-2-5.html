@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>NIST Verif.2.5: Reduced visibility vs walking speed &#8212; JuPedSim V+V  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=374d1bfc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/components.css?v=883a7469" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments-dark.css?v=37dd6961" />
+    <link rel="stylesheet" type="text/css" href="../../_static/vv.css?v=0ade5168" />
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/vv/stable/_notebooks/nist/nist-2-5.html" />
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Verif.2.6: Occupant incapacitation" href="../../nist/nist-2-6.html" />
+    <link rel="prev" title="Verif.2.5: Reduced visibility vs walking speed" href="../../nist/nist-2-5.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1793/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1793/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/vv/stable/" aria-current="page">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1793/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1793/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/vv/stable/" aria-current="page">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1793/vv/versions.json" data-match="v2.0.0" data-page="_notebooks/nist/nist-2-5.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../imo/index.html">IMO MSC.1/Circ.1533</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-1.html">IMO 1: Maintaining a set walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-2.html">IMO 2: Maintaining a set walking speed up a staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-3.html">IMO 3: Maintaining a set walking speed down a staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-4.html">IMO 4: Exit flow rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-5.html">IMO 5: Response duration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-6.html">IMO 6: Rounding corners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-7.html">IMO 7: Assignment of population demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-8.html">IMO 8: Counterflow: two rooms connected by a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-9.html">IMO 9: Exit flow: crowd dissipation from a large public room</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-10.html">IMO 10: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-11.html">IMO 11: Staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-12.html">IMO 12: Flow-density relation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rimea/index.html">RiMEA 4.1.1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-1.html">Test 1: Walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-2.html">Test 2: Walking speed up stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-3.html">Test 3: Walking speed down stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-4.html">Test 4: Measurement of the fundamental diagram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-5.html">Test 5: Premovement time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-6.html">Test 6: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-7.html">Test 7: Allocation of demographic parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-8.html">Test 8: Parameter study on a three-storey plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-9.html">Test 9: Crowd leaving a large public space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-10.html">Test 10: Allocation of escape routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-11.html">Test 11: Choice of escape route</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12a.html">Test 12a: Position of the goal behind a bottleneck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12b.html">Test 12b: Length of a bottleneck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12c.html">Test 12c: Influence of congestion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12d.html">Test 12d: Bottleneck width and flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-13.html">Test 13: Fundamental diagram on stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-14.html">Test 14: Choice of route</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-15.html">Test 15: Large crowd around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-16.html">Test 16: 1D fundamental diagram</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../nist/index.html">NIST TN 1822</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-1-1.html">Verif.1.1: Pre-evacuation time distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-1.html">Verif.2.1: Speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-2-stairs-up.html">Verif.2.2: Speed on stairs, upward</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-2-stairs-down.html">Verif.2.2: Speed on stairs, downward</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-3.html">Verif.2.3: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-4.html">Verif.2.4: Assigned occupant demographics</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../nist/nist-2-5.html">Verif.2.5: Reduced visibility vs walking speed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-6.html">Verif.2.6: Occupant incapacitation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-7.html">Verif.2.7: Elevator usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-8.html">Verif.2.8: Horizontal counter-flows in rooms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-9.html">Verif.2.9: Group behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-10.html">Verif.2.10: People with movement disabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-3-1.html">Verif.3.1: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-3-2.html">Verif.3.2: Social influence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-3-3.html">Verif.3.3: Affiliation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-4-1.html">Verif.4.1: Dynamic availability of exits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-5-1.html">Verif.5.1: Congestion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-5-2.html">Verif.5.2: Maximum flow rates</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../iso/index.html">ISO 20414:2020</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-1.html">Test 1: Pre-evacuation time assignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-2.html">Test 2: Walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-3.html">Test 3: Walking speed on stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-4.html">Test 4: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-5.html">Test 5: Assigned occupant demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-6.html">Test 6: Horizontal counter-flows (rooms)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-7.html">Test 7: Overtaking people with movement disabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-8.html">Test 8: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-9.html">Test 9: Dynamic availability of exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-10.html">Test 10: Congestion in front of a flight of stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-11.html">Test 11: Maximum flow rates at an opening/exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-12.html">Test 12: Stair flow rates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-13.html">Test 13: Relationship between flow rate, density and walking speeds in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-14.html">Test 14: Group behaviour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-15.html">Test 15: Social influence on exit choice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-16.html">Test 16: Affiliation to familiar exits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-17.html">Test 17: Route choice based on geometric layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-18.html">Test 18: Reduced visibility vs walking speed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-19.html">Test 19: Occupant incapacitation by fire/smoke</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-20.html">Test 20: Lift usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-21.html">Test 21: Escalator usage</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:V+V" data-pagefind-meta="title:NIST Verif.2.5: Reduced visibility vs walking speed">
+<header class="report-header">
+<p class="report-kicker">V+V</p>
+<h1 class="report-title">NIST Verif.2.5: Reduced visibility vs walking speed</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<section class="tex2jax_ignore mathjax_ignore" id="nist-verif-2-5-reduced-visibility-vs-walking-speed">
+<h1>NIST Verif.2.5: Reduced visibility vs walking speed<a class="headerlink" href="#nist-verif-2-5-reduced-visibility-vs-walking-speed" title="Link to this heading">#</a></h1>
+<p><strong>Definition</strong> (NIST TN 1822, Verif.2.5, pp. 21-23, Eqs. 1-5). A corridor of 2 m by 100 m has a 1 m wide exit at the end. One occupant has an unimpeded speed of 1.25 m/s in clear air. A constant extinction coefficient K_s of 1.0 /m is applied in the whole corridor before the run, with no light sources. The occupant walks to the exit. Models describe the effect of smoke on speed with one of five correlations (Eqs. 1-5 of TN 1822, from Ronchi et al. 2013a), which are fractional or absolute speed reductions, with or without a minimum speed in dense smoke (about 0.3 to 0.4 m/s). Only the effect of reduced visibility on walking speed is tested, not irritant or toxic effects.</p>
+<p><strong>Expected result.</strong> The travel time equals the time that the tester calculates by hand with the correlation of the model, that is, with the model's own speed reduction factor. The result is a quantitative comparison of times. TN 1822 asks to repeat the test for other combinations of clear-air speed (1.0, 0.75, 0.5 and 0.25 m/s) and extinction coefficient (10, 7.5, 3.0 and 0.5 /m). A model without a smoke-speed sub-model should describe that limitation, including that it cannot follow visibility changing over time.</p>
+<p><strong>Deviations from NIST TN 1822.</strong></p>
+<ul class="simple">
+<li><p>JuPedSim has no smoke or visibility model. A notebook-side adapter turns K_s into a speed factor before the run and writes it as the factor of a zone that covers the corridor. The adapter uses the form of Eq. 2, v = max(v_min, v0 c(K_s)), with c(K_s) = 1 - 0.5 K_s and v_min = 0.3 m/s. At K_s = 1 /m, c = 0.5, the speed is 0.625 m/s and the expected time over 100 m is 160 s.</p></li>
+<li><p>What the analysis shows (it records nothing, the row is not supported): the simulated occupant crosses a speed-factor zone at the factor's speed. What it does not show: a smoke model, the correlation itself (c(K_s) = 1 - 0.5 K_s is the suite's choice, not a published correlation), the dependence on K_s, or smoke that varies in space or time. At K_s = 1 /m the minimum speed does not apply, so that branch of Eq. 2 is not exercised.</p></li>
+<li><p>The analysis compares the time over the 100 m segment with the hand calculation within 0.5 s, the suite's own tolerance. TN 1822 sets no tolerance.</p></li>
+<li><p>Only one of the 16 suggested combinations of clear-air speed and extinction coefficient is run, with one seed (42).</p></li>
+<li><p>The corridor is 120 m long, with a 10 m buffer at each end of the 100 m measurement segment. The 1 m exit is the capture area at the corridor end. The scenario is built in code rather than loaded from a scenario file.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"Executed on </span><span class="si">{</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">astimezone</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'</span><span class="si">%d</span><span class="s1"> %B %Y, %H:%M %Z'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Executed on 07 December 2026, 19:11 UTC
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="kn">import</span> <span class="n">validation_verification</span> <span class="k">as</span> <span class="n">vv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.scenarios</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_scenario</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.validation_verification</span><span class="w"> </span><span class="kn">import</span> <span class="n">helpers</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Patch</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="status">
+<h2>Status<a class="headerlink" href="#status" title="Link to this heading">#</a></h2>
+<p>JuPedSim has no smoke or visibility model, so the row is <strong>not supported</strong>. Reduced visibility is provided by pyFDS-Evac (<a class="reference external" href="https://pedestriandynamics.org/pyFDS-Evac">https://pedestriandynamics.org/pyFDS-Evac</a>), not JuPedSim. The analysis below applies a declared smoke speed factor through a notebook-side adapter (NIST Eq. 2 written as a speed-factor zone); it shows that the occupant crosses the zone at the factor's speed and records nothing.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">SLUG</span> <span class="o">=</span> <span class="s2">"nist-2-5"</span>
+<span class="n">vv</span><span class="o">.</span><span class="n">not_supported</span><span class="p">(</span>
+    <span class="n">SLUG</span><span class="p">,</span>
+    <span class="s2">"JuPedSim has no smoke or visibility model; reduced visibility is "</span>
+    <span class="s2">"provided by pyFDS-Evac (https://pedestriandynamics.org/pyFDS-Evac). "</span>
+    <span class="s2">"The notebook applies a declared smoke speed factor through a "</span>
+    <span class="s2">"notebook-side adapter (speed-factor zone) as an unrecorded analysis."</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="smoke-speed-factor-adapter">
+<h2>Smoke speed factor (adapter)<a class="headerlink" href="#smoke-speed-factor-adapter" title="Link to this heading">#</a></h2>
+<p>NIST Equation 2: <code class="docutils literal notranslate"><span class="pre">v_smoke</span> <span class="pre">=</span> <span class="pre">max(v_min,</span> <span class="pre">v_clear</span> <span class="pre">*</span> <span class="pre">c(K_s))</span></code> with the linear fractional reduction <code class="docutils literal notranslate"><span class="pre">c(K_s)</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">0.5</span> <span class="pre">K_s</span></code> and the dense-smoke minimum speed <code class="docutils literal notranslate"><span class="pre">v_min</span> <span class="pre">=</span> <span class="pre">0.3</span> <span class="pre">m/s</span></code> (TN 1822 recommends 0.3 to 0.4 m/s). At K_s = 1 /m, c = 0.5: the occupant walks at 1.25 * 0.5 = 0.625 m/s and needs 160 s for the 100 m segment.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">SEED</span> <span class="o">=</span> <span class="n">helpers</span><span class="o">.</span><span class="n">DEFAULT_SEED</span>
+<span class="n">CLEAR_SPEED_M_S</span> <span class="o">=</span> <span class="mf">1.25</span>
+<span class="n">EXTINCTION_COEFFICIENT_PER_M</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">SPEED_REDUCTION_PER_EXTINCTION_M</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="n">MINIMUM_SPEED_M_S</span> <span class="o">=</span> <span class="mf">0.30</span>
+<span class="n">MEAS_START_X</span> <span class="o">=</span> <span class="mf">10.0</span>
+<span class="n">MEAS_END_X</span> <span class="o">=</span> <span class="mf">110.0</span>
+<span class="n">TIME_TOLERANCE_S</span> <span class="o">=</span> <span class="mf">0.5</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">smoke_speed_factor</span><span class="p">(</span><span class="n">extinction_coefficient_per_m</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""c(K_s) of NIST Eq. 2 with the dense-smoke minimum speed."""</span>
+    <span class="k">if</span> <span class="n">extinction_coefficient_per_m</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"extinction coefficient must be non-negative"</span><span class="p">)</span>
+    <span class="n">linear_factor</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="mf">1.0</span> <span class="o">-</span> <span class="n">SPEED_REDUCTION_PER_EXTINCTION_M</span> <span class="o">*</span> <span class="n">extinction_coefficient_per_m</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">MINIMUM_SPEED_M_S</span> <span class="o">/</span> <span class="n">CLEAR_SPEED_M_S</span><span class="p">,</span> <span class="n">linear_factor</span><span class="p">)</span>
+
+
+<span class="n">speed_factor</span> <span class="o">=</span> <span class="n">smoke_speed_factor</span><span class="p">(</span><span class="n">EXTINCTION_COEFFICIENT_PER_M</span><span class="p">)</span>
+<span class="n">expected_speed</span> <span class="o">=</span> <span class="n">CLEAR_SPEED_M_S</span> <span class="o">*</span> <span class="n">speed_factor</span>
+<span class="n">expected_time</span> <span class="o">=</span> <span class="p">(</span><span class="n">MEAS_END_X</span> <span class="o">-</span> <span class="n">MEAS_START_X</span><span class="p">)</span> <span class="o">/</span> <span class="n">expected_speed</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"c(K_s = </span><span class="si">{</span><span class="n">EXTINCTION_COEFFICIENT_PER_M</span><span class="si">}</span><span class="s2"> /m) = </span><span class="si">{</span><span class="n">speed_factor</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">; "</span>
+    <span class="sa">f</span><span class="s2">"expected speed </span><span class="si">{</span><span class="n">expected_speed</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> m/s; expected time </span><span class="si">{</span><span class="n">expected_time</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>c(K_s = 1.0 /m) = 0.5; expected speed 0.625 m/s; expected time 160.0 s
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="scenario">
+<h2>Scenario<a class="headerlink" href="#scenario" title="Link to this heading">#</a></h2>
+<p>A 120 m by 2 m corridor (100 m measurement segment with a 10 m buffer at each end), one occupant at 1.25 m/s in clear air, a 1 m exit at the far end, and one zone over the whole corridor with the speed factor c(K_s). The scenario is built in code.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">WALKABLE_WKT</span> <span class="o">=</span> <span class="s2">"POLYGON ((0 0, 120 0, 120 2, 0 2, 0 0))"</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"config"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"simulation_settings"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"baseSeed"</span><span class="p">:</span> <span class="n">SEED</span><span class="p">,</span>
+            <span class="s2">"simulationParams"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"model_type"</span><span class="p">:</span> <span class="s2">"CollisionFreeSpeedModel"</span><span class="p">,</span>
+                <span class="s2">"max_simulation_time"</span><span class="p">:</span> <span class="mi">220</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">}</span>
+    <span class="p">},</span>
+    <span class="s2">"distributions"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"jps-distributions_0"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"polygon"</span><span class="p">,</span>
+            <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">],</span>
+            <span class="p">],</span>
+            <span class="s2">"parameters"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"number"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.15</span><span class="p">,</span>
+                <span class="s2">"v0"</span><span class="p">:</span> <span class="n">CLEAR_SPEED_M_S</span><span class="p">,</span>
+                <span class="s2">"distribution_mode"</span><span class="p">:</span> <span class="s2">"by_number"</span><span class="p">,</span>
+                <span class="s2">"radius_distribution"</span><span class="p">:</span> <span class="s2">"constant"</span><span class="p">,</span>
+                <span class="s2">"v0_distribution"</span><span class="p">:</span> <span class="s2">"constant"</span><span class="p">,</span>
+                <span class="s2">"use_flow_spawning"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="p">},</span>
+            <span class="s2">"journey_weights"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span><span class="s2">"journey_id"</span><span class="p">:</span> <span class="s2">"jps-journeys_0"</span><span class="p">,</span> <span class="s2">"weight"</span><span class="p">:</span> <span class="mi">100</span><span class="p">}</span>
+            <span class="p">],</span>
+        <span class="p">}</span>
+    <span class="p">},</span>
+    <span class="s2">"exits"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"jps-exits_0"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"polygon"</span><span class="p">,</span>
+            <span class="c1"># NIST specifies a 1 m opening at the corridor end.</span>
+            <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">[</span><span class="mf">119.7</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">120.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">120.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">119.7</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">119.7</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>
+            <span class="p">],</span>
+        <span class="p">}</span>
+    <span class="p">},</span>
+    <span class="s2">"zones"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"jps-zones_0"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">120.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">120.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>
+            <span class="p">],</span>
+            <span class="c1"># Explicit K_s -&gt; c(K_s) assignment for uniform smoke.</span>
+            <span class="s2">"speed_factor"</span><span class="p">:</span> <span class="n">speed_factor</span><span class="p">,</span>
+        <span class="p">}</span>
+    <span class="p">},</span>
+    <span class="s2">"journeys_v2"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"jps-journeys_0"</span><span class="p">,</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"jps-journeys_0"</span><span class="p">,</span>
+            <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#888888"</span><span class="p">,</span>
+            <span class="s2">"sequence"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"jps-exits_0"</span><span class="p">],</span>
+        <span class="p">}</span>
+    <span class="p">],</span>
+<span class="p">}</span>
+<span class="n">scenario</span> <span class="o">=</span> <span class="n">helpers</span><span class="o">.</span><span class="n">scenario_from_raw</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">WALKABLE_WKT</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scenario</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Scenario: (in-memory)
+  Model:         CollisionFreeSpeedModel
+  Seed:          42
+  Max time:      220s
+  Exits:         1
+  Distributions: 1
+  Stages:        0
+  Zones:         1
+  Journeys:      0
+  Agents:        ~1
+    jps-distributions_0: 1 agents
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_vv-scenario docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="c1"># Corridor with the smoke zone (speed factor c(K_s)) and the measured segment.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_rgba</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Polygon</span> <span class="k">as</span> <span class="n">MplPolygon</span>
+
+<span class="k">with</span> <span class="n">plt</span><span class="o">.</span><span class="n">rc_context</span><span class="p">({</span><span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"font.size"</span><span class="p">:</span> <span class="mi">10</span><span class="p">}):</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">))</span>
+    <span class="n">xs</span><span class="p">,</span> <span class="n">ys</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">walkable_polygon</span><span class="o">.</span><span class="n">exterior</span><span class="o">.</span><span class="n">xy</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"#eeeeee"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"dimgrey"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">zone</span> <span class="ow">in</span> <span class="n">scenario</span><span class="o">.</span><span class="n">zones</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+            <span class="n">MplPolygon</span><span class="p">(</span>
+                <span class="n">zone</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">],</span>
+                <span class="n">closed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">facecolor</span><span class="o">=</span><span class="n">to_rgba</span><span class="p">(</span><span class="s2">"#7f7f7f"</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">),</span>
+                <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span>
+                <span class="n">hatch</span><span class="o">=</span><span class="s2">".."</span><span class="p">,</span>
+                <span class="n">zorder</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">dist</span> <span class="ow">in</span> <span class="n">scenario</span><span class="o">.</span><span class="n">distributions</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+            <span class="n">MplPolygon</span><span class="p">(</span>
+                <span class="n">dist</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">],</span>
+                <span class="n">closed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">facecolor</span><span class="o">=</span><span class="n">to_rgba</span><span class="p">(</span><span class="s2">"#0072B2"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span>
+                <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"#0072B2"</span><span class="p">,</span>
+                <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">ex</span> <span class="ow">in</span> <span class="n">scenario</span><span class="o">.</span><span class="n">exits</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+            <span class="n">MplPolygon</span><span class="p">(</span>
+                <span class="n">ex</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">],</span>
+                <span class="n">closed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">facecolor</span><span class="o">=</span><span class="n">to_rgba</span><span class="p">(</span><span class="s2">"#D55E00"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
+                <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"#D55E00"</span><span class="p">,</span>
+                <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">MEAS_START_X</span><span class="p">,</span> <span class="n">MEAS_END_X</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"dimgrey"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+        <span class="n">handles</span><span class="o">=</span><span class="p">[</span>
+            <span class="n">Patch</span><span class="p">(</span>
+                <span class="n">facecolor</span><span class="o">=</span><span class="n">to_rgba</span><span class="p">(</span><span class="s2">"#7f7f7f"</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">),</span>
+                <span class="n">hatch</span><span class="o">=</span><span class="s2">".."</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"smoke zone, speed factor </span><span class="si">{</span><span class="n">speed_factor</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">Patch</span><span class="p">(</span>
+                <span class="n">facecolor</span><span class="o">=</span><span class="n">to_rgba</span><span class="p">(</span><span class="s2">"#0072B2"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span>
+                <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"#0072B2"</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="s2">"start area"</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">Patch</span><span class="p">(</span>
+                <span class="n">facecolor</span><span class="o">=</span><span class="n">to_rgba</span><span class="p">(</span><span class="s2">"#D55E00"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
+                <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"#D55E00"</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="s2">"exit"</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">],</span>
+        <span class="n">loc</span><span class="o">=</span><span class="s2">"upper center"</span><span class="p">,</span>
+        <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.35</span><span class="p">),</span>
+        <span class="n">ncol</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"auto"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">121</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"x [m]"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y [m]"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
+        <span class="s2">"Verif.2.5: 120 m corridor in uniform smoke (K_s = 1 /m)"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span>
+    <span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/35ec8010977a5f7751c9a6b7c257987447c4cf5352980e8aeced01bfe46c7484.png" src="../../_images/35ec8010977a5f7751c9a6b7c257987447c4cf5352980e8aeced01bfe46c7484.png" />
+</div>
+</div>
+</section>
+<section id="run-and-measure-the-travel-time-over-the-100-m-segment">
+<h2>Run and measure the travel time over the 100 m segment<a class="headerlink" href="#run-and-measure-the-travel-time-over-the-100-m-segment" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">run_scenario</span><span class="p">(</span><span class="n">scenario</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">trajectory</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">trajectory_dataframe</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"frame"</span><span class="p">])</span>
+    <span class="n">frame_rate</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">frame_rate</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">cleanup</span><span class="p">()</span>
+<span class="n">inside</span> <span class="o">=</span> <span class="n">trajectory</span><span class="o">.</span><span class="n">x</span> <span class="o">&gt;=</span> <span class="n">MEAS_START_X</span>
+<span class="n">beyond</span> <span class="o">=</span> <span class="n">trajectory</span><span class="o">.</span><span class="n">x</span> <span class="o">&gt;=</span> <span class="n">MEAS_END_X</span>
+<span class="c1"># NaN when the occupant does not reach the line within the simulated time</span>
+<span class="n">t_in</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">trajectory</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">inside</span><span class="p">,</span> <span class="s2">"frame"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">frame_rate</span>
+    <span class="k">if</span> <span class="n">inside</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+    <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">t_out</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">trajectory</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">beyond</span><span class="p">,</span> <span class="s2">"frame"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">frame_rate</span>
+    <span class="k">if</span> <span class="n">beyond</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+    <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">observed_time</span> <span class="o">=</span> <span class="n">t_out</span> <span class="o">-</span> <span class="n">t_in</span>
+<span class="n">within</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">observed_time</span> <span class="o">-</span> <span class="n">expected_time</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">TIME_TOLERANCE_S</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"observed </span><span class="si">{</span><span class="n">observed_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s over 100 m; expected </span><span class="si">{</span><span class="n">expected_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s "</span>
+    <span class="sa">f</span><span class="s2">"+/- </span><span class="si">{</span><span class="n">TIME_TOLERANCE_S</span><span class="si">}</span><span class="s2"> s -&gt; </span><span class="si">{</span><span class="s1">'within'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">within</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'outside'</span><span class="si">}</span><span class="s2"> the tolerance "</span>
+    <span class="s2">"(analysis, not recorded)"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>observed 160.00 s over 100 m; expected 160.00 s +/- 0.5 s -&gt; within the tolerance (analysis, not recorded)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_vv-result docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="c1"># Position against time with the hand-calculated smoke speed.</span>
+<span class="k">with</span> <span class="n">plt</span><span class="o">.</span><span class="n">rc_context</span><span class="p">({</span><span class="s2">"font.size"</span><span class="p">:</span> <span class="mi">10</span><span class="p">}):</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">trajectory</span><span class="o">.</span><span class="n">frame</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">/</span> <span class="n">frame_rate</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">trajectory</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#0072B2"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"occupant"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">inside</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">t_in</span><span class="p">,</span> <span class="n">t_in</span> <span class="o">+</span> <span class="n">expected_time</span><span class="p">],</span>
+            <span class="p">[</span><span class="n">MEAS_START_X</span><span class="p">,</span> <span class="n">MEAS_END_X</span><span class="p">],</span>
+            <span class="n">color</span><span class="o">=</span><span class="s2">"#E69F00"</span><span class="p">,</span>
+            <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+            <span class="n">lw</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"hand calculation, </span><span class="si">{</span><span class="n">expected_speed</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> m/s"</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhspan</span><span class="p">(</span>
+        <span class="n">MEAS_START_X</span><span class="p">,</span>
+        <span class="n">MEAS_END_X</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="s2">"lightgrey"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+        <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s2">"measured segment"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"time [s]"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"x position [m]"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Travel time over 100 m: </span><span class="si">{</span><span class="n">observed_time</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s (hand calculation </span><span class="si">{</span><span class="n">expected_time</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s)"</span>
+        <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">observed_time</span><span class="p">)</span>
+        <span class="k">else</span> <span class="sa">f</span><span class="s2">"Occupant did not cross the 100 m segment (hand calculation </span><span class="si">{</span><span class="n">expected_time</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s)"</span><span class="p">,</span>
+        <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"lower right"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/51b24cf8f9f9a5eab5073a9af9d8448a6f2ef681d80ed689c97b86d35feb75d3.png" src="../../_images/51b24cf8f9f9a5eab5073a9af9d8448a6f2ef681d80ed689c97b86d35feb75d3.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"outcome:"</span><span class="p">,</span> <span class="n">vv</span><span class="o">.</span><span class="n">outcome</span><span class="p">(</span><span class="s2">"nist-2-5"</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>outcome: Not supported
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-07</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../../nist/nist-2-5.html" rel="prev"><small>Previous</small>Verif.2.5: Reduced visibility vs walking speed</a><a class="book-pagenav-next" href="../../nist/nist-2-6.html" rel="next"><small>Next</small>Verif.2.6: Occupant incapacitation</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">NIST Verif.2.5: Reduced visibility vs walking speed</a><ul>
+<li><a class="reference internal" href="#status">Status</a></li>
+<li><a class="reference internal" href="#smoke-speed-factor-adapter">Smoke speed factor (adapter)</a></li>
+<li><a class="reference internal" href="#scenario">Scenario</a></li>
+<li><a class="reference internal" href="#run-and-measure-the-travel-time-over-the-100-m-segment">Run and measure the travel time over the 100 m segment</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1793/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1793/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>

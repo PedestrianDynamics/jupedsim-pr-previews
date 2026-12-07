@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>IMO Test 1: Maintaining a set walking speed in a corridor &#8212; JuPedSim V+V  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=374d1bfc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/components.css?v=883a7469" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments-dark.css?v=37dd6961" />
+    <link rel="stylesheet" type="text/css" href="../../_static/vv.css?v=0ade5168" />
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/vv/stable/_notebooks/imo/imo-1.html" />
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="IMO 2: Maintaining a set walking speed up a staircase" href="../../imo/imo-2.html" />
+    <link rel="prev" title="IMO 1: Maintaining a set walking speed in a corridor" href="../../imo/imo-1.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1793/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1793/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/vv/stable/" aria-current="page">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1793/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1793/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/vv/stable/" aria-current="page">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1793/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1793/vv/versions.json" data-match="v2.0.0" data-page="_notebooks/imo/imo-1.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../imo/index.html">IMO MSC.1/Circ.1533</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../imo/imo-1.html">IMO 1: Maintaining a set walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-2.html">IMO 2: Maintaining a set walking speed up a staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-3.html">IMO 3: Maintaining a set walking speed down a staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-4.html">IMO 4: Exit flow rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-5.html">IMO 5: Response duration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-6.html">IMO 6: Rounding corners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-7.html">IMO 7: Assignment of population demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-8.html">IMO 8: Counterflow: two rooms connected by a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-9.html">IMO 9: Exit flow: crowd dissipation from a large public room</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-10.html">IMO 10: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-11.html">IMO 11: Staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-12.html">IMO 12: Flow-density relation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rimea/index.html">RiMEA 4.1.1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-1.html">Test 1: Walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-2.html">Test 2: Walking speed up stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-3.html">Test 3: Walking speed down stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-4.html">Test 4: Measurement of the fundamental diagram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-5.html">Test 5: Premovement time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-6.html">Test 6: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-7.html">Test 7: Allocation of demographic parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-8.html">Test 8: Parameter study on a three-storey plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-9.html">Test 9: Crowd leaving a large public space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-10.html">Test 10: Allocation of escape routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-11.html">Test 11: Choice of escape route</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12a.html">Test 12a: Position of the goal behind a bottleneck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12b.html">Test 12b: Length of a bottleneck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12c.html">Test 12c: Influence of congestion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12d.html">Test 12d: Bottleneck width and flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-13.html">Test 13: Fundamental diagram on stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-14.html">Test 14: Choice of route</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-15.html">Test 15: Large crowd around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-16.html">Test 16: 1D fundamental diagram</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../nist/index.html">NIST TN 1822</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-1-1.html">Verif.1.1: Pre-evacuation time distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-1.html">Verif.2.1: Speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-2-stairs-up.html">Verif.2.2: Speed on stairs, upward</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-2-stairs-down.html">Verif.2.2: Speed on stairs, downward</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-3.html">Verif.2.3: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-4.html">Verif.2.4: Assigned occupant demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-5.html">Verif.2.5: Reduced visibility vs walking speed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-6.html">Verif.2.6: Occupant incapacitation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-7.html">Verif.2.7: Elevator usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-8.html">Verif.2.8: Horizontal counter-flows in rooms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-9.html">Verif.2.9: Group behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-10.html">Verif.2.10: People with movement disabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-3-1.html">Verif.3.1: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-3-2.html">Verif.3.2: Social influence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-3-3.html">Verif.3.3: Affiliation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-4-1.html">Verif.4.1: Dynamic availability of exits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-5-1.html">Verif.5.1: Congestion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-5-2.html">Verif.5.2: Maximum flow rates</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../iso/index.html">ISO 20414:2020</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-1.html">Test 1: Pre-evacuation time assignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-2.html">Test 2: Walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-3.html">Test 3: Walking speed on stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-4.html">Test 4: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-5.html">Test 5: Assigned occupant demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-6.html">Test 6: Horizontal counter-flows (rooms)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-7.html">Test 7: Overtaking people with movement disabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-8.html">Test 8: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-9.html">Test 9: Dynamic availability of exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-10.html">Test 10: Congestion in front of a flight of stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-11.html">Test 11: Maximum flow rates at an opening/exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-12.html">Test 12: Stair flow rates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-13.html">Test 13: Relationship between flow rate, density and walking speeds in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-14.html">Test 14: Group behaviour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-15.html">Test 15: Social influence on exit choice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-16.html">Test 16: Affiliation to familiar exits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-17.html">Test 17: Route choice based on geometric layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-18.html">Test 18: Reduced visibility vs walking speed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-19.html">Test 19: Occupant incapacitation by fire/smoke</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-20.html">Test 20: Lift usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-21.html">Test 21: Escalator usage</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:V+V" data-pagefind-meta="title:IMO Test 1: Maintaining a set walking speed in a corridor">
+<header class="report-header">
+<p class="report-kicker">V+V</p>
+<h1 class="report-title">IMO Test 1: Maintaining a set walking speed in a corridor</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<section class="tex2jax_ignore mathjax_ignore" id="imo-test-1-maintaining-a-set-walking-speed-in-a-corridor">
+<h1>IMO Test 1: Maintaining a set walking speed in a corridor<a class="headerlink" href="#imo-test-1-maintaining-a-set-walking-speed-in-a-corridor" title="Link to this heading">#</a></h1>
+<p><strong>Definition</strong> (IMO MSC.1/Circ.1533, Annex 3, Appendix 2, Test 1, para. 3, p. 9). One person walks along a corridor 2 m wide and 40 m long. The person's set walking speed is 1 m/s.</p>
+<p><strong>Expected result.</strong> The person covers the 40 m in 40 s. IMO gives no tolerance.</p>
+<p><strong>Deviations from IMO MSC.1/Circ.1533.</strong></p>
+<ul class="simple">
+<li><p>The set walking speed is 1.2 m/s, not 1 m/s.</p></li>
+<li><p>The person starts at a random position in the first 2 m of the corridor, and the exit is a 2 m strip at the far end (x = 38 m to 40 m) that removes the person on contact. The walked distance is therefore about 36 m to 38 m, not 40 m.</p></li>
+<li><p>The pass rule is the suite's own: the evacuation time must lie within 20 % of 38 m / 1.2 m/s = 31.7 s, that is between 25.3 s and 38.0 s. The standard's 40 s at 1 m/s is not tested directly.</p></li>
+<li><p>A second check requires the agent's centre to stay at least its radius, less 1 mm, inside the corridor. This check is the suite's own.</p></li>
+<li><p>The agent uses the suite's default body radius of 0.15 m and one seed (42). The scenario is built in code in this notebook.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"Executed on </span><span class="si">{</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">astimezone</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'</span><span class="si">%d</span><span class="s1"> %B %Y, %H:%M %Z'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Executed on 07 December 2026, 19:10 UTC
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="kn">import</span> <span class="n">validation_verification</span> <span class="k">as</span> <span class="n">vv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.validation_verification</span><span class="w"> </span><span class="kn">import</span> <span class="n">helpers</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Patch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">wkt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Polygon</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_polygon</span>
+
+<span class="c1"># pedpy configures logging; keep the scenario runner's INFO lines off the page</span>
+<span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"jupedsim.internal.scenarios"</span><span class="p">)</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">WARNING</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="scenario">
+<h2>Scenario<a class="headerlink" href="#scenario" title="Link to this heading">#</a></h2>
+<p>A corridor of 40 m by 2 m. One agent (desired speed 1.2 m/s, radius 0.15 m) starts in the first 2 m; the exit is a 2 m strip at the far end (x = 38 m to 40 m). The scenario is built in code, as in the former V+V test <code class="docutils literal notranslate"><span class="pre">TestIMO01WalkingSpeedCorridor</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">SLUG</span> <span class="o">=</span> <span class="s2">"imo-1"</span>
+<span class="n">SEED</span> <span class="o">=</span> <span class="n">helpers</span><span class="o">.</span><span class="n">DEFAULT_SEED</span>
+<span class="n">MODEL</span> <span class="o">=</span> <span class="s2">"CollisionFreeSpeedModel"</span>
+<span class="n">MAX_TIME</span> <span class="o">=</span> <span class="mf">120.0</span>
+<span class="n">WALKABLE</span> <span class="o">=</span> <span class="s2">"POLYGON ((0 0, 40 0, 40 2, 0 2, 0 0))"</span>
+<span class="n">EXIT</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"jps-exits_0"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"polygon"</span><span class="p">,</span>
+        <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[[</span><span class="mi">38</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">38</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">38</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span>
+        <span class="s2">"enable_throughput_throttling"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"max_throughput"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="n">DIST</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"jps-distributions_0"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"polygon"</span><span class="p">,</span>
+        <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span>
+        <span class="s2">"parameters"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"number"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.15</span><span class="p">,</span>
+            <span class="s2">"v0"</span><span class="p">:</span> <span class="mf">1.2</span><span class="p">,</span>
+            <span class="s2">"use_flow_spawning"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="s2">"distribution_mode"</span><span class="p">:</span> <span class="s2">"by_number"</span><span class="p">,</span>
+            <span class="s2">"radius_distribution"</span><span class="p">:</span> <span class="s2">"constant"</span><span class="p">,</span>
+            <span class="s2">"v0_distribution"</span><span class="p">:</span> <span class="s2">"constant"</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="n">RADIUS</span> <span class="o">=</span> <span class="n">DIST</span><span class="p">[</span><span class="s2">"jps-distributions_0"</span><span class="p">][</span><span class="s2">"parameters"</span><span class="p">][</span><span class="s2">"radius"</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">draw_layout</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">walkable_wkt</span><span class="p">,</span> <span class="n">exits</span><span class="p">,</span> <span class="n">distributions</span><span class="p">,</span> <span class="n">zones</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Walkable area, zones, start areas and exits of an inline scenario."""</span>
+    <span class="n">plot_polygon</span><span class="p">(</span>
+        <span class="n">wkt</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">walkable_wkt</span><span class="p">),</span>
+        <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"#eeeeee"</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"dimgrey"</span><span class="p">,</span>
+        <span class="n">add_points</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">zone</span> <span class="ow">in</span> <span class="p">(</span><span class="n">zones</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">plot_polygon</span><span class="p">(</span>
+            <span class="n">Polygon</span><span class="p">(</span><span class="n">zone</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">]),</span>
+            <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="s2">"#E69F00"</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span>
+            <span class="n">add_points</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">dist</span> <span class="ow">in</span> <span class="n">distributions</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">plot_polygon</span><span class="p">(</span>
+            <span class="n">Polygon</span><span class="p">(</span><span class="n">dist</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">]),</span>
+            <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="s2">"#0072B2"</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"#0072B2"</span><span class="p">,</span>
+            <span class="n">add_points</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">ex</span> <span class="ow">in</span> <span class="n">exits</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">plot_polygon</span><span class="p">(</span>
+            <span class="n">Polygon</span><span class="p">(</span><span class="n">ex</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">]),</span>
+            <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="s2">"#D55E00"</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"#D55E00"</span><span class="p">,</span>
+            <span class="n">add_points</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"x [m]"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y [m]"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">Patch</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="s2">"#eeeeee"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"dimgrey"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"walkable area"</span><span class="p">),</span>
+        <span class="n">Patch</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="s2">"#0072B2"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"start area"</span><span class="p">),</span>
+        <span class="n">Patch</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="s2">"#D55E00"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"exit"</span><span class="p">),</span>
+    <span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="run">
+<h2>Run<a class="headerlink" href="#run" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">metrics</span><span class="p">,</span> <span class="n">trajectory</span> <span class="o">=</span> <span class="n">helpers</span><span class="o">.</span><span class="n">run_vv_scenario</span><span class="p">(</span>
+    <span class="n">walkable_area_wkt</span><span class="o">=</span><span class="n">WALKABLE</span><span class="p">,</span>
+    <span class="n">exits</span><span class="o">=</span><span class="n">EXIT</span><span class="p">,</span>
+    <span class="n">distributions</span><span class="o">=</span><span class="n">DIST</span><span class="p">,</span>
+    <span class="n">max_simulation_time</span><span class="o">=</span><span class="n">MAX_TIME</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">trajectory</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"frame"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">metrics</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'success': True, 'status': 'completed', 'message': 'All agents evacuated before reaching the maximum simulation time.', 'evacuation_time': 30.3, 'total_agents': 1, 'agents_evacuated': 1, 'agents_remaining': 0, 'all_evacuated': True, 'frame_rate': 10.0, 'dt': 0.01, 'seed': 42, 'walkable_polygon': &lt;POLYGON ((0 0, 40 0, 40 2, 0 2, 0 0))&gt;}
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_vv-scenario docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="c1"># Corridor, start area, exit and the agent's path.</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">2.4</span><span class="p">))</span>
+<span class="n">handles</span> <span class="o">=</span> <span class="n">draw_layout</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">WALKABLE</span><span class="p">,</span> <span class="n">EXIT</span><span class="p">,</span> <span class="n">DIST</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#0072B2"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">handles</span><span class="o">=</span><span class="n">handles</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.01</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"IMO 1: 40 m corridor with one agent"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/dbade412da8767e1b136f1a526f608bb5e55a7798f4843b935dbec52bed71fc1.png" src="../../_images/dbade412da8767e1b136f1a526f608bb5e55a7798f4843b935dbec52bed71fc1.png" />
+</div>
+</div>
+</section>
+<section id="result">
+<h2>Result<a class="headerlink" href="#result" title="Link to this heading">#</a></h2>
+<p>The agent's x position over time against a straight walk at its desired speed of 1.2 m/s. The acceptance window for the evacuation time is 38 m / 1.2 m/s +/- 20 %.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">EXPECTED_TIME</span> <span class="o">=</span> <span class="mf">38.0</span> <span class="o">/</span> <span class="mf">1.2</span>
+<span class="n">TOLERANCE</span> <span class="o">=</span> <span class="mf">0.20</span>
+<span class="n">LOWER</span> <span class="o">=</span> <span class="n">EXPECTED_TIME</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">TOLERANCE</span><span class="p">)</span>
+<span class="n">UPPER</span> <span class="o">=</span> <span class="n">EXPECTED_TIME</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">TOLERANCE</span><span class="p">)</span>
+<span class="n">evacuation_time</span> <span class="o">=</span> <span class="n">metrics</span><span class="p">[</span><span class="s2">"evacuation_time"</span><span class="p">]</span>
+<span class="n">remaining</span> <span class="o">=</span> <span class="n">metrics</span><span class="p">[</span><span class="s2">"agents_remaining"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"evacuation time </span><span class="si">{</span><span class="n">evacuation_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s, window [</span><span class="si">{</span><span class="n">LOWER</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">UPPER</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">] s, "</span>
+    <span class="sa">f</span><span class="s2">"agents remaining </span><span class="si">{</span><span class="n">remaining</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>evacuation time 30.30 s, window [25.33, 38.00] s, agents remaining 0
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_vv-result docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="c1"># Position along the corridor against time.</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">frame</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">/</span> <span class="n">trajectory</span><span class="o">.</span><span class="n">frame_rate</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#0072B2"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"agent"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mf">38.0</span> <span class="o">-</span> <span class="n">df</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="mf">1.2</span><span class="p">],</span>
+    <span class="p">[</span><span class="n">df</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mf">38.0</span><span class="p">],</span>
+    <span class="n">color</span><span class="o">=</span><span class="s2">"#E69F00"</span><span class="p">,</span>
+    <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s2">"1.2 m/s"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="n">LOWER</span><span class="p">,</span> <span class="n">UPPER</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"lightgrey"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"accepted time"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">evacuation_time</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#D55E00"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"evacuation time"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"time [s]"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"x [m]"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Evacuation time </span><span class="si">{</span><span class="n">evacuation_time</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"lower right"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/ec9beedc82b228bf2780df0ca6aa8a0f4da43be8c375ca3d72a6414c07984e95.png" src="../../_images/ec9beedc82b228bf2780df0ca6aa8a0f4da43be8c375ca3d72a6414c07984e95.png" />
+</div>
+</div>
+</section>
+<section id="acceptance">
+<h2>Acceptance<a class="headerlink" href="#acceptance" title="Link to this heading">#</a></h2>
+<p>As in the former V+V test <code class="docutils literal notranslate"><span class="pre">TestIMO01WalkingSpeedCorridor</span></code>, two checks: the agent evacuates and its evacuation time lies within 20 % of 38 m / 1.2 m/s; and no trajectory sample has the agent's centre closer than its radius (less 1 mm) to the corridor walls.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">vv</span><span class="o">.</span><span class="n">check</span><span class="p">(</span>
+    <span class="n">SLUG</span><span class="p">,</span>
+    <span class="n">passed</span><span class="o">=</span><span class="n">remaining</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">LOWER</span> <span class="o">&lt;=</span> <span class="n">evacuation_time</span> <span class="o">&lt;=</span> <span class="n">UPPER</span><span class="p">,</span>
+    <span class="n">quantity</span><span class="o">=</span><span class="s2">"evacuation_time"</span><span class="p">,</span>
+    <span class="n">measured</span><span class="o">=</span><span class="n">evacuation_time</span><span class="p">,</span>
+    <span class="n">lower</span><span class="o">=</span><span class="n">LOWER</span><span class="p">,</span>
+    <span class="n">upper</span><span class="o">=</span><span class="n">UPPER</span><span class="p">,</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"s"</span><span class="p">,</span>
+    <span class="n">n</span><span class="o">=</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"total_agents"</span><span class="p">],</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">MODEL</span><span class="p">,</span>
+    <span class="n">rule</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"bound: agents_remaining = 0; 38/1.2 * (1 - 0.20) &lt;= measured "</span>
+        <span class="s2">"&lt;= 38/1.2 * (1 + 0.20)"</span>
+    <span class="p">),</span>
+    <span class="n">note</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">remaining</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">remaining</span><span class="si">}</span><span class="s2"> agent(s) did not evacuate"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">violations</span> <span class="o">=</span> <span class="n">helpers</span><span class="o">.</span><span class="n">agents_outside_polygon</span><span class="p">(</span><span class="n">trajectory</span><span class="p">,</span> <span class="n">WALKABLE</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="n">RADIUS</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">violations</span><span class="p">[:</span><span class="mi">5</span><span class="p">])</span> <span class="ow">or</span> <span class="s2">"no samples outside the corridor"</span><span class="p">)</span>
+<span class="n">vv</span><span class="o">.</span><span class="n">check</span><span class="p">(</span>
+    <span class="n">SLUG</span><span class="p">,</span>
+    <span class="n">passed</span><span class="o">=</span><span class="ow">not</span> <span class="n">violations</span><span class="p">,</span>
+    <span class="n">quantity</span><span class="o">=</span><span class="s2">"out_of_bounds_samples"</span><span class="p">,</span>
+    <span class="n">measured</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">violations</span><span class="p">),</span>
+    <span class="n">lower</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">upper</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"count"</span><span class="p">,</span>
+    <span class="n">n</span><span class="o">=</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"total_agents"</span><span class="p">],</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">MODEL</span><span class="p">,</span>
+    <span class="n">rule</span><span class="o">=</span><span class="s2">"bound: 0 &lt;= measured &lt;= 0 (samples outside the walkable area)"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>no samples outside the corridor
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"outcome:"</span><span class="p">,</span> <span class="n">vv</span><span class="o">.</span><span class="n">outcome</span><span class="p">(</span><span class="s2">"imo-1"</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>outcome: Pass
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-07</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../../imo/imo-1.html" rel="prev"><small>Previous</small>IMO 1: Maintaining a set walking speed in a corridor</a><a class="book-pagenav-next" href="../../imo/imo-2.html" rel="next"><small>Next</small>IMO 2: Maintaining a set walking speed up a staircase</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">IMO Test 1: Maintaining a set walking speed in a corridor</a><ul>
+<li><a class="reference internal" href="#scenario">Scenario</a></li>
+<li><a class="reference internal" href="#run">Run</a></li>
+<li><a class="reference internal" href="#result">Result</a></li>
+<li><a class="reference internal" href="#acceptance">Acceptance</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1793/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1793/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>
