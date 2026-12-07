@@ -14,7 +14,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
     <link rel="stylesheet" type="text/css" href="../_static/content.css?v=c071c94f" />
     <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=374d1bfc" />
-    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=1571118e" />
+    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=883a7469" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
     <script src="../_static/documentation_options.js?v=7f41d439"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
@@ -45,7 +45,7 @@
 <nav class="site-nav" aria-label="Site">
 <ul>
 <li><a class="bracket-label" href="/pull-requests/1781/articles/">[Articles]</a></li>
-<li><a class="bracket-label" href="/pull-requests/1781/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1781/notes/">[Dev Notes]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1781/docs/stable/" aria-current="page">[Docs]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1781/vv/stable/">[V+V]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1781/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
@@ -64,7 +64,7 @@
 <aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
 <ul>
 <li><a class="bracket-label" href="/pull-requests/1781/articles/">[Articles]</a></li>
-<li><a class="bracket-label" href="/pull-requests/1781/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1781/notes/">[Dev Notes]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1781/docs/stable/" aria-current="page">[Docs]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1781/vv/stable/">[V+V]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1781/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
@@ -74,55 +74,25 @@
 <nav class="book-tree" aria-label="Documentation">
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../notebooks/getting_started.html">Getting started</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">Cookbook</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="basics.html">Basics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="geometry.html">Geometry</a></li>
-<li class="toctree-l2"><a class="reference internal" href="agents.html">Agents</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="models.html">Movement models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="output.html">Output</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../user_guide/index.html">User guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/simulation.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/observe_and_react.html">Observe and react during a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/output.html">Output</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Cookbook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/index.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../understanding/index.html">Common problems</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../understanding/index.html">Understanding simulation behaviour</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../understanding/floor_field_pitfalls.html">Floor fields</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../understanding/time_step.html">Time step</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../understanding/model_parameters.html">Model parameters</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">Concepts</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/geometry.html">Geometry</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/routing.html">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/custom_serialization.html">Custom Serialization</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../pedestrian_models/index.html">Pedestrian Models</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../pedestrian_models/motivation_collision_free_speed_model.html">MotivationCollisionFreeSpeedModel (Rotational Steering)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../pedestrian_models/warp_driver_model.html">WarpDriver Model</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Notebooks</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html">Movement around Corners</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/single-file.html">Simulating Single-File Movement</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html">History</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../citation/citation.html">Cite JuPedSim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer</a></li>
 </ul>
 
 </nav>
@@ -137,7 +107,7 @@
 <section id="routing">
 <h1>Routing<a class="headerlink" href="#routing" title="Link to this heading">#</a></h1>
 <p>These recipes send agents to targets: through waypoints, to one of several exits, or to a location you choose while the simulation runs.
-How routes and floor fields work is explained in <a class="reference internal" href="../concepts/routing.html"><span class="doc">Routing</span></a>.
+How routes and floor fields work is explained in <a class="reference internal" href="../user_guide/routing.html"><span class="doc">Routing</span></a>.
 Each recipe shows the code that matters for its task; the full script runs on its own.</p>
 <section id="send-agents-through-waypoints">
 <h2>Send agents through waypoints<a class="headerlink" href="#send-agents-through-waypoints" title="Link to this heading">#</a></h2>
@@ -242,7 +212,7 @@ In the full script, <code class="docutils literal notranslate"><span class="pre"
 </section>
 <section id="steer-an-agent-to-a-location-without-a-route">
 <h2>Steer an agent to a location without a route<a class="headerlink" href="#steer-an-agent-to-a-location-without-a-route" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">steer_to=</span></code> sends an agent along the shortest path to a location, without a route (see <a class="reference internal" href="../concepts/routing.html#direct-steering"><span class="std std-ref">Direct Steering</span></a>).
+<p><code class="docutils literal notranslate"><span class="pre">steer_to=</span></code> sends an agent along the shortest path to a location, without a route (see <a class="reference internal" href="../user_guide/routing.html"><span class="doc">Routing</span></a>).
 Your code decides where it goes next.
 Here the agent walks the corners of a square, one after another:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
