@@ -68,6 +68,21 @@
 <nav class="book-tree" aria-label="Documentation">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/output.html">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../understanding/index.html">Understanding simulation behaviour</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/time_step.html">Time step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/model_parameters.html">Model parameters</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../../concepts/index.html">Concepts</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../concepts/geometry.html">Geometry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../concepts/routing.html">Routing</a></li>
@@ -82,20 +97,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../notebooks/index.html">Notebooks</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html">Movement around Corners</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/motivation.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/single-file.html">Simulating Single-File Movement</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/single-file.html#download">Download</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../debugging/index.html">Debugging</a><ul>
@@ -130,7 +138,7 @@
 
 <div class="viewcode-block" id="AgentNumberError">
 <a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.AgentNumberError">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">AgentNumberError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AgentNumberError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="n">message</span></div>
 
@@ -138,7 +146,7 @@
 
 <div class="viewcode-block" id="IncorrectParameterError">
 <a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.IncorrectParameterError">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">IncorrectParameterError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IncorrectParameterError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="n">message</span></div>
 
@@ -146,7 +154,7 @@
 
 <div class="viewcode-block" id="OverlappingCirclesError">
 <a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.OverlappingCirclesError">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">OverlappingCirclesError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">OverlappingCirclesError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="n">message</span></div>
 
@@ -154,7 +162,7 @@
 
 <div class="viewcode-block" id="NegativeValueError">
 <a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.NegativeValueError">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">NegativeValueError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NegativeValueError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="n">message</span></div>
 
@@ -839,7 +847,7 @@
     <span class="k">return</span> <span class="p">[</span><span class="n">shapely_bounds</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">shapely_bounds</span><span class="p">[</span><span class="mi">2</span><span class="p">:]]</span>
 </pre></div>
 </div>
-<footer class="report-footer">Last updated 2026-12-03</footer>
+<footer class="report-footer">Last updated 2026-12-07</footer>
 </article>
 </div>
 </main><footer class="site-footer"><div class="site-footer-inner">
