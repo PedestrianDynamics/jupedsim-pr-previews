@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ISO 20414 Test 12: Stair flow rates &#8212; JuPedSim V+V  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=374d1bfc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/components.css?v=883a7469" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments-dark.css?v=37dd6961" />
+    <link rel="stylesheet" type="text/css" href="../../_static/vv.css?v=0ade5168" />
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/vv/stable/_notebooks/iso/iso-12.html" />
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Test 13: Relationship between flow rate, density and walking speeds in a corridor" href="../../iso/iso-13.html" />
+    <link rel="prev" title="Test 12: Stair flow rates" href="../../iso/iso-12.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1792/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/" aria-current="page">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1792/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/" aria-current="page">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1792/vv/versions.json" data-match="v2.0.0" data-page="_notebooks/iso/iso-12.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../imo/index.html">IMO MSC.1/Circ.1533</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-1.html">IMO 1: Maintaining a set walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-2.html">IMO 2: Maintaining a set walking speed up a staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-3.html">IMO 3: Maintaining a set walking speed down a staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-4.html">IMO 4: Exit flow rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-5.html">IMO 5: Response duration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-6.html">IMO 6: Rounding corners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-7.html">IMO 7: Assignment of population demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-8.html">IMO 8: Counterflow: two rooms connected by a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-9.html">IMO 9: Exit flow: crowd dissipation from a large public room</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-10.html">IMO 10: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-11.html">IMO 11: Staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-12.html">IMO 12: Flow-density relation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rimea/index.html">RiMEA 4.1.1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-1.html">Test 1: Walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-2.html">Test 2: Walking speed up stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-3.html">Test 3: Walking speed down stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-4.html">Test 4: Measurement of the fundamental diagram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-5.html">Test 5: Premovement time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-6.html">Test 6: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-7.html">Test 7: Allocation of demographic parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-8.html">Test 8: Parameter study on a three-storey plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-9.html">Test 9: Crowd leaving a large public space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-10.html">Test 10: Allocation of escape routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-11.html">Test 11: Choice of escape route</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12a.html">Test 12a: Position of the goal behind a bottleneck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12b.html">Test 12b: Length of a bottleneck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12c.html">Test 12c: Influence of congestion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12d.html">Test 12d: Bottleneck width and flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-13.html">Test 13: Fundamental diagram on stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-14.html">Test 14: Choice of route</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-15.html">Test 15: Large crowd around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-16.html">Test 16: 1D fundamental diagram</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../nist/index.html">NIST TN 1822</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-1-1.html">Verif.1.1: Pre-evacuation time distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-1.html">Verif.2.1: Speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-2-stairs-up.html">Verif.2.2: Speed on stairs, upward</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-2-stairs-down.html">Verif.2.2: Speed on stairs, downward</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-3.html">Verif.2.3: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-4.html">Verif.2.4: Assigned occupant demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-5.html">Verif.2.5: Reduced visibility vs walking speed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-6.html">Verif.2.6: Occupant incapacitation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-7.html">Verif.2.7: Elevator usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-8.html">Verif.2.8: Horizontal counter-flows in rooms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-9.html">Verif.2.9: Group behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-10.html">Verif.2.10: People with movement disabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-3-1.html">Verif.3.1: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-3-2.html">Verif.3.2: Social influence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-3-3.html">Verif.3.3: Affiliation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-4-1.html">Verif.4.1: Dynamic availability of exits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-5-1.html">Verif.5.1: Congestion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-5-2.html">Verif.5.2: Maximum flow rates</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../iso/index.html">ISO 20414:2020</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-1.html">Test 1: Pre-evacuation time assignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-2.html">Test 2: Walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-3.html">Test 3: Walking speed on stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-4.html">Test 4: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-5.html">Test 5: Assigned occupant demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-6.html">Test 6: Horizontal counter-flows (rooms)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-7.html">Test 7: Overtaking people with movement disabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-8.html">Test 8: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-9.html">Test 9: Dynamic availability of exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-10.html">Test 10: Congestion in front of a flight of stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-11.html">Test 11: Maximum flow rates at an opening/exit</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../iso/iso-12.html">Test 12: Stair flow rates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-13.html">Test 13: Relationship between flow rate, density and walking speeds in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-14.html">Test 14: Group behaviour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-15.html">Test 15: Social influence on exit choice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-16.html">Test 16: Affiliation to familiar exits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-17.html">Test 17: Route choice based on geometric layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-18.html">Test 18: Reduced visibility vs walking speed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-19.html">Test 19: Occupant incapacitation by fire/smoke</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-20.html">Test 20: Lift usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-21.html">Test 21: Escalator usage</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:V+V" data-pagefind-meta="title:ISO 20414 Test 12: Stair flow rates">
+<header class="report-header">
+<p class="report-kicker">V+V</p>
+<h1 class="report-title">ISO 20414 Test 12: Stair flow rates</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<section class="tex2jax_ignore mathjax_ignore" id="iso-20414-test-12-stair-flow-rates">
+<h1>ISO 20414 Test 12: Stair flow rates<a class="headerlink" href="#iso-20414-test-12-stair-flow-rates" title="Link to this heading">#</a></h1>
+<p><strong>Definition</strong> (ISO 20414:2020, Test 12, Table 13, pp. 22-23, Fig. 8). Two floors 3 m apart are joined by a stair at 45 degrees with a diagonal of 4.24 m. Five stair widths are tested: 1.0, 1.2, 1.4, 1.6 and 1.8 m. Two scenarios are run for each width: stair down and stair up. In each, 100 occupants with no pre-evacuation time and a speed of 1 m/s start uniformly distributed on one side of the stair. The average flow on the stair is determined for every combination. The tester reports whether the flow is emergent or user-defined.</p>
+<p><strong>Expected result.</strong> A wider stair gives a higher flow rate. ISO sets no numeric limit.</p>
+<p><strong>Deviations from ISO 20414.</strong></p>
+<ul class="simple">
+<li><p>Only one scenario is run. The stair is a flat zone, so up and down are identical by construction.</p></li>
+<li><p>The stair is a flat 6 m strip with a speed factor of 0.5, so agents walk it at 0.5 m/s instead of 1 m/s. The feeding room is 10 m by 8 m.</p></li>
+<li><p>The pass rule is the suite's own: the flow across the middle of the stair, (n - 1) / (t_last - t_first), has a positive linear trend over the five widths, the widest stair has a higher flow than the narrowest, and every width yields a flow value. It does not require an increase at every width step.</p></li>
+<li><p>The scenario is built in code (<code class="docutils literal notranslate"><span class="pre">jupedsim.internal.validation_verification.builders.iso12_stair_flow</span></code>) rather than loaded from a scenario file. One seed (42) is run.</p></li>
+</ul>
+<section id="about-this-notebook">
+<h2>About this notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
+<p>100 occupants funnel through a centred stair opening of width 1.0, 1.2, 1.4, 1.6, 1.8 m (ISO 20414:2020 Table 13). The aim is to confirm that an increase in stair width leads to an increase in agent flow rate. The stair strip carries a <strong><code class="docutils literal notranslate"><span class="pre">speed_factor</span> <span class="pre">=</span> <span class="pre">0.5</span></code> zone</strong> (agents cross it at 0.5 m/s) — the speed-factor convention ISO Test 3/12 describe for stairs. The factor is constant across runs, so width is the only driver of the difference in emergent flow.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"Executed on </span><span class="si">{</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">astimezone</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'</span><span class="si">%d</span><span class="s1"> %B %Y, %H:%M %Z'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Executed on 07 December 2026, 17:08 UTC
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="kn">import</span> <span class="n">validation_verification</span> <span class="k">as</span> <span class="n">vv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.scenarios</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_scenario</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.validation_verification</span><span class="w"> </span><span class="kn">import</span> <span class="n">helpers</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.validation_verification.builders.iso12_stair_flow</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">N_AGENTS</span><span class="p">,</span>
+    <span class="n">STAIR_WIDTHS</span><span class="p">,</span>
+    <span class="n">build_geometry_wkt</span><span class="p">,</span>
+    <span class="n">build_raw_scenario</span><span class="p">,</span>
+    <span class="n">measure_flow</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"figure.facecolor"</span><span class="p">:</span> <span class="s2">"white"</span><span class="p">,</span>
+        <span class="s2">"axes.facecolor"</span><span class="p">:</span> <span class="s2">"#f7f7f5"</span><span class="p">,</span>
+        <span class="s2">"axes.edgecolor"</span><span class="p">:</span> <span class="s2">"#3a3a3a"</span><span class="p">,</span>
+        <span class="s2">"axes.labelcolor"</span><span class="p">:</span> <span class="s2">"#1d1d1d"</span><span class="p">,</span>
+        <span class="s2">"axes.titleweight"</span><span class="p">:</span> <span class="s2">"bold"</span><span class="p">,</span>
+        <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+        <span class="s2">"font.size"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>
+        <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="scenario-check-geometry-and-trajectories">
+<h2>Scenario check — geometry and trajectories<a class="headerlink" href="#scenario-check-geometry-and-trajectories" title="Link to this heading">#</a></h2>
+<p>Confirm the simulated layout: a feeding room with a centred stair (here width 1.4 m) carrying a <code class="docutils literal notranslate"><span class="pre">speed_factor</span> <span class="pre">=</span> <span class="pre">0.5</span></code> zone and an exit at the top. Occupants funnel from the room up the stair.</p>
+<div class="cell tag_vv-scenario docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">SLUG</span> <span class="o">=</span> <span class="s2">"iso-12"</span>
+<span class="n">SEED</span> <span class="o">=</span> <span class="n">helpers</span><span class="o">.</span><span class="n">DEFAULT_SEED</span>
+<span class="n">scen</span> <span class="o">=</span> <span class="n">helpers</span><span class="o">.</span><span class="n">scenario_from_raw</span><span class="p">(</span>
+    <span class="n">build_raw_scenario</span><span class="p">(</span><span class="mf">1.4</span><span class="p">),</span> <span class="n">build_geometry_wkt</span><span class="p">(</span><span class="mf">1.4</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">_res</span> <span class="o">=</span> <span class="n">run_scenario</span><span class="p">(</span><span class="n">scen</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span>
+<span class="n">tdf</span> <span class="o">=</span> <span class="n">_res</span><span class="o">.</span><span class="n">trajectory_dataframe</span><span class="p">()</span>
+<span class="n">poly</span> <span class="o">=</span> <span class="n">scen</span><span class="o">.</span><span class="n">walkable_polygon</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">gx</span><span class="p">,</span> <span class="n">gy</span> <span class="o">=</span> <span class="n">poly</span><span class="o">.</span><span class="n">exterior</span><span class="o">.</span><span class="n">xy</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">gx</span><span class="p">,</span> <span class="n">gy</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"#eef2f7"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">interior</span> <span class="ow">in</span> <span class="n">poly</span><span class="o">.</span><span class="n">interiors</span><span class="p">:</span>
+    <span class="n">ix</span><span class="p">,</span> <span class="n">iy</span> <span class="o">=</span> <span class="n">interior</span><span class="o">.</span><span class="n">xy</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">ix</span><span class="p">,</span> <span class="n">iy</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">scen</span><span class="o">.</span><span class="n">zones</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+    <span class="n">zx</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">z</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">]]</span>
+    <span class="n">zy</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">z</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">]]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span>
+        <span class="n">zx</span><span class="p">,</span>
+        <span class="n">zy</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"tab:orange"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.18</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"tab:orange"</span><span class="p">,</span>
+        <span class="n">zorder</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"speed-factor </span><span class="si">{</span><span class="n">z</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'speed_factor'</span><span class="p">)</span><span class="si">}</span><span class="s2"> zone"</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">scen</span><span class="o">.</span><span class="n">exits</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+    <span class="n">ex</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">e</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">]]</span>
+    <span class="n">ey</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">e</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">]]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">ex</span><span class="p">,</span> <span class="n">ey</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"tab:green"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"exit"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">sub</span> <span class="ow">in</span> <span class="n">tdf</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"frame"</span><span class="p">])</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"id"</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">sub</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">sub</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:blue"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">starts</span> <span class="o">=</span> <span class="n">tdf</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"frame"</span><span class="p">])</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">starts</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">starts</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:blue"</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"start"</span><span class="p">)</span>
+<span class="n">handles</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_legend_handles_labels</span><span class="p">()</span>
+<span class="n">uniq</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">handles</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+    <span class="n">uniq</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span>
+    <span class="n">uniq</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span>
+    <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">loc</span><span class="o">=</span><span class="s2">"upper center"</span><span class="p">,</span>
+    <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.18</span><span class="p">),</span>
+    <span class="n">ncol</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"x [m]"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y [m]"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">_</span> <span class="o">=</span> <span class="n">_res</span><span class="o">.</span><span class="n">cleanup</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/30bc17d7c3a54813310967ba585fdcbd3dd6f037732848d164a2d5f82e5a838c.png" src="../../_images/30bc17d7c3a54813310967ba585fdcbd3dd6f037732848d164a2d5f82e5a838c.png" />
+</div>
+</div>
+</section>
+<section id="sweep-stair-widths">
+<h2>Sweep stair widths<a class="headerlink" href="#sweep-stair-widths" title="Link to this heading">#</a></h2>
+<p>Each width is built in code (scenario dict plus walkable area) and loaded with <code class="docutils literal notranslate"><span class="pre">helpers.scenario_from_raw</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">STAIR_WIDTHS</span><span class="p">:</span>
+    <span class="n">scenario</span> <span class="o">=</span> <span class="n">helpers</span><span class="o">.</span><span class="n">scenario_from_raw</span><span class="p">(</span>
+        <span class="n">build_raw_scenario</span><span class="p">(</span><span class="n">w</span><span class="p">),</span> <span class="n">build_geometry_wkt</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">run_scenario</span><span class="p">(</span><span class="n">scenario</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">measure_flow</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">trajectory_dataframe</span><span class="p">(),</span> <span class="n">r</span><span class="o">.</span><span class="n">frame_rate</span><span class="p">,</span> <span class="n">w</span><span class="p">))</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">cleanup</span><span class="p">()</span>
+<span class="n">flow</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+<span class="n">flow</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>width</th>
+      <th>crossed</th>
+      <th>flow_p_s</th>
+      <th>specific_flow_p_m_s</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1.0</td>
+      <td>100</td>
+      <td>1.177170</td>
+      <td>1.177170</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1.2</td>
+      <td>100</td>
+      <td>1.509146</td>
+      <td>1.257622</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1.4</td>
+      <td>100</td>
+      <td>1.816514</td>
+      <td>1.297510</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1.6</td>
+      <td>100</td>
+      <td>1.914894</td>
+      <td>1.196809</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1.8</td>
+      <td>100</td>
+      <td>2.185430</td>
+      <td>1.214128</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="plot-flow-rate-vs-stair-width">
+<h2>Plot flow rate vs stair width<a class="headerlink" href="#plot-flow-rate-vs-stair-width" title="Link to this heading">#</a></h2>
+<div class="cell tag_vv-result docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">flow</span><span class="p">[</span><span class="s2">"width"</span><span class="p">],</span> <span class="n">flow</span><span class="p">[</span><span class="s2">"flow_p_s"</span><span class="p">],</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"absolute flow"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"stair width [m]"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"flow at mid-stair [p/s]"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/748b1ec27fc4dd55d4f43e810a9be58ba046886fa17073d7373833f8cf9218ee.png" src="../../_images/748b1ec27fc4dd55d4f43e810a9be58ba046886fa17073d7373833f8cf9218ee.png" />
+</div>
+</div>
+</section>
+<section id="acceptance">
+<h2>Acceptance<a class="headerlink" href="#acceptance" title="Link to this heading">#</a></h2>
+<p>Flow rate should increase with stair width. As in the former V+V test <code class="docutils literal notranslate"><span class="pre">TestIso12StairFlow</span></code>: every width yields a flow value (no NaN), the linear trend of flow over width has a positive slope, and the widest stair exceeds the narrowest.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">widths</span> <span class="o">=</span> <span class="n">flow</span><span class="p">[</span><span class="s2">"width"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">flows</span> <span class="o">=</span> <span class="n">flow</span><span class="p">[</span><span class="s2">"flow_p_s"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">missing</span> <span class="o">=</span> <span class="n">widths</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">flows</span><span class="p">)]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="n">slope</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">widths</span><span class="p">,</span> <span class="n">flows</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">missing</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"flow(1.8 m) = </span><span class="si">{</span><span class="n">flows</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> p/s, flow(1.0 m) = </span><span class="si">{</span><span class="n">flows</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> p/s, "</span>
+    <span class="sa">f</span><span class="s2">"slope = </span><span class="si">{</span><span class="n">slope</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> p/s per m"</span>
+<span class="p">)</span>
+<span class="n">failures</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+    <span class="n">failures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no flow measured at widths </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">slope</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">failures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"flow-vs-width slope </span><span class="si">{</span><span class="n">slope</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> not positive"</span><span class="p">)</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">flows</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">flows</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+    <span class="n">failures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"widest flow </span><span class="si">{</span><span class="n">flows</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> &lt;= narrowest </span><span class="si">{</span><span class="n">flows</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">vv</span><span class="o">.</span><span class="n">check</span><span class="p">(</span>
+    <span class="n">SLUG</span><span class="p">,</span>
+    <span class="n">passed</span><span class="o">=</span><span class="ow">not</span> <span class="n">failures</span><span class="p">,</span>
+    <span class="n">quantity</span><span class="o">=</span><span class="s2">"stair_flow_by_width"</span><span class="p">,</span>
+    <span class="n">measured</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"stair_width_m"</span><span class="p">:</span> <span class="n">widths</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+        <span class="s2">"flow_p_s"</span><span class="p">:</span> <span class="n">flows</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+    <span class="p">},</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"p/s"</span><span class="p">,</span>
+    <span class="n">n</span><span class="o">=</span><span class="n">N_AGENTS</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"CollisionFreeSpeedModel"</span><span class="p">,</span>
+    <span class="n">rule</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"bound: flow_p_s has no NaN; comparison: slope of the linear "</span>
+        <span class="s2">"fit of flow_p_s over stair_width_m &gt; 0 and flow_p_s[-1] "</span>
+        <span class="s2">"(widest) &gt; flow_p_s[0] (narrowest)"</span>
+    <span class="p">),</span>
+    <span class="n">note</span><span class="o">=</span><span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">failures</span><span class="p">)</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>flow(1.8 m) = 2.185 p/s, flow(1.0 m) = 1.177 p/s, slope = 1.211 p/s per m
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"outcome:"</span><span class="p">,</span> <span class="n">vv</span><span class="o">.</span><span class="n">outcome</span><span class="p">(</span><span class="s2">"iso-12"</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>outcome: Pass
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-07</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../../iso/iso-12.html" rel="prev"><small>Previous</small>Test 12: Stair flow rates</a><a class="book-pagenav-next" href="../../iso/iso-13.html" rel="next"><small>Next</small>Test 13: Relationship between flow rate, density and walking speeds in a corridor</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">ISO 20414 Test 12: Stair flow rates</a><ul>
+<li><a class="reference internal" href="#about-this-notebook">About this notebook</a></li>
+<li><a class="reference internal" href="#scenario-check-geometry-and-trajectories">Scenario check — geometry and trajectories</a></li>
+<li><a class="reference internal" href="#sweep-stair-widths">Sweep stair widths</a></li>
+<li><a class="reference internal" href="#plot-flow-rate-vs-stair-width">Plot flow rate vs stair width</a></li>
+<li><a class="reference internal" href="#acceptance">Acceptance</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1792/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1792/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>

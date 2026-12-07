@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
+    <title>Simulation &#8212; JuPedSim  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=374d1bfc" />
+    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=883a7469" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
+    <script src="../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/simulation.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Geometry" href="geometry.html" />
+    <link rel="prev" title="User guide" href="index.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1792/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1792/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1792/docs/versions.json" data-match="v2.0.0" data-page="user_guide/simulation.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/getting_started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">User guide</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="observe_and_react.html">Observe and react during a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="output.html">Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/index.html">Cookbook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/index.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../understanding/index.html">Common problems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../citation/citation.html">Cite JuPedSim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer</a></li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Simulation">
+<header class="report-header">
+<p class="report-kicker">Docs</p>
+<h1 class="report-title">Simulation</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
+<section class="tex2jax_ignore mathjax_ignore" id="simulation">
+<h1>Simulation<a class="headerlink" href="#simulation" title="Link to this heading">#</a></h1>
+<p>The <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation" title="jupedsim.Simulation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Simulation</span></code></a> class is the core object to code a simulation.
+It stores the <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Geometry" title="jupedsim.Geometry"><code class="xref py py-class docutils literal notranslate"><span class="pre">Geometry</span></code></a>, defines <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Agent" title="jupedsim.Agent"><code class="xref py py-class docutils literal notranslate"><span class="pre">Agent</span></code></a>s
+and their start positions, targets and routes. It advances the simulation
+in fixed time steps.</p>
+<p>This page explains how to create, run and close a simulation and what happens
+inside a simulation.</p>
+<section id="creating-a-simulation-object">
+<h2>Creating a <code class="docutils literal notranslate"><span class="pre">Simulation</span></code> object<a class="headerlink" href="#creating-a-simulation-object" title="Link to this heading">#</a></h2>
+<p>To create a <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation" title="jupedsim.Simulation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Simulation</span></code></a>, you need the following</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Where to find more information</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<td><p>Pedestrian model: Defining the model behavior</p></td>
+<td><p><a class="reference internal" href="agents.html"><span class="doc">Agents</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">geometry</span></code></p></td>
+<td><p>Geometry: the area the agents walk on</p></td>
+<td><p><a class="reference internal" href="geometry.html"><span class="doc">Geometry</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dt</span></code></p></td>
+<td><p>step size in seconds, default <code class="docutils literal notranslate"><span class="pre">0.01</span></code></p></td>
+<td><p><a class="reference internal" href="../understanding/time_step.html"><span class="doc">Time step: what to watch for</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">floorfield_options</span></code></p></td>
+<td><p>Parameters of the floor fields that lead agents to their targets; optional</p></td>
+<td><p><a class="reference internal" href="routing.html"><span class="doc">Routing</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trajectory_writer</span></code></p></td>
+<td><p>Writes the trajectories of the agents to a file; optional</p></td>
+<td><p><a class="reference internal" href="output.html"><span class="doc">Output</span></a></p></td>
+</tr>
+</tbody>
+</table>
+<p>The following example creates a simulation with a 12 m × 6 m hall using a <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModel" title="jupedsim.CollisionFreeSpeedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code></a>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
+
+<span class="n">geo_builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+<span class="n">hall</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"hall"</span>
+<span class="p">)</span>
+
+<span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span>
+    <span class="n">geometry</span><span class="o">=</span><span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">(),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="jupedsim-logging">
+<h2>JuPedSim logging<a class="headerlink" href="#jupedsim-logging" title="Link to this heading">#</a></h2>
+<p>The C++ core of <em>JuPedSim</em> reports debug, info, warning and error messages
+through callbacks, which you set with <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.set_warning_callback" title="jupedsim.set_warning_callback"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_warning_callback()</span></code></a>
+and its siblings. Without a callback, the messages are dropped.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">jps</span><span class="o">.</span><span class="n">set_debug_callback</span><span class="p">(</span><span class="nb">print</span><span class="p">)</span>
+<span class="n">jps</span><span class="o">.</span><span class="n">set_info_callback</span><span class="p">(</span><span class="nb">print</span><span class="p">)</span>
+<span class="n">jps</span><span class="o">.</span><span class="n">set_warning_callback</span><span class="p">(</span><span class="nb">print</span><span class="p">)</span>
+<span class="n">jps</span><span class="o">.</span><span class="n">set_error_callback</span><span class="p">(</span><span class="nb">print</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Recipes: <a class="reference internal" href="../cookbook/basics.html#receive-log-messages"><span class="std std-ref">Receive log messages</span></a>.</p>
+</section>
+<section id="necessary-ingredients-to-run-a-simulation">
+<h2>Necessary ingredients to run a simulation<a class="headerlink" href="#necessary-ingredients-to-run-a-simulation" title="Link to this heading">#</a></h2>
+<p>Besides the simulation object, you need to define targets and routes
+(see <a class="reference internal" href="routing.html"><span class="doc">Routing</span></a>) as well as add agents (see <a class="reference internal" href="agents.html"><span class="doc">Agents</span></a>) to
+your simulation.
+The following example adds an exit area at the east border and
+an agent heading towards it. More information can be found in the recipe
+<a class="reference internal" href="../cookbook/basics.html#run-a-minimal-simulation"><span class="std std-ref">Run a minimal simulation</span></a>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.notebook_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_simulation</span>
+
+<span class="n">exit_area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">11.6</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">)</span>
+<span class="n">exit_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">exit_area</span><span class="p">,</span> <span class="n">hall</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"exit"</span><span class="p">)</span>
+<span class="n">route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">([</span><span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">exit_</span><span class="p">)])</span>
+<span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">hall</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">route</span><span class="p">)</span>
+
+<span class="n">plot_simulation</span><span class="p">(</span><span class="n">simulation</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/22e05f7606792a33ed13a2ef9a04de43cc5ed59e0768d02cca62330961aa3069.png" src="../_images/22e05f7606792a33ed13a2ef9a04de43cc5ed59e0768d02cca62330961aa3069.png" />
+</div>
+</div>
+</section>
+<section id="running-the-simulation">
+<h2>Running the simulation<a class="headerlink" href="#running-the-simulation" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.iterate" title="jupedsim.Simulation.iterate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">iterate()</span></code></a> advances the simulation by one
+iteration, or by <code class="docutils literal notranslate"><span class="pre">count</span></code> iterations. The simulation has no stop condition:
+your loop decides how long it runs. There are two common stop conditions:</p>
+<ol class="arabic simple">
+<li><p>Stop after</p>
+<ul class="simple">
+<li><p>a certain number of iterations, see
+<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.iteration_count" title="jupedsim.Simulation.iteration_count"><code class="xref py py-meth docutils literal notranslate"><span class="pre">iteration_count()</span></code></a></p></li>
+<li><p>a simulated time in seconds, see
+<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.elapsed_time" title="jupedsim.Simulation.elapsed_time"><code class="xref py py-meth docutils literal notranslate"><span class="pre">elapsed_time()</span></code></a>.</p></li>
+</ul>
+</li>
+<li><p>Stop after all agents have left the simulation, see
+<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.agent_count" title="jupedsim.Simulation.agent_count"><code class="xref py py-meth docutils literal notranslate"><span class="pre">agent_count()</span></code></a>.</p></li>
+</ol>
+<p>Oftentimes you combine both in one loop:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">MAX_NUM_ITERATIONS</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="k">while</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_count</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">simulation</span><span class="o">.</span><span class="n">iteration_count</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">MAX_NUM_ITERATIONS</span><span class="p">:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="catching-errors">
+<h2>Catching errors<a class="headerlink" href="#catching-errors" title="Link to this heading">#</a></h2>
+<p>Errors within <em>JuPedSim</em> are raised as <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.SimulationError" title="jupedsim.SimulationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationError</span></code></a>.
+Where reasonable, the errors also derive from the matching Python error:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Error</p></th>
+<th class="head"><p>Alternative</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.InvalidValueError" title="jupedsim.InvalidValueError"><code class="xref py py-class docutils literal notranslate"><span class="pre">InvalidValueError</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code></p></td>
+<td><p>a value out of range, an agent too close to a wall</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.InvalidTypeError" title="jupedsim.InvalidTypeError"><code class="xref py py-class docutils literal notranslate"><span class="pre">InvalidTypeError</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TypeError</span></code></p></td>
+<td><p>an argument of the wrong type</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.NotFoundError" title="jupedsim.NotFoundError"><code class="xref py py-class docutils literal notranslate"><span class="pre">NotFoundError</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">KeyError</span></code></p></td>
+<td><p>an unknown id or name, an agent that has left</p></td>
+</tr>
+</tbody>
+</table>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">agent</span><span class="p">(</span><span class="s2">"nobody"</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">jps</span><span class="o">.</span><span class="n">SimulationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>NotFoundError no agent named 'nobody'
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.JupedsimInternalError" title="jupedsim.JupedsimInternalError"><code class="xref py py-class docutils literal notranslate"><span class="pre">JupedsimInternalError</span></code></a> signals a bug in <em>JuPedSim</em>.
+Please <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/discussions">report it</a>.</p>
+</div>
+<p>Recipes: <a class="reference internal" href="../cookbook/basics.html#catch-errors"><span class="std std-ref">Catch errors</span></a>.</p>
+</section>
+<section id="closing-the-simulation">
+<h2>Closing the simulation<a class="headerlink" href="#closing-the-simulation" title="Link to this heading">#</a></h2>
+<p>It is best practice to <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.close" title="jupedsim.Simulation.close"><code class="xref py py-meth docutils literal notranslate"><span class="pre">close()</span></code></a> a simulation at the
+end which automatically closes any trajectory writer attached to it. A convenient
+way is to use a <code class="docutils literal notranslate"><span class="pre">with</span></code> statement:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">MAX_TIME</span> <span class="o">=</span> <span class="mi">60</span>
+<span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
+    <span class="k">while</span> <span class="n">simulation</span><span class="o">.</span><span class="n">elapsed_time</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">MAX_TIME</span><span class="p">:</span>
+        <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Any follow-up call on a closed simulation is rejected with an error.</p>
+</div>
+</section>
+<section id="what-happens-within-a-single-iteration">
+<h2>What happens within a single iteration<a class="headerlink" href="#what-happens-within-a-single-iteration" title="Link to this heading">#</a></h2>
+<p>One call of <code class="docutils literal notranslate"><span class="pre">iterate()</span></code> runs these stages, in this order:</p>
+<ol class="arabic simple">
+<li><p>Agents that reached an <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Exit" title="jupedsim.Exit"><code class="xref py py-class docutils literal notranslate"><span class="pre">exit</span></code></a> in the previous
+iteration, or were
+<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.mark_agent_for_removal" title="jupedsim.Simulation.mark_agent_for_removal"><code class="xref py py-meth docutils literal notranslate"><span class="pre">marked</span> <span class="pre">for</span> <span class="pre">removal</span></code></a>,
+are removed.</p></li>
+<li><p>Every agent on a <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Route" title="jupedsim.Route"><code class="xref py py-class docutils literal notranslate"><span class="pre">route</span></code></a> that reached its
+<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.RouteTarget" title="jupedsim.RouteTarget"><code class="xref py py-class docutils literal notranslate"><span class="pre">target</span></code></a> gets its next target.</p></li>
+<li><p><a class="reference internal" href="routing.html"><span class="doc">Routing</span></a> determines for every agent the direction towards
+its target.</p></li>
+<li><p>Every agent computes its next internal state and next position based on
+its routing direction, neighbors and walls nearby.</p></li>
+<li><p>The clock advances by <code class="docutils literal notranslate"><span class="pre">dt</span></code>.</p></li>
+<li><p>Agents that have reached their target are recorded.</p></li>
+<li><p>If the simulation has a trajectory writer, it writes the current simulation
+state.</p></li>
+</ol>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<ul class="simple">
+<li><p><strong>All agents move at the same time.</strong> In stage 4, every agent sees the
+positions of the others as it was at the start of the iteration without
+any update applied. This means that the order in which agents were added
+does not change the result.</p></li>
+<li><p><strong>An agent leaves at the start of the next iteration.</strong> Marking an agent
+for removal or an agent reaching an exit takes effect at the start of the
+next iteration, not immediately.</p></li>
+</ul>
+</div>
+</section>
+<section id="what-you-can-do-between-iterations">
+<h2>What you can do between iterations<a class="headerlink" href="#what-you-can-do-between-iterations" title="Link to this heading">#</a></h2>
+<p>Between two iterations, your script can</p>
+<ul class="simple">
+<li><p>add agents, mark agents for removal, change agents’ parameters or send
+them elsewhere; see <a class="reference internal" href="agents.html"><span class="doc">Agents</span></a> and <a class="reference internal" href="routing.html"><span class="doc">Routing</span></a>,</p></li>
+<li><p><a class="reference internal" href="observe_and_react.html"><span class="doc">Observe and react during a simulation</span></a>: check which agents have reached a target or
+left the simulation in the last iteration, find agents within a certain
+area.</p></li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<ul class="simple">
+<li><p><strong>Changes take effect in the next iteration.</strong> An agent added, a route
+changed, or a speed changed between two iterations is part of the next one.</p></li>
+</ul>
+</div>
+</section>
+<section id="reproducible-runs">
+<h2>Reproducible runs<a class="headerlink" href="#reproducible-runs" title="Link to this heading">#</a></h2>
+<p>A simulation is deterministic: the same script with the same version of
+<em>JuPedSim</em> yields the same outcome.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The ids of agents, targets and routes are unique within the Python process,
+not within one simulation: a second simulation in the same process does not
+use the same ids, but still creates the same results.</p>
+</div>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-07</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="index.html" rel="prev"><small>Previous</small>User guide</a><a class="book-pagenav-next" href="geometry.html" rel="next"><small>Next</small>Geometry</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">Simulation</a><ul>
+<li><a class="reference internal" href="#creating-a-simulation-object">Creating a <code class="docutils literal notranslate"><span class="pre">Simulation</span></code> object</a></li>
+<li><a class="reference internal" href="#jupedsim-logging">JuPedSim logging</a></li>
+<li><a class="reference internal" href="#necessary-ingredients-to-run-a-simulation">Necessary ingredients to run a simulation</a></li>
+<li><a class="reference internal" href="#running-the-simulation">Running the simulation</a></li>
+<li><a class="reference internal" href="#catching-errors">Catching errors</a></li>
+<li><a class="reference internal" href="#closing-the-simulation">Closing the simulation</a></li>
+<li><a class="reference internal" href="#what-happens-within-a-single-iteration">What happens within a single iteration</a></li>
+<li><a class="reference internal" href="#what-you-can-do-between-iterations">What you can do between iterations</a></li>
+<li><a class="reference internal" href="#reproducible-runs">Reproducible runs</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1792/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1792/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>

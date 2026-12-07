@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>NIST Verif.2.6: Occupant incapacitation &#8212; JuPedSim V+V  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=374d1bfc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/components.css?v=883a7469" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments-dark.css?v=37dd6961" />
+    <link rel="stylesheet" type="text/css" href="../../_static/vv.css?v=0ade5168" />
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/vv/stable/_notebooks/nist/nist-2-6.html" />
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Verif.2.7: Elevator usage" href="../../nist/nist-2-7.html" />
+    <link rel="prev" title="Verif.2.6: Occupant incapacitation" href="../../nist/nist-2-6.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1792/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/" aria-current="page">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1792/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/" aria-current="page">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1792/vv/versions.json" data-match="v2.0.0" data-page="_notebooks/nist/nist-2-6.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../imo/index.html">IMO MSC.1/Circ.1533</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-1.html">IMO 1: Maintaining a set walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-2.html">IMO 2: Maintaining a set walking speed up a staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-3.html">IMO 3: Maintaining a set walking speed down a staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-4.html">IMO 4: Exit flow rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-5.html">IMO 5: Response duration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-6.html">IMO 6: Rounding corners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-7.html">IMO 7: Assignment of population demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-8.html">IMO 8: Counterflow: two rooms connected by a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-9.html">IMO 9: Exit flow: crowd dissipation from a large public room</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-10.html">IMO 10: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-11.html">IMO 11: Staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../imo/imo-12.html">IMO 12: Flow-density relation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rimea/index.html">RiMEA 4.1.1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-1.html">Test 1: Walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-2.html">Test 2: Walking speed up stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-3.html">Test 3: Walking speed down stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-4.html">Test 4: Measurement of the fundamental diagram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-5.html">Test 5: Premovement time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-6.html">Test 6: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-7.html">Test 7: Allocation of demographic parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-8.html">Test 8: Parameter study on a three-storey plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-9.html">Test 9: Crowd leaving a large public space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-10.html">Test 10: Allocation of escape routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-11.html">Test 11: Choice of escape route</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12a.html">Test 12a: Position of the goal behind a bottleneck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12b.html">Test 12b: Length of a bottleneck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12c.html">Test 12c: Influence of congestion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-12d.html">Test 12d: Bottleneck width and flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-13.html">Test 13: Fundamental diagram on stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-14.html">Test 14: Choice of route</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-15.html">Test 15: Large crowd around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rimea/rimea-16.html">Test 16: 1D fundamental diagram</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../nist/index.html">NIST TN 1822</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-1-1.html">Verif.1.1: Pre-evacuation time distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-1.html">Verif.2.1: Speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-2-stairs-up.html">Verif.2.2: Speed on stairs, upward</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-2-stairs-down.html">Verif.2.2: Speed on stairs, downward</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-3.html">Verif.2.3: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-4.html">Verif.2.4: Assigned occupant demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-5.html">Verif.2.5: Reduced visibility vs walking speed</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../nist/nist-2-6.html">Verif.2.6: Occupant incapacitation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-7.html">Verif.2.7: Elevator usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-8.html">Verif.2.8: Horizontal counter-flows in rooms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-9.html">Verif.2.9: Group behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-2-10.html">Verif.2.10: People with movement disabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-3-1.html">Verif.3.1: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-3-2.html">Verif.3.2: Social influence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-3-3.html">Verif.3.3: Affiliation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-4-1.html">Verif.4.1: Dynamic availability of exits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-5-1.html">Verif.5.1: Congestion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../nist/nist-5-2.html">Verif.5.2: Maximum flow rates</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../iso/index.html">ISO 20414:2020</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-1.html">Test 1: Pre-evacuation time assignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-2.html">Test 2: Walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-3.html">Test 3: Walking speed on stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-4.html">Test 4: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-5.html">Test 5: Assigned occupant demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-6.html">Test 6: Horizontal counter-flows (rooms)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-7.html">Test 7: Overtaking people with movement disabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-8.html">Test 8: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-9.html">Test 9: Dynamic availability of exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-10.html">Test 10: Congestion in front of a flight of stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-11.html">Test 11: Maximum flow rates at an opening/exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-12.html">Test 12: Stair flow rates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-13.html">Test 13: Relationship between flow rate, density and walking speeds in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-14.html">Test 14: Group behaviour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-15.html">Test 15: Social influence on exit choice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-16.html">Test 16: Affiliation to familiar exits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-17.html">Test 17: Route choice based on geometric layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-18.html">Test 18: Reduced visibility vs walking speed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-19.html">Test 19: Occupant incapacitation by fire/smoke</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-20.html">Test 20: Lift usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../iso/iso-21.html">Test 21: Escalator usage</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:V+V" data-pagefind-meta="title:NIST Verif.2.6: Occupant incapacitation">
+<header class="report-header">
+<p class="report-kicker">V+V</p>
+<h1 class="report-title">NIST Verif.2.6: Occupant incapacitation</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<section class="tex2jax_ignore mathjax_ignore" id="nist-verif-2-6-occupant-incapacitation">
+<h1>NIST Verif.2.6: Occupant incapacitation<a class="headerlink" href="#nist-verif-2-6-occupant-incapacitation" title="Link to this heading">#</a></h1>
+<p><strong>Definition</strong> (NIST TN 1822, Verif.2.6, pp. 23-24, Fig. 2). One occupant stands in the centre of a room of 10 m by 10 m by 3 m with no fire. A pre-evacuation time above 10,000,000 s keeps the occupant in place. Hazardous conditions, such as CO, HCN, CO2, irritants, heat or radiation, are applied according to the incapacitation sub-model of the evacuation model. The time at which the model's Fractional Effective Dose (FED) reaches 1 is compared with the same time from a hand calculation or an independent fire model that uses the same FED equations at the occupant's position. The test is a modified version of a test of Korhonen and Hostikka (2009).</p>
+<p><strong>Expected result.</strong> The time to FED = 1 in the evacuation model equals the time in the hand calculation or fire model. The result is a quantitative comparison of the two times. TN 1822 asks to repeat the test for each hazardous condition of the sub-model, and states that a model without a toxicity or hazard sub-model should describe that limitation. The test is static, and testers may extend it to a moving occupant.</p>
+<p><strong>Deviations from NIST TN 1822.</strong></p>
+<ul class="simple">
+<li><p>JuPedSim has no hazard, FED or incapacitation model. A notebook-side adapter integrates the FDS+Evac FED (Korhonen and Hostikka 2009) on every time step (dt = 0.05 s) for constant CO = 5000 ppm, CO2 = 2 % and O2 = 18 %: the CO dose rate 4.607e-7 C^1.036 per second (C in ppm), multiplied by the CO2 factor exp(0.1930 c + 2.0004) / 7.1 (c in %), plus the low-O2 rate 1 / (60 exp(8.13 - 0.54 (20.9 - O2))) per second. When FED reaches 1 the adapter sets the desired speed to zero. This gives FED = 1 after about 208 s.</p></li>
+<li><p>What the analysis shows (it records nothing, the row is not supported): the time integration of the adapter, that is, the step on which the sum crosses 1 is the first step at or after the closed-form time 1 / (total rate) and at most one time step later, and the occupant stays at its position. What it does not show: the FED model against an independent source (the reference uses the same equations), JuPedSim itself, or any hazard in a spatially or temporally varying field.</p></li>
+<li><p>Only the combined CO, CO2 and O2 condition is run. TN 1822 asks for each hazardous condition separately, and other hazards (HCN, heat, irritants) are not implemented.</p></li>
+<li><p>The occupant is held at (5, 5) m by steering it to its own position. This is the same as a pre-evacuation time above 10,000,000 s without running that long. The room is two-dimensional, so its 3 m height is not represented.</p></li>
+<li><p>The scenario is built in code rather than loaded from a scenario file.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"Executed on </span><span class="si">{</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">astimezone</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'</span><span class="si">%d</span><span class="s1"> %B %Y, %H:%M %Z'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Executed on 07 December 2026, 17:07 UTC
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="kn">import</span> <span class="n">validation_verification</span> <span class="k">as</span> <span class="n">vv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.validation_verification</span><span class="w"> </span><span class="kn">import</span> <span class="n">helpers</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Polygon</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="status">
+<h2>Status<a class="headerlink" href="#status" title="Link to this heading">#</a></h2>
+<p>JuPedSim has no hazard, Fractional Effective Dose (FED) or incapacitation model, so the row is <strong>not supported</strong>. FED-based incapacitation is provided by pyFDS-Evac (<a class="reference external" href="https://pedestriandynamics.org/pyFDS-Evac">https://pedestriandynamics.org/pyFDS-Evac</a>), not JuPedSim. The analysis below integrates the FDS+Evac FED equations on every time step in a notebook-side adapter and compares the time to FED = 1 with the closed-form value; it records nothing.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">SLUG</span> <span class="o">=</span> <span class="s2">"nist-2-6"</span>
+<span class="n">vv</span><span class="o">.</span><span class="n">not_supported</span><span class="p">(</span>
+    <span class="n">SLUG</span><span class="p">,</span>
+    <span class="s2">"JuPedSim has no FED or incapacitation model; FED-based incapacitation "</span>
+    <span class="s2">"is provided by pyFDS-Evac (https://pedestriandynamics.org/pyFDS-Evac). "</span>
+    <span class="s2">"The notebook checks a notebook-side FED adapter against a hand "</span>
+    <span class="s2">"calculation as an unrecorded analysis."</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="fed-adapter">
+<h2>FED adapter<a class="headerlink" href="#fed-adapter" title="Link to this heading">#</a></h2>
+<p>FDS+Evac Technical Reference, section 3.3, equations 11 to 14 (Korhonen and Hostikka 2009), for constant CO = 5000 ppm, CO2 = 2 % and O2 = 18 %:</p>
+<ul class="simple">
+<li><p>CO dose rate (Eq. 12): <code class="docutils literal notranslate"><span class="pre">4.607e-7</span> <span class="pre">*</span> <span class="pre">C_CO^1.036</span></code> per second, <code class="docutils literal notranslate"><span class="pre">C_CO</span></code> in ppm;</p></li>
+<li><p>CO2 hyperventilation factor (Eq. 14): <code class="docutils literal notranslate"><span class="pre">exp(0.1930</span> <span class="pre">*</span> <span class="pre">C_CO2</span> <span class="pre">+</span> <span class="pre">2.0004)</span> <span class="pre">/</span> <span class="pre">7.1</span></code>, <code class="docutils literal notranslate"><span class="pre">C_CO2</span></code> in %;</p></li>
+<li><p>low-O2 dose rate (Eq. 13): <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">(60</span> <span class="pre">*</span> <span class="pre">exp(8.13</span> <span class="pre">-</span> <span class="pre">0.54</span> <span class="pre">*</span> <span class="pre">(20.9</span> <span class="pre">-</span> <span class="pre">C_O2)))</span></code> per second, <code class="docutils literal notranslate"><span class="pre">C_O2</span></code> in %.</p></li>
+</ul>
+<p>FED = FED_CO * (CO2 factor) + FED_O2. When FED reaches 1 the adapter sets the occupant's desired speed to zero.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">CO_PPM</span> <span class="o">=</span> <span class="mf">5000.0</span>
+<span class="n">CO2_PERCENT</span> <span class="o">=</span> <span class="mf">2.0</span>
+<span class="n">O2_PERCENT</span> <span class="o">=</span> <span class="mf">18.0</span>
+<span class="n">INITIAL_DESIRED_SPEED_M_S</span> <span class="o">=</span> <span class="mf">1.25</span>
+<span class="n">DT_S</span> <span class="o">=</span> <span class="mf">0.05</span>
+<span class="n">MAX_TIME_S</span> <span class="o">=</span> <span class="mf">300.0</span>
+<span class="n">CENTRE</span> <span class="o">=</span> <span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">co_fed_rate</span><span class="p">(</span><span class="n">co_ppm</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""FDS+Evac equation 12, returned as FED per second."""</span>
+    <span class="k">return</span> <span class="mf">4.607e-7</span> <span class="o">*</span> <span class="n">co_ppm</span><span class="o">**</span><span class="mf">1.036</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">o2_fed_rate</span><span class="p">(</span><span class="n">o2_percent</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""FDS+Evac equation 13, returned as FED per second."""</span>
+    <span class="k">return</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">60.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mf">8.13</span> <span class="o">-</span> <span class="mf">0.54</span> <span class="o">*</span> <span class="p">(</span><span class="mf">20.9</span> <span class="o">-</span> <span class="n">o2_percent</span><span class="p">)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">co2_hyperventilation</span><span class="p">(</span><span class="n">co2_percent</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""FDS+Evac equation 14, dimensionless CO2 multiplier."""</span>
+    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mf">0.1930</span> <span class="o">*</span> <span class="n">co2_percent</span> <span class="o">+</span> <span class="mf">2.0004</span><span class="p">)</span> <span class="o">/</span> <span class="mf">7.1</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="run">
+<h2>Run<a class="headerlink" href="#run" title="Link to this heading">#</a></h2>
+<p>A 10 m by 10 m room with one occupant at its centre (5, 5) m. The occupant is steered to its own position, so it stays in place: this replaces the pre-evacuation time above 10,000,000 s of TN 1822 (and the never-ending waiting stage of the former V+V test). The model is the 1.4 <code class="docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code> (through <code class="docutils literal notranslate"><span class="pre">MODEL_CLASSES</span></code>), dt = 0.05 s. The dose is sampled at the occupant's position and integrated on every time step.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">ROOM</span> <span class="o">=</span> <span class="n">Polygon</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)])</span>
+<span class="n">sim</span> <span class="o">=</span> <span class="n">helpers</span><span class="o">.</span><span class="n">exit_stage_simulation</span><span class="p">(</span><span class="s2">"CollisionFreeSpeedModel"</span><span class="p">,</span> <span class="n">ROOM</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">DT_S</span><span class="p">)</span>
+<span class="n">agent_id</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span>
+    <span class="n">sim</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="o">*</span><span class="n">CENTRE</span><span class="p">),</span>
+    <span class="n">steer_to</span><span class="o">=</span><span class="n">sim</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="o">*</span><span class="n">CENTRE</span><span class="p">),</span>
+    <span class="n">state</span><span class="o">=</span><span class="n">helpers</span><span class="o">.</span><span class="n">agent_state</span><span class="p">(</span>
+        <span class="s2">"CollisionFreeSpeedModel"</span><span class="p">,</span>
+        <span class="n">desired_speed</span><span class="o">=</span><span class="n">INITIAL_DESIRED_SPEED_M_S</span><span class="p">,</span>
+        <span class="n">radius</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span><span class="o">.</span><span class="n">id</span>
+
+<span class="n">fed_co</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="n">fed_o2</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="n">total_fed</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="n">incapacitation_time</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">history</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">speed_at_incapacitation</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">while</span> <span class="n">sim</span><span class="o">.</span><span class="n">elapsed_time</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">MAX_TIME_S</span><span class="p">:</span>
+    <span class="n">sim</span><span class="o">.</span><span class="n">iterate</span><span class="p">()</span>
+    <span class="c1"># The hazard is constant in space and time, but it is sampled per agent</span>
+    <span class="c1"># and integrated per time step, as a spatial hazard field would be.</span>
+    <span class="n">_position</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">agent</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)</span><span class="o">.</span><span class="n">location</span>
+    <span class="n">fed_co</span> <span class="o">+=</span> <span class="n">co_fed_rate</span><span class="p">(</span><span class="n">CO_PPM</span><span class="p">)</span> <span class="o">*</span> <span class="n">sim</span><span class="o">.</span><span class="n">delta_time</span><span class="p">()</span>
+    <span class="n">fed_o2</span> <span class="o">+=</span> <span class="n">o2_fed_rate</span><span class="p">(</span><span class="n">O2_PERCENT</span><span class="p">)</span> <span class="o">*</span> <span class="n">sim</span><span class="o">.</span><span class="n">delta_time</span><span class="p">()</span>
+    <span class="n">total_fed</span> <span class="o">=</span> <span class="n">fed_co</span> <span class="o">*</span> <span class="n">co2_hyperventilation</span><span class="p">(</span><span class="n">CO2_PERCENT</span><span class="p">)</span> <span class="o">+</span> <span class="n">fed_o2</span>
+    <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">sim</span><span class="o">.</span><span class="n">elapsed_time</span><span class="p">(),</span> <span class="n">total_fed</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">total_fed</span> <span class="o">&gt;=</span> <span class="mf">1.0</span><span class="p">:</span>
+        <span class="n">agent</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">agent</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)</span>
+        <span class="n">speed_at_incapacitation</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">desired_speed</span>
+        <span class="n">agent</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">desired_speed</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">incapacitation_time</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">elapsed_time</span><span class="p">()</span>
+        <span class="k">break</span>
+
+<span class="n">final</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">agent</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)</span>
+<span class="n">final_speed</span> <span class="o">=</span> <span class="n">final</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">desired_speed</span>
+<span class="n">final_position</span> <span class="o">=</span> <span class="p">(</span><span class="n">final</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">final</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+<span class="n">t_shown</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"never"</span> <span class="k">if</span> <span class="n">incapacitation_time</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">incapacitation_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s"</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"FED = </span><span class="si">{</span><span class="n">total_fed</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> at t = </span><span class="si">{</span><span class="n">t_shown</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"desired speed before / after: </span><span class="si">{</span><span class="n">speed_at_incapacitation</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">final_speed</span><span class="si">}</span><span class="s2"> m/s"</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"position: </span><span class="si">{</span><span class="n">final_position</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FED = 1.0001 at t = 207.60 s
+desired speed before / after: 1.25 / 0.0 m/s
+position: (5.0, 5.0)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="comparison-with-the-closed-form-calculation">
+<h2>Comparison with the closed-form calculation<a class="headerlink" href="#comparison-with-the-closed-form-calculation" title="Link to this heading">#</a></h2>
+<p>For constant concentrations the dose rate is constant and FED = 1 is reached at <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">rate</span></code>. The calculation below is independent of the adapter functions. A discrete integrator crosses FED = 1 on the first time step at or after this time, so the simulated time must lie in <code class="docutils literal notranslate"><span class="pre">[expected,</span> <span class="pre">expected</span> <span class="pre">+</span> <span class="pre">dt]</span></code> (the suite's own rule; TN 1822 compares the two times). Analysis only: nothing is recorded.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">expected_rate</span> <span class="o">=</span> <span class="mf">4.607e-7</span> <span class="o">*</span> <span class="n">CO_PPM</span><span class="o">**</span><span class="mf">1.036</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span>
+    <span class="mf">0.1930</span> <span class="o">*</span> <span class="n">CO2_PERCENT</span> <span class="o">+</span> <span class="mf">2.0004</span>
+<span class="p">)</span> <span class="o">/</span> <span class="mf">7.1</span> <span class="o">+</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">60.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mf">8.13</span> <span class="o">-</span> <span class="mf">0.54</span> <span class="o">*</span> <span class="p">(</span><span class="mf">20.9</span> <span class="o">-</span> <span class="n">O2_PERCENT</span><span class="p">)))</span>
+<span class="n">expected_time</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">expected_rate</span>
+<span class="n">agrees</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">incapacitation_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="ow">and</span> <span class="n">expected_time</span> <span class="o">&lt;=</span> <span class="n">incapacitation_time</span> <span class="o">&lt;=</span> <span class="n">expected_time</span> <span class="o">+</span> <span class="n">sim</span><span class="o">.</span><span class="n">delta_time</span><span class="p">()</span>
+    <span class="ow">and</span> <span class="n">final_speed</span> <span class="o">==</span> <span class="mf">0.0</span>
+    <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">final_position</span><span class="p">,</span> <span class="n">CENTRE</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"time to FED = 1: simulated </span><span class="si">{</span><span class="n">t_shown</span><span class="si">}</span><span class="s2">, closed form "</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">expected_time</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> s, window [</span><span class="si">{</span><span class="n">expected_time</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, "</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">expected_time</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sim</span><span class="o">.</span><span class="n">delta_time</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">] s -&gt; "</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'agrees'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">agrees</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'differs'</span><span class="si">}</span><span class="s2"> (analysis, not recorded)"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>time to FED = 1: simulated 207.60 s, closed form 207.579 s, window [207.579, 207.629] s -&gt; agrees (analysis, not recorded)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_vv-result docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="c1"># Accumulated FED against time, with the closed-form time to FED = 1.</span>
+<span class="n">t</span><span class="p">,</span> <span class="n">fed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">history</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+<span class="k">with</span> <span class="n">plt</span><span class="o">.</span><span class="n">rc_context</span><span class="p">({</span><span class="s2">"font.size"</span><span class="p">:</span> <span class="mi">10</span><span class="p">}):</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">fed</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#0072B2"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"FED, adapter (dt = 0.05 s)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">expected_time</span><span class="p">],</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+        <span class="n">color</span><span class="o">=</span><span class="s2">"#E69F00"</span><span class="p">,</span>
+        <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+        <span class="n">lw</span><span class="o">=</span><span class="mf">1.6</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s2">"closed form"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"dimgrey"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">expected_time</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#E69F00"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"time [s]"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"fractional effective dose [-]"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"FED = 1 at </span><span class="si">{</span><span class="n">incapacitation_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s (closed form </span><span class="si">{</span><span class="n">expected_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s)"</span>
+        <span class="k">if</span> <span class="n">incapacitation_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="k">else</span> <span class="sa">f</span><span class="s2">"FED = 1 not reached in </span><span class="si">{</span><span class="n">MAX_TIME_S</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> s (closed form </span><span class="si">{</span><span class="n">expected_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s)"</span><span class="p">,</span>
+        <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/b6ea92a19b7ff96e30c81e4f638d329455dbc32d3cffd418cab8b2cc1744413a.png" src="../../_images/b6ea92a19b7ff96e30c81e4f638d329455dbc32d3cffd418cab8b2cc1744413a.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"outcome:"</span><span class="p">,</span> <span class="n">vv</span><span class="o">.</span><span class="n">outcome</span><span class="p">(</span><span class="s2">"nist-2-6"</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>outcome: Not supported
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-07</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../../nist/nist-2-6.html" rel="prev"><small>Previous</small>Verif.2.6: Occupant incapacitation</a><a class="book-pagenav-next" href="../../nist/nist-2-7.html" rel="next"><small>Next</small>Verif.2.7: Elevator usage</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">NIST Verif.2.6: Occupant incapacitation</a><ul>
+<li><a class="reference internal" href="#status">Status</a></li>
+<li><a class="reference internal" href="#fed-adapter">FED adapter</a></li>
+<li><a class="reference internal" href="#run">Run</a></li>
+<li><a class="reference internal" href="#comparison-with-the-closed-form-calculation">Comparison with the closed-form calculation</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1792/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1792/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>
