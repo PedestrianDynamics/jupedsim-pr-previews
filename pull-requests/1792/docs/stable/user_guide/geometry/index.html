@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
+    <title>Geometry &#8212; JuPedSim  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=3869e402" />
+    <link rel="stylesheet" type="text/css" href="../../_static/components.css?v=883a7469" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments-dark.css?v=37dd6961" />
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/geometry/index.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Regions" href="regions.html" />
+    <link rel="prev" title="Simulation" href="../simulation.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1792/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1792/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1792/docs/versions.json" data-match="v2.0.0" data-page="user_guide/geometry/index.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../simulation.html">Simulation</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Geometry</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="regions.html">Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="connecting_regions.html">Connecting regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locations.html">Locations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="from_files.html">Floor plans from files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../observe_and_react.html">Observe and react during a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../output.html">Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/output.html">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/index.html">Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/corner.html">Movement around Corners</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/motivation.html">Modelling Motivation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/single-file.html">Simulating Single-File Movement</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation/citation.html">Cite JuPedSim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../disclaimer.html">Disclaimer</a></li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Geometry">
+<header class="report-header">
+<p class="report-kicker">Docs</p>
+<h1 class="report-title">Geometry</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
+<section class="tex2jax_ignore mathjax_ignore" id="geometry">
+<h1>Geometry<a class="headerlink" href="#geometry" title="Link to this heading">#</a></h1>
+<p>The geometry defines the walkable area for the agents. It is built once
+before the simulation and cannot be modified afterwards anymore. It consists
+of flat <strong>regions</strong> (e.g. floors) and you can connect regions to simulate
+stairs/ramps.</p>
+<p>Here is a simple example of a building with two rooms on the ground floor, an
+upper floor and a stair connecting the floors.</p>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<img alt="../../_images/e867c5402bc52d3f5b4d845f304aa1de75631f68b65847b7cf0c926a028f0546.png" src="../../_images/e867c5402bc52d3f5b4d845f304aa1de75631f68b65847b7cf0c926a028f0546.png" />
+</div>
+</div>
+<section id="pages-in-this-section">
+<h2>Pages in this section<a class="headerlink" href="#pages-in-this-section" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Page</p></th>
+<th class="head"><p>What it covers</p></th>
+<th class="head"><p>Read it if</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="regions.html"><span class="doc">Regions</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GeometryBuilder</span></code>, polygons, obstacles and walls, rules for a region, floors at different heights, region handles</p></td>
+<td><p>you build your first geometry</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="connecting_regions.html"><span class="doc">Connecting regions</span></a></p></td>
+<td><p>Stairs and ramps, flat connectors, rules for the whole geometries</p></td>
+<td><p>you need more than one level</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="locations.html"><span class="doc">Locations</span></a></p></td>
+<td><p>A region and a point in it; where agents, targets and queries use locations</p></td>
+<td><p>you place agents or targets</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="from_files.html"><span class="doc">Floor plans from files</span></a></p></td>
+<td><p>Floor plans from WKT, DXF and GIS data, units, coordinates far from the origin, cleaning up polygons</p></td>
+<td><p>your floor plan comes from CAD or GIS</p></td>
+</tr>
+</tbody>
+</table>
+<p>You can find short scripts for single tasks in the corresponding <a class="reference internal" href="../../cookbook/geometry.html"><span class="doc">Cookbook section</span></a>.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-08</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../simulation.html" rel="prev"><small>Previous</small>Simulation</a><a class="book-pagenav-next" href="regions.html" rel="next"><small>Next</small>Regions</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">Geometry</a><ul>
+<li><a class="reference internal" href="#pages-in-this-section">Pages in this section</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1792/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1792/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>

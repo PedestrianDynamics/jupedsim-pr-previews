@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
+    <title>Regions &#8212; JuPedSim  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=3869e402" />
+    <link rel="stylesheet" type="text/css" href="../../_static/components.css?v=883a7469" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments-dark.css?v=37dd6961" />
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/geometry/regions.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Connecting regions" href="connecting_regions.html" />
+    <link rel="prev" title="Geometry" href="index.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1792/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1792/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1792/docs/versions.json" data-match="v2.0.0" data-page="user_guide/geometry/regions.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../simulation.html">Simulation</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Geometry</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="connecting_regions.html">Connecting regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locations.html">Locations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="from_files.html">Floor plans from files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../observe_and_react.html">Observe and react during a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../output.html">Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/output.html">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/index.html">Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/corner.html">Movement around Corners</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/motivation.html">Modelling Motivation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/single-file.html">Simulating Single-File Movement</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation/citation.html">Cite JuPedSim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../disclaimer.html">Disclaimer</a></li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Regions">
+<header class="report-header">
+<p class="report-kicker">Docs</p>
+<h1 class="report-title">Regions</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
+<section class="tex2jax_ignore mathjax_ignore" id="regions">
+<h1>Regions<a class="headerlink" href="#regions" title="Link to this heading">#</a></h1>
+<p>A region is a flat polygon at a certain height. Complex geometries are
+built by connecting regions. Therefore regions form the basis of each
+geometry.</p>
+<p>In this chapter you will learn:</p>
+<ul class="simple">
+<li><p>how to build a geometry with the <code class="docutils literal notranslate"><span class="pre">GeometryBuilder</span></code></p></li>
+<li><p>how to define a region</p></li>
+<li><p>what rules a region must fulfill</p></li>
+<li><p>how you can refer to regions in <em>JuPedSim</em></p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.notebook_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_geometry</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="the-geometrybuilder">
+<h2>The GeometryBuilder<a class="headerlink" href="#the-geometrybuilder" title="Link to this heading">#</a></h2>
+<p>Geometries are built using a <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.GeometryBuilder" title="jupedsim.GeometryBuilder"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeometryBuilder</span></code></a> object: add
+regions with <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.GeometryBuilder.add_region" title="jupedsim.GeometryBuilder.add_region"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_region()</span></code></a> and connect them
+(see <a class="reference internal" href="connecting_regions.html"><span class="doc">Connecting regions</span></a>). Finally call <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.GeometryBuilder.build" title="jupedsim.GeometryBuilder.build"><code class="xref py py-meth docutils literal notranslate"><span class="pre">build()</span></code></a>
+which returns the <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Geometry" title="jupedsim.Geometry"><code class="xref py py-class docutils literal notranslate"><span class="pre">Geometry</span></code></a> for the simulation. A builder builds
+one geometry; after <code class="docutils literal notranslate"><span class="pre">build()</span></code>, it cannot be used anymore.</p>
+</section>
+<section id="adding-a-region">
+<h2>Adding a region<a class="headerlink" href="#adding-a-region" title="Link to this heading">#</a></h2>
+<p>A region is a single polygon at a certain height. You can define it as a
+<a class="reference external" href="https://shapely.readthedocs.io/en/2.0.1/reference/shapely.Polygon.html#shapely.Polygon" title="(in Shapely)"><code class="xref py py-class docutils literal notranslate"><span class="pre">shapely</span> <span class="pre">polygon</span></code></a>, or as a list of boundary points with
+an optional list of holes:</p>
+<div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">geo_builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+<span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span><span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="c1"># or</span>
+<span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span><span class="n">boundary</span><span class="o">=</span><span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">)],</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Both calls add the same region.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the list of boundary points, the first point may be repeated at the end
+or left out.</p>
+</div>
+<p>A region can get a <code class="docutils literal notranslate"><span class="pre">name</span></code>, which must be unique within the geometry. If provided,
+it will be shown in error messages and you can look up the region up using it, see
+<a class="reference internal" href="#region-handles"><span class="std std-ref">Region handles</span></a>:</p>
+<div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"ground floor"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>To create complex polygons, it is convenient to use shapely functions to do
+so as the following sections will show. The <code class="docutils literal notranslate"><span class="pre">ground_floor()</span></code> helper below
+builds a geometry with a single region from a polygon.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ground_floor</span><span class="p">(</span><span class="n">polygon</span><span class="p">):</span>
+    <span class="n">geo_builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+    <span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span><span class="n">polygon</span><span class="o">=</span><span class="n">polygon</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"ground floor"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+
+<span class="n">left_room</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">plot_geometry</span><span class="p">(</span><span class="n">ground_floor</span><span class="p">(</span><span class="n">left_room</span><span class="p">));</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/747949d52a44f1a9dc9c48b1a78ab742bef9c2d72be2020c019d3aadf0102051.png" src="../../_images/747949d52a44f1a9dc9c48b1a78ab742bef9c2d72be2020c019d3aadf0102051.png" />
+</div>
+</div>
+</section>
+<section id="joining-polygons">
+<h2>Joining polygons<a class="headerlink" href="#joining-polygons" title="Link to this heading">#</a></h2>
+<p>You can extend a polygon by using <code class="docutils literal notranslate"><span class="pre">shapely.union_all</span></code>. Here we will add a
+second room to the right. We will add the wall between the rooms below.
+(Obviously, here we could have just defined a larger box right from the start.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">right_room</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">rooms</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">union_all</span><span class="p">([</span><span class="n">left_room</span><span class="p">,</span> <span class="n">right_room</span><span class="p">])</span>
+<span class="n">plot_geometry</span><span class="p">(</span><span class="n">ground_floor</span><span class="p">(</span><span class="n">rooms</span><span class="p">));</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/8ef4a79d28cc05bdf165b777940a574e4f9c48267d2ffe9518166126cc2a9fe3.png" src="../../_images/8ef4a79d28cc05bdf165b777940a574e4f9c48267d2ffe9518166126cc2a9fe3.png" />
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The polygons to join must share an edge or overlap, otherwise the union is a
+<code class="docutils literal notranslate"><span class="pre">MultiPolygon</span></code> of two parts, which does not form a region. See
+<a class="reference internal" href="connecting_regions.html#what-build-checks"><span class="std std-ref">What build() checks</span></a>.</p>
+</div>
+</section>
+<section id="obstacles">
+<h2>Obstacles<a class="headerlink" href="#obstacles" title="Link to this heading">#</a></h2>
+<p>Obstacles are areas the agents walk around like inside walls, pillars, furniture.
+You can use shapely’s <code class="docutils literal notranslate"><span class="pre">difference</span></code> to cut them out of the polygon. An obstacle that
+touches the boundary adds to the boundary; an obstacle inside the polygon becomes a
+<strong>hole</strong>.</p>
+<p>Here two walls of 20 cm define a door of 1 m between the two rooms, and a pillar
+is added to the left room:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">wall</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">7.9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">8.1</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">)</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">7.9</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">,</span> <span class="mf">8.1</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">pillar</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">3.6</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">)</span>
+<span class="n">floor</span> <span class="o">=</span> <span class="n">rooms</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">wall</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">pillar</span><span class="p">)</span>
+<span class="n">plot_geometry</span><span class="p">(</span><span class="n">ground_floor</span><span class="p">(</span><span class="n">floor</span><span class="p">));</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/b7d84a6b3d0d53efbf1f6329bec6aeb27251014ba22411dce39101dcb7b47b7d.png" src="../../_images/b7d84a6b3d0d53efbf1f6329bec6aeb27251014ba22411dce39101dcb7b47b7d.png" />
+</div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<ul class="simple">
+<li><p><strong>Walls have a thickness.</strong> A wall cannot be a line, it must have an area.</p></li>
+<li><p><strong>An obstacle must not split the region.</strong> If it does, the result of
+<code class="docutils literal notranslate"><span class="pre">difference</span></code> has two parts and is no longer one polygon.</p></li>
+</ul>
+</div>
+<p>See also: <a class="reference internal" href="../../cookbook/geometry.html#build-a-walkable-area-with-obstacles"><span class="std std-ref">Build a walkable area with obstacles</span></a>.</p>
+</section>
+<section id="walls">
+<h2>Walls<a class="headerlink" href="#walls" title="Link to this heading">#</a></h2>
+<p>Every edge of the boundary and of the holes is a wall. Agents cannot cross
+walls, and the pedestrian models keep agents at a distance from them. As a
+consequence, <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.add_agent" title="jupedsim.Simulation.add_agent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_agent()</span></code></a> rejects an agent that
+overlaps a wall.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Make sure to create corridors or doors that are wide enough. Otherwise,
+agents can get stuck or cannot even enter those areas; see
+<a class="reference internal" href="../../understanding/floor_field_pitfalls.html#narrow-passages-close"><span class="std std-ref">Narrow passages close</span></a>.</p>
+</div>
+</section>
+<section id="regions-at-different-heights">
+<h2>Regions at different heights<a class="headerlink" href="#regions-at-different-heights" title="Link to this heading">#</a></h2>
+<p>Regions at the same height must not touch. Typically you define a building
+with several levels has one region per floor, each at its own <code class="docutils literal notranslate"><span class="pre">height</span></code>.
+Regions above each other may overlap, but they need a headroom of at least
+1.5 m where they do. To allow agents to walk from one floor to another, you
+need to <a class="reference internal" href="connecting_regions.html"><span class="doc">connect the regions</span></a>.</p>
+</section>
+<section id="rules-for-a-region">
+<h2>Rules for a region<a class="headerlink" href="#rules-for-a-region" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.GeometryBuilder.add_region" title="jupedsim.GeometryBuilder.add_region"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_region()</span></code></a> rejects a region if</p>
+<ul class="simple">
+<li><p>a ring (the boundary or a hole) has fewer than three distinct points or
+intersects itself</p></li>
+<li><p>a hole does not lie strictly inside the boundary</p></li>
+<li><p>two holes overlap or touch</p></li>
+<li><p>walls of the region come closer than 2.5 cm to each other</p></li>
+<li><p>a coordinate or the height is not finite or larger than 100 km in
+magnitude</p></li>
+<li><p>the region overlaps or touches another region at the same height, or lies
+less than 1.5 m above or below another region where they overlap</p></li>
+</ul>
+<p>A rejected region is not added, and the builder can still be used afterwards.
+Please note that you can create valid shapely polygons that get rejected in
+<em>JuPedSim</em>. A small circle made with <code class="docutils literal notranslate"><span class="pre">buffer</span></code> and its default of 16 segments
+per quarter circle is such a case:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">round_pillar</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">Point</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
+        <span class="n">polygon</span><span class="o">=</span><span class="n">left_room</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">round_pillar</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span>
+    <span class="p">)</span>
+<span class="k">except</span> <span class="n">jps</span><span class="o">.</span><span class="n">SimulationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Walls of the region come closer than 0.025 m to each other at (3.980396571934088, 3.8009630546655604).
+</pre></div>
+</div>
+</div>
+</div>
+<p>Fewer segments, for example <code class="docutils literal notranslate"><span class="pre">buffer(0.2,</span> <span class="pre">quad_segs=4)</span></code>, avoid this.
+<a class="reference internal" href="from_files.html"><span class="doc">Floor plans from files</span></a> shows how to clean up polygons from other sources.</p>
+</section>
+<section id="region-handles">
+<h2>Region handles<a class="headerlink" href="#region-handles" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.GeometryBuilder.add_region" title="jupedsim.GeometryBuilder.add_region"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_region()</span></code></a> returns a
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Region" title="jupedsim.Region"><code class="xref py py-class docutils literal notranslate"><span class="pre">Region</span></code></a>: a handle to the region. Internally, it has
+a numeric <code class="docutils literal notranslate"><span class="pre">id</span></code> and the region’s <code class="docutils literal notranslate"><span class="pre">name</span></code> if provided:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">geo_builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+<span class="n">ground</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span><span class="n">polygon</span><span class="o">=</span><span class="n">floor</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"ground floor"</span><span class="p">)</span>
+<span class="n">geometry</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ground</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Region(id=0, name='ground floor')
+</pre></div>
+</div>
+</div>
+</div>
+<p>Handles are equal if they refer to the same region, and you use them
+to refer to a region throughout the API. You can loolk up a region by
+its id or name, and list all of them:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">region</span><span class="p">(</span><span class="s2">"ground floor"</span><span class="p">),</span> <span class="n">geometry</span><span class="o">.</span><span class="n">region</span><span class="p">(</span><span class="n">ground</span><span class="o">.</span><span class="n">id</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">regions</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Region(id=0, name='ground floor') Region(id=0, name='ground floor')
+[Region(id=0, name='ground floor')]
+</pre></div>
+</div>
+</div>
+</div>
+<p>A region’s <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Region.polygon" title="jupedsim.Region.polygon"><code class="xref py py-meth docutils literal notranslate"><span class="pre">polygon()</span></code></a> returns the polygon as given in
+its definition. You can convert it back into a shapely polygon:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">shapely</span><span class="o">.</span><span class="n">from_wkt</span><span class="p">(</span><span class="n">ground</span><span class="o">.</span><span class="n">polygon</span><span class="p">()</span><span class="o">.</span><span class="n">as_wkt</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/0990023958b8d71e0e1cf268dfca55acb71eb88f952c07365fb27bc22ac792f8.svg" src="../../_images/0990023958b8d71e0e1cf268dfca55acb71eb88f952c07365fb27bc22ac792f8.svg" />
+</div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>You cannot use region handles inside the <em>JuPedSim</em> API (e.g. to get
+the <a class="reference internal" href="locations.html"><span class="doc">location</span></a> for adding an agent) before the geometry has
+been built via <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.GeometryBuilder.build" title="jupedsim.GeometryBuilder.build"><code class="xref py py-meth docutils literal notranslate"><span class="pre">build()</span></code></a>. Beforehand, they can
+only be passed back to the builder, e.g. to
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.GeometryBuilder.connect_regions" title="jupedsim.GeometryBuilder.connect_regions"><code class="xref py py-meth docutils literal notranslate"><span class="pre">connect_regions()</span></code></a>.</p>
+</div>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-08</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="index.html" rel="prev"><small>Previous</small>Geometry</a><a class="book-pagenav-next" href="connecting_regions.html" rel="next"><small>Next</small>Connecting regions</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">Regions</a><ul>
+<li><a class="reference internal" href="#the-geometrybuilder">The GeometryBuilder</a></li>
+<li><a class="reference internal" href="#adding-a-region">Adding a region</a></li>
+<li><a class="reference internal" href="#joining-polygons">Joining polygons</a></li>
+<li><a class="reference internal" href="#obstacles">Obstacles</a></li>
+<li><a class="reference internal" href="#walls">Walls</a></li>
+<li><a class="reference internal" href="#regions-at-different-heights">Regions at different heights</a></li>
+<li><a class="reference internal" href="#rules-for-a-region">Rules for a region</a></li>
+<li><a class="reference internal" href="#region-handles">Region handles</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1792/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1792/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>

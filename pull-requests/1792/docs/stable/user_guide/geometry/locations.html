@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
+    <title>Locations &#8212; JuPedSim  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=3869e402" />
+    <link rel="stylesheet" type="text/css" href="../../_static/components.css?v=883a7469" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments-dark.css?v=37dd6961" />
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/geometry/locations.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Floor plans from files" href="from_files.html" />
+    <link rel="prev" title="Connecting regions" href="connecting_regions.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1792/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1792/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1792/docs/versions.json" data-match="v2.0.0" data-page="user_guide/geometry/locations.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../simulation.html">Simulation</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Geometry</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="regions.html">Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="connecting_regions.html">Connecting regions</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Locations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="from_files.html">Floor plans from files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../observe_and_react.html">Observe and react during a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../output.html">Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/output.html">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/index.html">Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/corner.html">Movement around Corners</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/motivation.html">Modelling Motivation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/single-file.html">Simulating Single-File Movement</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation/citation.html">Cite JuPedSim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../disclaimer.html">Disclaimer</a></li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Locations">
+<header class="report-header">
+<p class="report-kicker">Docs</p>
+<h1 class="report-title">Locations</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
+<section class="tex2jax_ignore mathjax_ignore" id="locations">
+<h1>Locations<a class="headerlink" href="#locations" title="Link to this heading">#</a></h1>
+<p>A location is a place on the geometry: a region together with a point
+<code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> in it. Agents, targets and queries refer to places by locations.</p>
+<p>The examples use the building of <a class="reference internal" href="connecting_regions.html"><span class="doc">Connecting regions</span></a>: a ground floor,
+an upper floor 3 m above it, and a stair between them.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
+
+<span class="n">rooms</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">wall</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">7.9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">8.1</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">)</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">7.9</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">,</span> <span class="mf">8.1</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">pillar</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">3.6</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">)</span>
+<span class="n">stairwell</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+
+<span class="n">geo_builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+<span class="n">ground</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">rooms</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">wall</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">pillar</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">stairwell</span><span class="p">),</span>
+    <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"ground floor"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">upper</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">rooms</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">stairwell</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"upper floor"</span>
+<span class="p">)</span>
+<span class="n">stair</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">connect_regions</span><span class="p">(</span>
+    <span class="n">from_region</span><span class="o">=</span><span class="n">ground</span><span class="p">,</span>
+    <span class="n">from_edge</span><span class="o">=</span><span class="p">((</span><span class="mi">9</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">)),</span>
+    <span class="n">to_region</span><span class="o">=</span><span class="n">upper</span><span class="p">,</span>
+    <span class="n">to_edge</span><span class="o">=</span><span class="p">((</span><span class="mi">14</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">8</span><span class="p">)),</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"stair"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">geometry</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<section id="locations-from-regions">
+<h2>Locations from regions<a class="headerlink" href="#locations-from-regions" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Region.at" title="jupedsim.Region.at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Region.at(x,</span> <span class="pre">y)</span></code></a> returns the
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Location" title="jupedsim.Location"><code class="xref py py-class docutils literal notranslate"><span class="pre">Location</span></code></a> of the point <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> in the region. The same
+<code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> on the two floors gives two locations:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">ground</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">upper</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Location(2.0, 6.0, 0.0) Location(2.0, 6.0, 3.0)
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">at()</span></code> raises an error if the point lies outside the region. (A point on its
+boundary counts as inside.) A point in the stairwell is not on the ground
+floor:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">ground</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">11.5</span><span class="p">,</span> <span class="mf">7.25</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">jps</span><span class="o">.</span><span class="n">SimulationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Point (11.5, 7.25) is not in region 0 (name='ground floor')
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="properties-of-a-location">
+<h2>Properties of a location<a class="headerlink" href="#properties-of-a-location" title="Link to this heading">#</a></h2>
+<p>A location has these properties:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">region</span></code>: the region handle, <code class="docutils literal notranslate"><span class="pre">region_id</span></code>: the region id</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">xy</span></code>: the point</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">z</span></code>: the height on the surface</p></li>
+</ul>
+<p>On the stair, the height lies between those of the floors:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">on_stair</span> <span class="o">=</span> <span class="n">stair</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">11.5</span><span class="p">,</span> <span class="mf">7.25</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">on_stair</span><span class="o">.</span><span class="n">region</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"xy=</span><span class="si">{</span><span class="n">on_stair</span><span class="o">.</span><span class="n">xy</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"z=</span><span class="si">{</span><span class="n">on_stair</span><span class="o">.</span><span class="n">z</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Region(id=2, name='stair') xy=(11.5, 7.25) z=1.5
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As the geometry is static, so is a <code class="docutils literal notranslate"><span class="pre">Location</span></code> derived from it. In contrast,
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Agent.location" title="jupedsim.Agent.location"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Agent.location</span></code></a> is the agent’s place at the
+moment it was read. It typically changes each iteration of the simulation.</p>
+</div>
+</section>
+<section id="where-locations-are-used">
+<h2>Where locations are used<a class="headerlink" href="#where-locations-are-used" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.add_agent" title="jupedsim.Simulation.add_agent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_agent()</span></code></a> takes the start location of an
+agent; a steered agent gets a location to walk to.</p></li>
+<li><p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Agent.location" title="jupedsim.Agent.location"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Agent.location</span></code></a> is the current location of
+an agent.</p></li>
+<li><p>Targets take their areas as pairs of polygon and region:
+<code class="docutils literal notranslate"><span class="pre">jps.Exit([(shapely.box(15.5,</span> <span class="pre">3,</span> <span class="pre">16,</span> <span class="pre">5),</span> <span class="pre">ground)])</span></code> defines an exit on the
+ground floor.</p></li>
+<li><p>Queries such as <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.agents_in_range" title="jupedsim.Simulation.agents_in_range"><code class="xref py py-meth docutils literal notranslate"><span class="pre">agents_in_range()</span></code></a> and
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.travel_time" title="jupedsim.Simulation.travel_time"><code class="xref py py-meth docutils literal notranslate"><span class="pre">travel_time()</span></code></a> take a location.</p></li>
+</ul>
+<p>Agents are explained in <a class="reference internal" href="../agents.html"><span class="doc">Agents</span></a>, targets in
+<a class="reference internal" href="../routing.html"><span class="doc">Routing</span></a>.</p>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-08</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="connecting_regions.html" rel="prev"><small>Previous</small>Connecting regions</a><a class="book-pagenav-next" href="from_files.html" rel="next"><small>Next</small>Floor plans from files</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">Locations</a><ul>
+<li><a class="reference internal" href="#locations-from-regions">Locations from regions</a></li>
+<li><a class="reference internal" href="#properties-of-a-location">Properties of a location</a></li>
+<li><a class="reference internal" href="#where-locations-are-used">Where locations are used</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1792/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1792/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>

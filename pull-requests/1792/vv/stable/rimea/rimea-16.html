@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
     <link rel="stylesheet" type="text/css" href="../_static/content.css?v=c071c94f" />
-    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=374d1bfc" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=3869e402" />
     <link rel="stylesheet" type="text/css" href="../_static/components.css?v=883a7469" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
     <link rel="stylesheet" type="text/css" href="../_static/vv.css?v=0ade5168" />
@@ -28,8 +28,8 @@
     <link rel="icon" href="../_static/logo.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="RiMEA Test 16: 1D fundamental diagram" href="../_notebooks/rimea/rimea-16.html" />
-    <link rel="prev" title="RiMEA Test 15: Large crowd around a corner" href="../_notebooks/rimea/rimea-15.html" />
+    <link rel="next" title="NIST TN 1822" href="../nist/index.html" />
+    <link rel="prev" title="Test 15: Large crowd around a corner" href="rimea-15.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
   </head><body>
@@ -190,18 +190,16 @@
 <section id="scenario">
 <h2>Scenario<a class="headerlink" href="#scenario" title="Link to this heading">#</a></h2>
 <p>The notebook builds the scenario in code.</p>
-<figure class="vv-figure"><img src="../_vv_figures/rimea/rimea-16/vv-scenario-0.png" alt="Scenario figure from the executed notebook." loading="lazy"><figcaption>Scenario figure from the executed notebook.</figcaption></figure></section>
+<p class="vv-note">Scenario figure: not available in this build.</p></section>
 <section id="result">
 <h2>Result<a class="headerlink" href="#result" title="Link to this heading">#</a></h2>
-<div class="vv-row"><p class="vv-status"><span class="vv-label">Outcome</span> <span class="vv-badge vv-badge-pass">Pass</span></p><ul class="vv-records"><li class="vv-record"><p class="vv-record-head"><span class="vv-badge vv-badge-pass">Pass</span> <strong>speed_density_sweep_fraction_inside_reference_band</strong></p><p class="vv-measured"><details class="vv-values"><summary>Show values (30 rows)</summary><div class="vv-values-wrap"><table class="vv-values-table"><thead><tr><th>series</th><th>index</th><th>value</th></tr></thead><tbody><tr><td>sweep_inside_band_binned</td><td>1</td><td>1</td></tr><tr><td>sweep_inside_band_samples</td><td>1</td><td>0.9962</td></tr><tr><td>sweep_agents</td><td>1</td><td>5</td></tr><tr><td>sweep_agents</td><td>2</td><td>10</td></tr><tr><td>sweep_agents</td><td>3</td><td>20</td></tr><tr><td>sweep_agents</td><td>4</td><td>30</td></tr><tr><td>sweep_agents</td><td>5</td><td>40</td></tr><tr><td>sweep_agents</td><td>6</td><td>45</td></tr><tr><td>sweep_mean_density_1pm</td><td>1</td><td>0.1863</td></tr><tr><td>sweep_mean_density_1pm</td><td>2</td><td>0.3728</td></tr><tr><td>sweep_mean_density_1pm</td><td>3</td><td>0.7474</td></tr><tr><td>sweep_mean_density_1pm</td><td>4</td><td>1.122</td></tr><tr><td>sweep_mean_density_1pm</td><td>5</td><td>1.496</td></tr><tr><td>sweep_mean_density_1pm</td><td>6</td><td>1.683</td></tr><tr><td>sweep_mean_speed_mps</td><td>1</td><td>1.236</td></tr><tr><td>sweep_mean_speed_mps</td><td>2</td><td>1.236</td></tr><tr><td>sweep_mean_speed_mps</td><td>3</td><td>1.075</td></tr><tr><td>sweep_mean_speed_mps</td><td>4</td><td>0.5986</td></tr><tr><td>sweep_mean_speed_mps</td><td>5</td><td>0.3608</td></tr><tr><td>sweep_mean_speed_mps</td><td>6</td><td>0.285</td></tr><tr><td>sweep_order_changes</td><td>1</td><td>0</td></tr><tr><td>sweep_order_changes</td><td>2</td><td>0</td></tr><tr><td>sweep_order_changes</td><td>3</td><td>0</td></tr><tr><td>sweep_order_changes</td><td>4</td><td>0</td></tr><tr><td>sweep_order_changes</td><td>5</td><td>0</td></tr><tr><td>sweep_order_changes</td><td>6</td><td>0</td></tr><tr><td>baseline_inside_band</td><td>1</td><td>1</td></tr><tr><td>slower_mean_speed_mps</td><td>1</td><td>0.9394</td></tr><tr><td>baseline_mean_speed_mps</td><td>1</td><td>1.224</td></tr><tr><td>faster_above_p90</td><td>1</td><td>1</td></tr></tbody></table></div></details><br><span class="vv-range">accepted ≥ 0.75 fraction</span></p><p class="vv-run">n = 45 &middot; seed 42 &middot; model <code>CollisionFreeSpeedModel</code></p><ul class="vv-record-notes"><li>Scenario: <code>jupedsim.internal.validation_verification.builders.rimea16_loop</code></li><li>Rule: bound: binned sweep inside_band &gt;= 0.75 (N = [5, 10, 20, 30, 40, 45], bins &gt;= 50 samples); comparison: mean speed non-increasing with N (tol 0.02 m/s) and drop &gt;= 0.5 m/s; gate: no order change (no overtaking) at any level; comparison: slower mean speed &lt; baseline mean speed; bound: faster above_p90 &gt;= 0.75; gate: every agent completes &gt;= 3 laps in each v0 run and &gt;= 1 lap in each sweep run</li></ul></li></ul><figure class="vv-figure"><img src="../_vv_figures/rimea/rimea-16/vv-result-0.png" alt="Result figure from the executed notebook." loading="lazy"><figcaption>Result figure from the executed notebook.</figcaption></figure><figure class="vv-figure"><img src="../_vv_figures/rimea/rimea-16/vv-result-1.png" alt="Result figure from the executed notebook." loading="lazy"><figcaption>Result figure from the executed notebook.</figcaption></figure><p class="vv-notebook">Executed notebook: <a href="../_notebooks/rimea/rimea-16.html">rimea-16</a></p><p class="vv-download"><a href="../_vv_downloads/rimea/rimea-16.ipynb" download="rimea-16.ipynb">Download rimea-16.ipynb</a> (executed)</p></div><div class="toctree-wrapper compound">
-</div>
-</section>
+<div class="vv-row"><p class="vv-status"><span class="vv-label">Outcome</span> <span class="vv-badge vv-badge-not-run">Not run</span></p><p class="vv-note">No V+V run result for this row in this build.</p><p class="vv-notebook">Executed notebook: not available in this build.</p><p class="vv-download"><a href="../_vv_downloads/rimea/rimea-16.ipynb" download="rimea-16.ipynb">Download rimea-16.ipynb</a> (not executed)</p></div></section>
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-07</footer>
+<footer class="report-footer">Last updated 2026-12-08</footer>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../_notebooks/rimea/rimea-15.html" rel="prev"><small>Previous</small>RiMEA Test 15: Large crowd around a corner</a><a class="book-pagenav-next" href="../_notebooks/rimea/rimea-16.html" rel="next"><small>Next</small>RiMEA Test 16: 1D fundamental diagram</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="rimea-15.html" rel="prev"><small>Previous</small>Test 15: Large crowd around a corner</a><a class="book-pagenav-next" href="../nist/index.html" rel="next"><small>Next</small>NIST TN 1822</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">

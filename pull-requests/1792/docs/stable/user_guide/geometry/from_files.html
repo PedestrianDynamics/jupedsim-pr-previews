@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
+    <title>Floor plans from files &#8212; JuPedSim  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=3869e402" />
+    <link rel="stylesheet" type="text/css" href="../../_static/components.css?v=883a7469" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments-dark.css?v=37dd6961" />
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/geometry/from_files.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Agents" href="../agents.html" />
+    <link rel="prev" title="Locations" href="locations.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1792/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1792/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1792/docs/versions.json" data-match="v2.0.0" data-page="user_guide/geometry/from_files.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../simulation.html">Simulation</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Geometry</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="regions.html">Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="connecting_regions.html">Connecting regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locations.html">Locations</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Floor plans from files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../observe_and_react.html">Observe and react during a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../output.html">Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cookbook/output.html">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/index.html">Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/corner.html">Movement around Corners</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/motivation.html">Modelling Motivation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/single-file.html">Simulating Single-File Movement</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation/citation.html">Cite JuPedSim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../disclaimer.html">Disclaimer</a></li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Floor plans from files">
+<header class="report-header">
+<p class="report-kicker">Docs</p>
+<h1 class="report-title">Floor plans from files</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
+<section class="tex2jax_ignore mathjax_ignore" id="floor-plans-from-files">
+<h1>Floor plans from files<a class="headerlink" href="#floor-plans-from-files" title="Link to this heading">#</a></h1>
+<p><em>JuPedSim</em> reads no geometry files. It takes shapely polygons, or lists of
+points, so any library that produces shapely geometries can supply a floor
+plan. This page shows common sources, and best practices before they become
+regions: fix the units, move them close to the origin, clean up gaps and
+fix short edges.</p>
+<p>A file oftentimes describes one floor, without heights. Each floor becomes
+a region with the height you provide for it. Afterwards
+<a class="reference internal" href="connecting_regions.html"><span class="doc">connect the regions</span></a>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="wkt">
+<h2>WKT<a class="headerlink" href="#wkt" title="Link to this heading">#</a></h2>
+<p>WKT (well-known text) is a plain text format for geometries and shapely
+reads it directly. A floor plan in WKT is often a <code class="docutils literal notranslate"><span class="pre">GEOMETRYCOLLECTION</span></code> of
+several polygons. You can use <code class="docutils literal notranslate"><span class="pre">union_all</span></code> joins its parts into the one
+polygon:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">wkt</span> <span class="o">=</span> <span class="s2">"""GEOMETRYCOLLECTION (</span>
+<span class="s2">    POLYGON ((0 0, 8 0, 8 8, 0 8, 0 0)),</span>
+<span class="s2">    POLYGON ((8 0, 16 0, 16 8, 8 8, 8 0)))"""</span>
+<span class="n">walkable_area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">union_all</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">get_parts</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">from_wkt</span><span class="p">(</span><span class="n">wkt</span><span class="p">)))</span>
+<span class="n">walkable_area</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/9c191d01420a843bbcc5cd36c325b575e93e5bff9afe3faaa9c11c6538aba83e.svg" src="../../_images/9c191d01420a843bbcc5cd36c325b575e93e5bff9afe3faaa9c11c6538aba83e.svg" />
+</div>
+</div>
+<p>See also: <a class="reference internal" href="../../cookbook/geometry.html#load-a-walkable-area-from-a-wkt-file"><span class="std std-ref">Load a walkable area from a WKT file</span></a>.</p>
+</section>
+<section id="dxf">
+<h2>DXF<a class="headerlink" href="#dxf" title="Link to this heading">#</a></h2>
+<p>DXF files are produced by CAD programs. <em>JuPedSim</em> cannot use them directly. not read them, but
+a library such as <a class="reference external" href="https://ezdxf.mozman.at">ezdxf</a> does: its closed
+polylines can be turned into shapely polygons.</p>
+<p>The script <code class="docutils literal notranslate"><span class="pre">scripts/dxf2wkt.py</span></code> in the
+<a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/tree/master/scripts"><em>JuPedSim</em> repository</a>
+is an example using <a class="reference external" href="https://ezdxf.mozman.at">ezdxf</a> to convert the drawing
+of a single floor into WKT. A conversion of several floors with their heights
+does not exist. You can add each floor as a region of its own with its <code class="docutils literal notranslate"><span class="pre">height</span></code>,
+see <a class="reference internal" href="regions.html#regions-at-different-heights"><span class="std std-ref">Regions at different heights</span></a>. <code class="docutils literal notranslate"><span class="pre">scripts/dxf2wkt.py</span></code> is not part of
+the <code class="docutils literal notranslate"><span class="pre">jupedsim</span></code> package.</p>
+</section>
+<section id="gis-data">
+<h2>GIS data<a class="headerlink" href="#gis-data" title="Link to this heading">#</a></h2>
+<p>GeoJSON files, shapefiles and other GIS formats can be read with
+<a class="reference external" href="https://geopandas.org">GeoPandas</a>; its <code class="docutils literal notranslate"><span class="pre">geometry</span></code> column holds shapely
+geometries. Please note:</p>
+<ul class="simple">
+<li><p>The coordinates must be in metres. Data in longitude and latitude has to
+be projected first, for example with <code class="docutils literal notranslate"><span class="pre">GeoDataFrame.to_crs</span></code> into a UTM zone.</p></li>
+<li><p>Projected coordinates are large, see the next section.</p></li>
+</ul>
+</section>
+<section id="units-and-coordinates">
+<h2>Units and coordinates<a class="headerlink" href="#units-and-coordinates" title="Link to this heading">#</a></h2>
+<p>All coordinates are in metres. Drawings are often in millimetres or
+centimetres. You can e.g. use <code class="docutils literal notranslate"><span class="pre">shapely.affinity.scale</span></code> to convert them:</p>
+<div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="c1"># mm to m: divide every coordinate by 1000; origin=(0, 0) keeps the</span>
+<span class="c1"># coordinate system</span>
+<span class="n">polygon</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">affinity</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.GeometryBuilder.add_region" title="jupedsim.GeometryBuilder.add_region"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_region()</span></code></a> accepts coordinates up to
+100 km in magnitude, because geometric computations with larger coordinates
+lose precision. Georeferenced data typically exceeds that. Move such a
+geometry close to the origin first:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">georeferenced</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">350_000</span><span class="p">,</span> <span class="mi">5_600_000</span><span class="p">,</span> <span class="mi">350_016</span><span class="p">,</span> <span class="mi">5_600_008</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span><span class="n">polygon</span><span class="o">=</span><span class="n">georeferenced</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">jps</span><span class="o">.</span><span class="n">SimulationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+
+<span class="n">min_x</span><span class="p">,</span> <span class="n">min_y</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">georeferenced</span><span class="o">.</span><span class="n">bounds</span>
+<span class="n">local</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">affinity</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">georeferenced</span><span class="p">,</span> <span class="o">-</span><span class="n">min_x</span><span class="p">,</span> <span class="o">-</span><span class="n">min_y</span><span class="p">)</span>
+<span class="n">local</span><span class="o">.</span><span class="n">bounds</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Region coordinates must be finite and at most 100000 m in magnitude
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(0.0, 0.0, 16.0, 8.0)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="cleaning-up-polygons">
+<h2>Cleaning up polygons<a class="headerlink" href="#cleaning-up-polygons" title="Link to this heading">#</a></h2>
+<p>Sometimes you receive polygons that do not fit together exactly. Three typical
+examples and how one might fix those are shown below:</p>
+<ol class="arabic simple">
+<li><p><strong>Gaps between parts.</strong> E.g. two rooms drawn 1 mm apart form a
+<code class="docutils literal notranslate"><span class="pre">MultiPolygon</span></code> using shapely’s <code class="docutils literal notranslate"><span class="pre">union_all()</span></code>, which <code class="docutils literal notranslate"><span class="pre">add_region</span></code> does
+not accept. You can try growing the parts by a small distance and
+shrinking the result again to close such gaps. <code class="docutils literal notranslate"><span class="pre">join_style=&quot;mitre&quot;</span></code>
+keeps the corners sharp, so that no short edges appear:</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">left</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">right</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">8.001</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">union_all</span><span class="p">([</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">])</span><span class="o">.</span><span class="n">geom_type</span><span class="p">)</span>
+
+<span class="n">closed</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">shapely</span><span class="o">.</span><span class="n">union_all</span><span class="p">([</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">join_style</span><span class="o">=</span><span class="s2">"mitre"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">join_style</span><span class="o">=</span><span class="s2">"mitre"</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">closed</span><span class="o">.</span><span class="n">geom_type</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>MultiPolygon
+Polygon
+</pre></div>
+</div>
+</div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p><strong>Short edges.</strong> Walls of a region must be at least 2.5 cm apart, see
+<a class="reference internal" href="regions.html"><span class="doc">Regions</span></a>. Oftentimes you find curves made of many short segments
+(like round pillars) which break this rule. <code class="docutils literal notranslate"><span class="pre">shapely.simplify</span></code> with a
+tolerance of 2.5 cm removes corners that change the shape by less than that.
+Please note that this does not always work.</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">room</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">Point</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mf">0.2</span><span class="p">))</span>
+<span class="n">simplified</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">room</span><span class="p">,</span> <span class="mf">0.025</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">room</span><span class="o">.</span><span class="n">interiors</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">coords</span><span class="p">),</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">simplified</span><span class="o">.</span><span class="n">interiors</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">coords</span><span class="p">))</span>
+<span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span><span class="n">polygon</span><span class="o">=</span><span class="n">simplified</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>65 -&gt; 9
+</pre></div>
+</div>
+</div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p><strong>Invalid polygons.</strong> If shapely reports a polygon as invalid,
+<code class="docutils literal notranslate"><span class="pre">shapely.is_valid_reason</span></code> shows you the cause. <code class="docutils literal notranslate"><span class="pre">shapely.make_valid</span></code> can
+repair many of them, but the result might still not be a valid region,
+as it can split a polygon into parts.</p></li>
+</ol>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-08</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="locations.html" rel="prev"><small>Previous</small>Locations</a><a class="book-pagenav-next" href="../agents.html" rel="next"><small>Next</small>Agents</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">Floor plans from files</a><ul>
+<li><a class="reference internal" href="#wkt">WKT</a></li>
+<li><a class="reference internal" href="#dxf">DXF</a></li>
+<li><a class="reference internal" href="#gis-data">GIS data</a></li>
+<li><a class="reference internal" href="#units-and-coordinates">Units and coordinates</a></li>
+<li><a class="reference internal" href="#cleaning-up-polygons">Cleaning up polygons</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1792/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1792/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>
