@@ -12,8 +12,8 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/tokens.css?v=2abdcacb" />
     <link rel="stylesheet" type="text/css" href="_static/content.css?v=c071c94f" />
-    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=374d1bfc" />
-    <link rel="stylesheet" type="text/css" href="_static/components.css?v=1571118e" />
+    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=a0103b43" />
+    <link rel="stylesheet" type="text/css" href="_static/components.css?v=883a7469" />
     <link rel="stylesheet" type="text/css" href="_static/pygments-dark.css?v=37dd6961" />
     <script src="_static/documentation_options.js?v=7f41d439"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
@@ -40,8 +40,9 @@
 <nav class="site-nav" aria-label="Site">
 <ul>
 <li><a class="bracket-label" href="/pull-requests/1786/articles/">[Articles]</a></li>
-<li><a class="bracket-label" href="/pull-requests/1786/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1786/notes/">[Dev Notes]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1786/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1786/vv/stable/">[V+V]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1786/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
 </ul>
 </nav>
@@ -57,8 +58,9 @@
 <aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
 <ul>
 <li><a class="bracket-label" href="/pull-requests/1786/articles/">[Articles]</a></li>
-<li><a class="bracket-label" href="/pull-requests/1786/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1786/notes/">[Dev Notes]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1786/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1786/vv/stable/">[V+V]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1786/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
 </ul>
 </nav>
@@ -66,52 +68,25 @@
 <nav class="book-tree" aria-label="Documentation">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="notebooks/getting_started.html">Getting started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cookbook/index.html">Cookbook</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="cookbook/basics.html">Basics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cookbook/geometry.html">Geometry</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cookbook/agents.html">Agents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cookbook/routing.html">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cookbook/models.html">Movement models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cookbook/output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/index.html">User guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/simulation.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/observe_and_react.html">Observe and react during a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/output.html">Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cookbook/index.html">Cookbook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/index.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugging/index.html">Debugging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="understanding/index.html">Common problems</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="understanding/index.html">Understanding simulation behaviour</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="understanding/floor_field_pitfalls.html">Floor fields</a></li>
-<li class="toctree-l2"><a class="reference internal" href="understanding/time_step.html">Time step</a></li>
-<li class="toctree-l2"><a class="reference internal" href="understanding/model_parameters.html">Model parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="concepts/index.html">Concepts</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="concepts/geometry.html">Geometry</a></li>
-<li class="toctree-l2"><a class="reference internal" href="concepts/routing.html">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="concepts/custom_serialization.html">Custom Serialization</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="pedestrian_models/index.html">Pedestrian Models</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="pedestrian_models/motivation_collision_free_speed_model.html">MotivationCollisionFreeSpeedModel (Rotational Steering)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pedestrian_models/warp_driver_model.html">WarpDriver Model</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="notebooks/index.html">Notebooks</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/corner.html">Movement around Corners</a></li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/single-file.html">Simulating Single-File Movement</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="debugging/index.html">Debugging</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="debugging/profiling_and_timing.html">Profiling and Timing</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="history.html">History</a></li>
-<li class="toctree-l1"><a class="reference internal" href="disclaimer.html">Disclaimer</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api/jupedsim/index.html">API reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="citation/citation.html">Cite JuPedSim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="disclaimer.html">Disclaimer</a></li>
 </ul>
 
 </nav>
@@ -250,6 +225,8 @@
         <li><a href="api/jupedsim/index.html#jupedsim.TravelTimeGrid.cell_size">(TravelTimeGrid property)</a>
 </li>
       </ul></li>
+      <li><a href="api/jupedsim/validation_verification/index.html#jupedsim.validation_verification.check">check() (in module jupedsim.validation_verification)</a>
+</li>
       <li><a href="api/jupedsim/index.html#jupedsim.CustomOperationalModel.check_model_constraint">check_model_constraint() (CustomOperationalModel method)</a>
 </li>
       <li><a href="api/jupedsim/index.html#jupedsim.circle_to_polygon">circle_to_polygon() (in module jupedsim)</a>
@@ -266,14 +243,14 @@
         <li><a href="api/jupedsim/index.html#jupedsim.TrajectoryWriter.close">(TrajectoryWriter method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/jupedsim/index.html#jupedsim.Hdf5TrajectoryWriter.close_after_error">close_after_error() (Hdf5TrajectoryWriter method)</a>
 
       <ul>
         <li><a href="api/jupedsim/index.html#jupedsim.TrajectoryWriter.close_after_error">(TrajectoryWriter method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/jupedsim/index.html#jupedsim.WallView.closest_point">closest_point (WallView property)</a>
 </li>
       <li><a href="api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModel">CollisionFreeSpeedModel (class in jupedsim)</a>
@@ -376,6 +353,8 @@
 </li>
       <li><a href="api/jupedsim/index.html#jupedsim.end_trace_event">end_trace_event() (in module jupedsim)</a>
 </li>
+      <li><a href="api/jupedsim/validation_verification/index.html#jupedsim.validation_verification.Outcome.ERROR">ERROR (Outcome attribute)</a>
+</li>
       <li><a href="api/jupedsim/index.html#jupedsim.Hdf5TrajectoryWriter.every_nth_frame">every_nth_frame() (Hdf5TrajectoryWriter method)</a>
 
       <ul>
@@ -387,6 +366,8 @@
       <li><a href="api/jupedsim/index.html#jupedsim.Exit">Exit (class in jupedsim)</a>
 </li>
       <li><a href="api/jupedsim/index.html#jupedsim.RemovalRecord.exit">exit (RemovalRecord attribute)</a>
+</li>
+      <li><a href="api/jupedsim/validation_verification/index.html#jupedsim.validation_verification.expected_outcomes">expected_outcomes() (in module jupedsim.validation_verification)</a>
 </li>
       <li><a href="api/jupedsim/index.html#jupedsim.Hdf5TrajectoryLoader.TravelTimeGrid.extent">extent (Hdf5TrajectoryLoader.TravelTimeGrid property)</a>
 
@@ -402,6 +383,8 @@
 <h2 id="F">F</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/jupedsim/validation_verification/index.html#jupedsim.validation_verification.Outcome.FAIL">FAIL (Outcome attribute)</a>
+</li>
       <li><a href="api/jupedsim/index.html#jupedsim.FixedTransition">FixedTransition (class in jupedsim)</a>
 </li>
   </ul></td>
@@ -521,6 +504,13 @@
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    jupedsim.validation_verification
+
+      <ul>
+        <li><a href="api/jupedsim/validation_verification/index.html#module-jupedsim.validation_verification">module</a>
+</li>
+      </ul></li>
       <li><a href="api/jupedsim/index.html#jupedsim.JupedsimInternalError">JupedsimInternalError</a>
 </li>
   </ul></td>
@@ -589,6 +579,8 @@
       <ul>
         <li><a href="api/jupedsim/index.html#module-jupedsim">jupedsim</a>
 </li>
+        <li><a href="api/jupedsim/validation_verification/index.html#module-jupedsim.validation_verification">jupedsim.validation_verification</a>
+</li>
       </ul></li>
       <li><a href="api/jupedsim/index.html#jupedsim.MotivationCollisionFreeSpeedModel">MotivationCollisionFreeSpeedModel (class in jupedsim)</a>
 </li>
@@ -612,15 +604,19 @@
       </ul></li>
       <li><a href="api/jupedsim/index.html#jupedsim.NegativeValueError">NegativeValueError</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModelState.neighbor_repulsion_anisotropy">neighbor_repulsion_anisotropy (CollisionFreeSpeedModelState property)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/jupedsim/index.html#jupedsim.NeighborView">NeighborView (class in jupedsim)</a>
 </li>
       <li><a href="api/jupedsim/index.html#jupedsim.AgentView.no_geometry_between">no_geometry_between() (AgentView method)</a>
 </li>
       <li><a href="api/jupedsim/index.html#jupedsim.WallView.normal">normal (WallView property)</a>
+</li>
+      <li><a href="api/jupedsim/validation_verification/index.html#jupedsim.validation_verification.Outcome.NOT_SUPPORTED">NOT_SUPPORTED (Outcome attribute)</a>
+</li>
+      <li><a href="api/jupedsim/validation_verification/index.html#jupedsim.validation_verification.not_supported">not_supported() (in module jupedsim.validation_verification)</a>
 </li>
       <li><a href="api/jupedsim/index.html#jupedsim.NotFoundError">NotFoundError</a>
 </li>
@@ -662,6 +658,10 @@
       </ul></li>
       <li><a href="api/jupedsim/index.html#jupedsim.AgentView.other_agents_in_range">other_agents_in_range() (AgentView method)</a>
 </li>
+      <li><a href="api/jupedsim/validation_verification/index.html#jupedsim.validation_verification.Outcome">Outcome (class in jupedsim.validation_verification)</a>
+</li>
+      <li><a href="api/jupedsim/validation_verification/index.html#jupedsim.validation_verification.outcome">outcome() (in module jupedsim.validation_verification)</a>
+</li>
       <li><a href="api/jupedsim/index.html#jupedsim.OverlappingCirclesError">OverlappingCirclesError</a>
 </li>
   </ul></td>
@@ -670,6 +670,14 @@
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/jupedsim/validation_verification/index.html#jupedsim.validation_verification.Outcome.PASS">PASS (Outcome attribute)</a>
+</li>
+      <li><a href="api/jupedsim/validation_verification/index.html#jupedsim.validation_verification.Outcome.PENDING">PENDING (Outcome attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/jupedsim/validation_verification/index.html#jupedsim.validation_verification.pending">pending() (in module jupedsim.validation_verification)</a>
+</li>
       <li><a href="api/jupedsim/index.html#jupedsim.Region.polygon">polygon() (Region method)</a>
 </li>
   </ul></td>
@@ -768,6 +776,8 @@
 <h2 id="S">S</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/jupedsim/validation_verification/index.html#jupedsim.validation_verification.Outcome.SCRIPTED">SCRIPTED (Outcome attribute)</a>
+</li>
       <li><a href="api/jupedsim/index.html#jupedsim.CustomOperationalModel.seed_agent_state">seed_agent_state() (CustomOperationalModel method)</a>
 </li>
       <li><a href="api/jupedsim/index.html#jupedsim.WallView.segment">segment (WallView property)</a>
@@ -996,7 +1006,7 @@
 
 
 </div>
-<footer class="report-footer">Last updated 2026-12-04</footer>
+<footer class="report-footer">Last updated 2026-12-08</footer>
 </article>
 </div>
 </main><footer class="site-footer"><div class="site-footer-inner">
