@@ -12,8 +12,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
     <link rel="stylesheet" type="text/css" href="../_static/content.css?v=c071c94f" />
-    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=374d1bfc" />
-    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=1571118e" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=a0103b43" />
+    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=883a7469" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
     <script src="../_static/documentation_options.js?v=7f41d439"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
@@ -26,7 +26,7 @@
     <link rel="canonical" href="https://www.jupedsim.org/articles/multi-storey-building.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Writing for jupedsim.org" href="writing-guide.html" />
+    <link rel="next" title="Floor fields in JuPedSim 2.0" href="floor-fields.html" />
     <link rel="prev" title="How the CollisionFreeSpeedModel defaults were calibrated" href="collision-free-speed-model-defaults.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
@@ -44,8 +44,9 @@
 <nav class="site-nav" aria-label="Site">
 <ul>
 <li><a class="bracket-label" href="/pull-requests/1788/articles/" aria-current="page">[Articles]</a></li>
-<li><a class="bracket-label" href="/pull-requests/1788/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1788/notes/">[Dev Notes]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1788/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1788/vv/stable/">[V+V]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1788/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
 </ul>
 </nav>
@@ -62,8 +63,9 @@
 <aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
 <ul>
 <li><a class="bracket-label" href="/pull-requests/1788/articles/" aria-current="page">[Articles]</a></li>
-<li><a class="bracket-label" href="/pull-requests/1788/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1788/notes/">[Dev Notes]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1788/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1788/vv/stable/">[V+V]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1788/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
 </ul>
 </nav>
@@ -74,7 +76,7 @@
 <p class="report-kicker">Article</p>
 <h1 class="report-title">A multi-storey building in JuPedSim 2.0</h1>
 <p class="report-subtitle">How a seven-level office building with a double stair core is built from regions and stair connectors in JuPedSim 2.0, and how 300 occupants walk down it.</p>
-<p class="report-meta"><span class="meta-item">JuPedSim team</span><span class="meta-item"><time datetime="2026-12-05" data-pagefind-meta="date[datetime]">2026-12-05</time></span><span class="meta-item">1134 words</span><span class="meta-item">6 min read</span>
+<p class="report-meta"><span class="meta-item">JuPedSim team</span><span class="meta-item"><time datetime="2026-12-05" data-pagefind-meta="date[datetime]">2026-12-05</time></span><span class="meta-item">1142 words</span><span class="meta-item">6 min read</span>
 </p>
 </header>
 <div class="report-body" data-pagefind-body>
@@ -96,8 +98,8 @@ on the <code class="docutils literal notranslate"><span class="pre">master</span
 <button type="button" aria-label="Play the video of 300 occupants leaving a seven-level building (loads YouTube)" onclick="this.parentElement.innerHTML='<iframe src=&quot;https://www.youtube-nocookie.com/embed/NjOlJdATyOU?autoplay=1&quot; title=&quot;Evacuating a seven-storey building in JuPedSim 2.0&quot; style=&quot;position:absolute; inset:0; width:100%; height:100%; border:0;&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; allowfullscreen></iframe>'" style="position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; cursor:pointer; background:#000 url('../_static/multi-storey-building-poster.jpg') center/cover no-repeat;"><span style="display:inline-block; padding:0.6rem 1.2rem; background:rgba(0,0,0,0.75); color:#fff; font:600 1rem/1 sans-serif; border-radius:4px;">▶ Play the video</span></button>
 </div>
 <p style="font-size:0.85rem;">300 occupants, 50 on each of the ground floor and floors 1 to 5, leave the building through its double stair core, at 4× speed. The counters show how many are outside, how many are on the stairs and how many are still inside on each floor. The video was rendered from a run on an earlier development build (commit 0653e4311) with the set-up described below; on the current <code>master</code> the last occupant leaves after 129.7 s instead of 129.6 s. The video is played from YouTube (youtube-nocookie.com) only after you press play. You can also <a href="https://youtu.be/NjOlJdATyOU">watch it on YouTube</a>.</p>
-<section id="the-building">
-<h2>The building<a class="headerlink" href="#the-building" title="Link to this heading">#</a></h2>
+<section id="special-thanks-thunderhead-engineering-for-providing-the-geometry-scenario">
+<h2>Special Thanks Thunderhead Engineering for providing the geometry / scenario<a class="headerlink" href="#special-thanks-thunderhead-engineering-for-providing-the-geometry-scenario" title="Link to this heading">#</a></h2>
 <p>The building is inspired by and simplified from the
 <a class="reference external" href="https://www.thunderheadeng.com/docs/2026-2/pathfinder/examples/fundamentals/">Pathfinder fundamentals example</a>.
 We thank Bryan Klein (Thunderhead Engineering and Apex Erudition), who
@@ -258,7 +260,7 @@ Engineering and Apex Erudition) provided the model file.</p></li>
 
 </div>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="collision-free-speed-model-defaults.html" rel="prev"><small>Previous</small>How the CollisionFreeSpeedModel defaults were calibrated</a><a class="book-pagenav-next" href="writing-guide.html" rel="next"><small>Next</small>Writing for jupedsim.org</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="collision-free-speed-model-defaults.html" rel="prev"><small>Previous</small>How the CollisionFreeSpeedModel defaults were calibrated</a><a class="book-pagenav-next" href="floor-fields.html" rel="next"><small>Next</small>Floor fields in JuPedSim 2.0</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
@@ -266,7 +268,7 @@ Engineering and Apex Erudition) provided the model file.</p></li>
 <nav id="TableOfContents">
 <ul>
 <li><a class="reference internal" href="#">A multi-storey building in JuPedSim 2.0</a><ul>
-<li><a class="reference internal" href="#the-building">The building</a></li>
+<li><a class="reference internal" href="#special-thanks-thunderhead-engineering-for-providing-the-geometry-scenario">Special Thanks Thunderhead Engineering for providing the geometry / scenario</a></li>
 <li><a class="reference internal" href="#regions-and-connectors">Regions and connectors</a></li>
 <li><a class="reference internal" href="#walking-down">Walking down</a></li>
 <li><a class="reference internal" href="#one-evacuation">One evacuation</a></li>

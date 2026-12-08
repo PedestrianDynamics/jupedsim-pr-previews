@@ -13,8 +13,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
     <link rel="stylesheet" type="text/css" href="../_static/content.css?v=c071c94f" />
-    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=374d1bfc" />
-    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=1571118e" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=a0103b43" />
+    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=883a7469" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
     <script src="../_static/documentation_options.js?v=7f41d439"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
@@ -47,8 +47,9 @@
 <nav class="site-nav" aria-label="Site">
 <ul>
 <li><a class="bracket-label" href="/pull-requests/1788/articles/">[Articles]</a></li>
-<li><a class="bracket-label" href="/pull-requests/1788/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1788/notes/">[Dev Notes]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1788/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1788/vv/stable/">[V+V]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1788/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
 </ul>
 </nav>
@@ -65,8 +66,9 @@
 <aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
 <ul>
 <li><a class="bracket-label" href="/pull-requests/1788/articles/">[Articles]</a></li>
-<li><a class="bracket-label" href="/pull-requests/1788/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1788/notes/">[Dev Notes]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1788/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1788/vv/stable/">[V+V]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1788/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
 </ul>
 </nav>
@@ -74,52 +76,25 @@
 <nav class="book-tree" aria-label="Documentation">
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../notebooks/getting_started.html">Getting started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../cookbook/index.html">Cookbook</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/basics.html">Basics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/geometry.html">Geometry</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/agents.html">Agents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/routing.html">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/models.html">Movement models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/output.html">Output</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../user_guide/index.html">User guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/simulation.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/observe_and_react.html">Observe and react during a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/output.html">Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/index.html">Cookbook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/index.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Common problems</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">Understanding simulation behaviour</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="floor_field_pitfalls.html">Floor fields</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Time step</a></li>
-<li class="toctree-l2"><a class="reference internal" href="model_parameters.html">Model parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">Concepts</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/geometry.html">Geometry</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/routing.html">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/custom_serialization.html">Custom Serialization</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../pedestrian_models/index.html">Pedestrian Models</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../pedestrian_models/motivation_collision_free_speed_model.html">MotivationCollisionFreeSpeedModel (Rotational Steering)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../pedestrian_models/warp_driver_model.html">WarpDriver Model</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Notebooks</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html">Movement around Corners</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/single-file.html">Simulating Single-File Movement</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html">History</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../citation/citation.html">Cite JuPedSim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer</a></li>
 </ul>
 
 </nav>
@@ -172,7 +147,7 @@ The length of that jump is what to compare with the geometry and with the distan
 </tr>
 </tbody>
 </table>
-<p>For comparison: agents have a radius of 15 cm to 30 cm, the wall repulsion of the collision-free speed model decays within about 2 cm (<code class="docutils literal notranslate"><span class="pre">range_geometry_repulsion=0.021</span></code>), and the anticipation velocity model keeps agents 10 cm from walls (<code class="docutils literal notranslate"><span class="pre">wall_buffer_distance=0.1</span></code>).</p>
+<p>For comparison: agents have a radius of 12 cm to 30 cm, the wall repulsion of the collision-free speed model decays within about 5 cm (<code class="docutils literal notranslate"><span class="pre">range_geometry_repulsion=0.052</span></code>), and the anticipation velocity model keeps agents 10 cm from walls (<code class="docutils literal notranslate"><span class="pre">wall_buffer_distance=0.1</span></code>).</p>
 </section>
 <section id="symptoms">
 <h2>Symptoms<a class="headerlink" href="#symptoms" title="Link to this heading">#</a></h2>
@@ -238,8 +213,8 @@ The dotted line marks the default of 0.01 s.</span><a class="headerlink" href="#
 <p>What changes with <code class="docutils literal notranslate"><span class="pre">dt</span></code>:</p>
 <ul class="simple">
 <li><p><strong>Results.</strong>
-The flow of the collision-free speed model decreases steadily with <code class="docutils literal notranslate"><span class="pre">dt</span></code>: by 3 % at 0.005 s, 8 % at 0.01 s, 10 % at 0.02 s and 15 % at 0.1 s.
-At the reference, its standard deviation between seeds is 8 %, so the decrease at the default is about one standard deviation.
+The flow of the collision-free speed model decreases with <code class="docutils literal notranslate"><span class="pre">dt</span></code>: by 2 % at 0.005 s, 4 % at 0.01 s, 7 % at 0.02 s, 15 % at 0.075 s and 22 % at 0.1 s.
+At the reference, its standard deviation between seeds is 7 %, so the decrease at the default is about half a standard deviation.
 The flow of the 2016 variant stays within 3 % of the reference up to 0.02 s, and is 8 % lower at 0.05 s and 14 % at 0.1 s.
 The flow of the WarpDriver model changes by at most 4 %, that of the social force model by at most 5 % up to 0.05 s.
 At 0.075 s, two agents of the social force model did not pass the door in every run.
@@ -247,9 +222,9 @@ The flow of the generalized centrifugal force model is 6 % lower at 0.01 s and 1
 The flow of the anticipation velocity model changes by at most 6 %; at the reference, one of five runs stopped with 30 of 40 agents through.
 This model can clog at a door with any time step, so a single stuck run does not show an effect of <code class="docutils literal notranslate"><span class="pre">dt</span></code>.</p></li>
 <li><p><strong>Overlaps.</strong>
-The collision-free speed model starts to overlap walls at 0.05 s, when a step (6 cm) is several times the 2 cm within which its wall repulsion decays.
+The collision-free speed model overlaps walls only at 0.1 s, when a step (12 cm) is more than twice the 5 cm within which its wall repulsion decays.
 The 2016 variant overlaps walls already at 0.01 s, and the overlap grows with <code class="docutils literal notranslate"><span class="pre">dt</span></code> to 11 cm at 0.1 s, about one step.
-How often grows as well: at 0.02 s, 0.22 % of the checked positions of the 2016 variant overlapped a wall, at 0.1 s 4.7 %; for the collision-free speed model 0.23 % at 0.05 s and 1.7 % at 0.1 s.
+How often grows as well: at 0.02 s, 0.22 % of the checked positions of the 2016 variant overlapped a wall, at 0.1 s 4.7 %; for the collision-free speed model 0.067 % at 0.1 s.
 The anticipation velocity model lets agents overlap each other from 0.02 s, the WarpDriver model at 0.005 s and from 0.05 s; these overlaps are rare, at most 0.56 % of the positions.</p></li>
 <li><p><strong>Errors.</strong>
 The generalized centrifugal force model failed with <code class="docutils literal notranslate"><span class="pre">move_on_surface():</span> <span class="pre">path</span> <span class="pre">hit</span> <span class="pre">a</span> <span class="pre">wall</span></code> in all runs from 0.05 s on, the social force model in four of five runs at 0.1 s.
@@ -257,13 +232,13 @@ Their forces are stiff: a step that is too long turns a small overlap into a lar
 <li><p><strong>Run time</strong> halves with every doubling of <code class="docutils literal notranslate"><span class="pre">dt</span></code>.</p></li>
 </ul>
 <p>With the default of 0.01 s, no run failed and only the 2016 variant overlapped walls, by 6 mm.
-At 0.02 s, the flow of the collision-free speed model was 10 % lower than at the reference, 3 % lower than at the default.
+At 0.02 s, the flow of the collision-free speed model was 7 % lower than at the reference, 3 % lower than at the default.
 Discussion <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/discussions/1306">#1306</a> found the same direction for the collision-free speed model of <em>JuPedSim</em> 1.x: 2.42/s to 2.57/s at 0.01 s against 2.31/s to 2.38/s at 0.02 s.</p>
 <section id="numerical-or-model">
 <h3>Numerical or model?<a class="headerlink" href="#numerical-or-model" title="Link to this heading">#</a></h3>
 <p>Not every problem comes from <code class="docutils literal notranslate"><span class="pre">dt</span></code>.
 To tell the two apart, compare with a smaller <code class="docutils literal notranslate"><span class="pre">dt</span></code>: an effect that shrinks with <code class="docutils literal notranslate"><span class="pre">dt</span></code> is numerical, one that stays is the model’s or its parameters’, and a smaller <code class="docutils literal notranslate"><span class="pre">dt</span></code> does not remove it.
-In the sweep, the wall overlaps of both collision-free speed models are numerical: they grow with the step.</p>
+In the sweep, the wall overlaps of both collision-free speed models are numerical: they appear and grow with the step.</p>
 <p>The generalized centrifugal force model shows both.
 With its defaults, its flow is low, 0.42 /s to 0.46 /s, at every <code class="docutils literal notranslate"><span class="pre">dt</span></code> up to 0.02 s, within 10 % of the reference.
 The low flow therefore comes from the model and its parameters, not from <code class="docutils literal notranslate"><span class="pre">dt</span></code>.
@@ -279,8 +254,8 @@ For the model of Tordeux et al. (<a class="reference internal" href="../api/jupe
 <span class="math notranslate nohighlight">\(\Delta t \le \min\{T/2,\ \ell(\sqrt{2}-1)/(v_0\sqrt{2})\}\)</span>,
 with the time gap <span class="math notranslate nohighlight">\(T\)</span>, the agent’s diameter <span class="math notranslate nohighlight">\(\ell\)</span> and its desired speed <span class="math notranslate nohighlight">\(v_0\)</span> <a class="footnote-reference brackets" href="#cfsm" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.
 With its defaults (<span class="math notranslate nohighlight">\(T\)</span> = 1 s, <span class="math notranslate nohighlight">\(\ell\)</span> = 0.4 m, <span class="math notranslate nohighlight">\(v_0\)</span> = 1.2 m/s) this gives 0.098 s, and its agents overlapped each other in the sweep only at 0.1 s, just above that bound.
-For <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModel" title="jupedsim.CollisionFreeSpeedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code></a> it gives 0.076 s (<span class="math notranslate nohighlight">\(T\)</span> = 0.956 s, <span class="math notranslate nohighlight">\(\ell\)</span> = 0.31 m), as an indication only, since that model differs from the 2016 one; its agents did not overlap each other in the sweep either.
-The bound says nothing about walls: both models overlapped walls well below it.</p></li>
+For <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModel" title="jupedsim.CollisionFreeSpeedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code></a> it gives 0.058 s (<span class="math notranslate nohighlight">\(T\)</span> = 1.01 s, <span class="math notranslate nohighlight">\(\ell\)</span> = 0.24 m), as an indication only, since that model differs from the 2016 one; its agents did not overlap each other in the sweep, even above that bound.
+The bound says nothing about walls: the 2016 variant overlapped walls well below it.</p></li>
 <li><p><strong>Social force model.</strong>
 When two agents touch, <code class="docutils literal notranslate"><span class="pre">body_force</span></code> acts as a spring on the agent’s <code class="docutils literal notranslate"><span class="pre">mass</span></code>.
 The velocity-first Euler step of a spring is stable only for <span class="math notranslate nohighlight">\(\Delta t &lt; 2\sqrt{m/k}\)</span>, about 0.05 s for the defaults (<span class="math notranslate nohighlight">\(m\)</span> = 80 kg, <span class="math notranslate nohighlight">\(k\)</span> = 120,000 kg/s²).
@@ -336,7 +311,7 @@ The same applies to your own loops that count iterations instead of reading <a c
 Run your scenario with <code class="docutils literal notranslate"><span class="pre">dt</span></code> and with <code class="docutils literal notranslate"><span class="pre">dt</span> <span class="pre">/</span> <span class="pre">2</span></code>, with several seeds, and compare the quantities you report, such as flow, evacuation time or densities.
 If the difference is within the scatter between seeds, <code class="docutils literal notranslate"><span class="pre">dt</span></code> is small enough for your question.</p></li>
 <li><p><strong>Do not go above 0.01 s without such a check.</strong>
-At 0.02 s the flow of the collision-free speed model was 10 % lower than at the reference, and from 0.05 s on the sweep above shows errors, overlaps or shifted results for most models.</p></li>
+At 0.02 s the flow of the collision-free speed model was 7 % lower than at the reference, and from 0.05 s on the sweep above shows errors, overlaps or shifted results for most models.</p></li>
 <li><p><strong>Keep the step short</strong> compared with the agent radius, the distance the model keeps from walls and the width of the smallest target: at 1.2 m/s, every 0.01 s of <code class="docutils literal notranslate"><span class="pre">dt</span></code> adds 1.2 cm to the step.</p></li>
 <li><p><strong>Use a smaller</strong> <code class="docutils literal notranslate"><span class="pre">dt</span></code> <strong>for stiffer force models</strong>, for example a larger <code class="docutils literal notranslate"><span class="pre">body_force</span></code> or a smaller <code class="docutils literal notranslate"><span class="pre">mass</span></code> in the social force model, and for studies of physical contact between agents.
 Contact forces act on a much shorter time scale than walking; such studies need their own convergence check (see discussion <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/discussions/1632">#1632</a>).</p></li>
@@ -346,7 +321,7 @@ Contact forces act on a much shorter time scale than walking; such studies need 
 <p>The figures and the numbers on this page come from
 <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/blob/master/jupedsim.org/docs/understanding/time_step/make_figures.py">make_figures.py</a>,
 next to the source of this page.
-They were computed with <em>JuPedSim</em> at commit <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/commit/880378eca">880378e</a>.
+They were computed with <em>JuPedSim</em> at commit <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/commit/4519e27e5">4519e27</a>.
 To reproduce them, run it from the root of the repository with a build of <em>JuPedSim</em> on the path:</p>
 <div class="highlight-bash notranslate" data-lang="bash"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>&lt;build-dir&gt;/stage<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>jupedsim.org/docs/understanding/time_step/make_figures.py
 </pre></div>
@@ -371,7 +346,7 @@ It reuses the sweep results stored in <code class="docutils literal notranslate"
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-05</footer>
+<footer class="report-footer">Last updated 2026-12-08</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="floor_field_pitfalls.html" rel="prev"><small>Previous</small>Floor fields: what to watch for</a><a class="book-pagenav-next" href="model_parameters.html" rel="next"><small>Next</small>Model parameters: what to watch for</a>
 </nav>

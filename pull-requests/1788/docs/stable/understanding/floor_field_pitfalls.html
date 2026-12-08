@@ -13,8 +13,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
     <link rel="stylesheet" type="text/css" href="../_static/content.css?v=c071c94f" />
-    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=374d1bfc" />
-    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=1571118e" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=a0103b43" />
+    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=883a7469" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
     <script src="../_static/documentation_options.js?v=7f41d439"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
@@ -29,7 +29,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Time step: what to watch for" href="time_step.html" />
-    <link rel="prev" title="Understanding simulation behaviour" href="index.html" />
+    <link rel="prev" title="Common problems" href="index.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
   </head><body>
@@ -45,8 +45,9 @@
 <nav class="site-nav" aria-label="Site">
 <ul>
 <li><a class="bracket-label" href="/pull-requests/1788/articles/">[Articles]</a></li>
-<li><a class="bracket-label" href="/pull-requests/1788/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1788/notes/">[Dev Notes]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1788/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1788/vv/stable/">[V+V]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1788/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
 </ul>
 </nav>
@@ -63,8 +64,9 @@
 <aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
 <ul>
 <li><a class="bracket-label" href="/pull-requests/1788/articles/">[Articles]</a></li>
-<li><a class="bracket-label" href="/pull-requests/1788/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1788/notes/">[Dev Notes]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1788/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1788/vv/stable/">[V+V]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1788/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
 </ul>
 </nav>
@@ -72,52 +74,25 @@
 <nav class="book-tree" aria-label="Documentation">
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../notebooks/getting_started.html">Getting started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../cookbook/index.html">Cookbook</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/basics.html">Basics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/geometry.html">Geometry</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/agents.html">Agents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/routing.html">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/models.html">Movement models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/output.html">Output</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../user_guide/index.html">User guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/simulation.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/observe_and_react.html">Observe and react during a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/output.html">Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/index.html">Cookbook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/index.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Common problems</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">Understanding simulation behaviour</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Floor fields</a></li>
-<li class="toctree-l2"><a class="reference internal" href="time_step.html">Time step</a></li>
-<li class="toctree-l2"><a class="reference internal" href="model_parameters.html">Model parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">Concepts</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/geometry.html">Geometry</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/routing.html">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/custom_serialization.html">Custom Serialization</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../pedestrian_models/index.html">Pedestrian Models</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../pedestrian_models/motivation_collision_free_speed_model.html">MotivationCollisionFreeSpeedModel (Rotational Steering)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../pedestrian_models/warp_driver_model.html">WarpDriver Model</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Notebooks</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html">Movement around Corners</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/single-file.html">Simulating Single-File Movement</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html">History</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../citation/citation.html">Cite JuPedSim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer</a></li>
 </ul>
 
 </nav>
@@ -131,7 +106,7 @@
 <div class="report-body" data-pagefind-body>
 <section id="floor-fields-what-to-watch-for">
 <h1>Floor fields: what to watch for<a class="headerlink" href="#floor-fields-what-to-watch-for" title="Link to this heading">#</a></h1>
-<p>Agents on a route are led by floor fields (see <a class="reference internal" href="../concepts/routing.html#way-finding"><span class="std std-ref">Way finding</span></a>).
+<p>Agents on a route are led by floor fields (see <a class="reference internal" href="../user_guide/routing.html"><span class="doc">Routing</span></a>).
 The article <a class="reference external" href="/pull-requests/1788/articles/floor-fields.html">Floor fields in JuPedSim 2.0</a> explains what a floor field is, how to look at one and how to change it.
 A floor field is computed on a grid of square cells, not on the exact geometry.
 Most of the time this is invisible.
@@ -161,7 +136,7 @@ This keeps routes away from walls.</p></li>
 </ul>
 <p>Two other parts of <em>JuPedSim</em> use the exact geometry instead of the grid:</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="../concepts/routing.html#direct-steering"><span class="std std-ref">Direct steering</span></a> walks the shortest path through a triangulation of the geometry.</p></li>
+<li><p><a class="reference internal" href="../user_guide/routing.html"><span class="doc">Direct steering</span></a> walks the shortest path through a triangulation of the geometry.</p></li>
 <li><p>Positions, for example of agents, are checked against the polygon.</p></li>
 </ul>
 <p>So a narrow passage can be walkable for the geometry and for direct steering, but closed for the floor field.</p>
@@ -264,7 +239,8 @@ This is easy to miss, so check the floor field of every geometry with narrow pas
 <p>An agent on a route needs a walkable cell near it: the floor field takes the direction of the nearest walkable cell within about two cells.
 Further into a closed passage, <code class="docutils literal notranslate"><span class="pre">add_agent</span></code> fails with <code class="docutils literal notranslate"><span class="pre">location</span> <span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">region=0)</span> <span class="pre">cannot</span> <span class="pre">be</span> <span class="pre">routed:</span> <span class="pre">the</span> <span class="pre">floor</span> <span class="pre">field</span> <span class="pre">has</span> <span class="pre">no</span> <span class="pre">walkable</span> <span class="pre">cell</span> <span class="pre">within</span> <span class="pre">two</span> <span class="pre">cells</span> <span class="pre">of</span> <span class="pre">it.</span></code>
 In a 0.35 m corridor with <code class="docutils literal notranslate"><span class="pre">cell_size=0.2</span></code>, agents placed 0.1 m and 0.3 m into the closed corridor were accepted, at 0.5 m they were rejected.</p>
-<p>An agent can still get there during the simulation:</p>
+<p>An agent can still get there during the simulation.
+The agents of the collision-free speed model below have a radius of 0.15 m and a wall repulsion range (<code class="docutils literal notranslate"><span class="pre">range_geometry_repulsion</span></code>) of 0.021 m; with the default range, a single agent stops in front of a corridor this narrow (see <a class="reference internal" href="model_parameters.html#single-agent-door"><span class="std std-ref">Why does a single agent stop in front of an open door?</span></a>).</p>
 <ul class="simple">
 <li><p><strong>By direct steering.</strong>
 Direct steering uses the exact geometry, so an agent steered to a point behind the narrow corridor walks through it.
@@ -272,7 +248,7 @@ If the agent is put on a route while it is inside the corridor (<code class="doc
 <li><p><strong>By overshooting a waypoint.</strong>
 With the social force model, an agent heading for a waypoint at the mouth of the closed corridor ran about 0.4 m into it, with no other agent nearby, and <code class="docutils literal notranslate"><span class="pre">iterate()</span></code> failed after 2 s.</p></li>
 <li><p><strong>Squeezed in by other agents.</strong>
-With the collision-free speed model, 150 agents led to a waypoint 1.5 m before the closed corridor squeezed one of them about 0.4 m into it, and <code class="docutils literal notranslate"><span class="pre">iterate()</span></code> failed after 15 s.
+With the collision-free speed model, 150 agents led to a waypoint 1.5 m before the closed corridor squeezed one of them about 0.4 m into it, and <code class="docutils literal notranslate"><span class="pre">iterate()</span></code> failed after 17 s.
 With the social force model, the same setup ran for 60 s without an error.</p></li>
 </ul>
 <figure class="align-center" id="id8">
@@ -294,8 +270,8 @@ The better fix is to avoid closed passages in the first place: choose a cell siz
 In the 1 m corridor of the figure, only the cells next to the walls point away from them: 48° off the corridor axis with the default radius and 60° with 0.5 m.
 The cells in between point along the corridor, and with 0.1 m all cells do.
 Agents walk in two lanes along the walls and rarely in the middle.
-The radius moves these lanes: the median distance of an agent’s centre from the nearer wall was 0.28 m with 0.5 m, 0.26 m with the default and 0.22 m with 0.1 m, where agents with a radius of 0.15 m walk 7 cm from the wall.
-In the run of the figure, the flow of 50 agents through the corridor was 1.49 /s with a radius of 0.5 m, 1.47 /s with the default and 1.56 /s with 0.1 m; with one run each, these differences are within the scatter between seeds.
+A small radius moves these lanes towards the walls: the median distance of an agent’s centre from the nearer wall was 0.32 m with 0.5 m, 0.34 m with the default and 0.28 m with 0.1 m, where agents with the default radius of 0.119 m keep 16 cm between body and wall.
+In the run of the figure, the flow of 50 agents through the corridor was 1.56 /s with a radius of 0.5 m, 1.65 /s with the default and 1.63 /s with 0.1 m; with one run each, these differences are within the scatter between seeds.
 Discussion <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/discussions/1756">#1756</a> reports the flow of 100 agents through such a corridor.</p>
 <figure class="align-center" id="id9">
 <a class="reference internal image-reference" href="../_images/centre_line.png"><img alt="../_images/centre_line.png" src="../_images/centre_line.png" style="width: 100%;" />
@@ -404,7 +380,7 @@ Plot them over the geometry and check that every passage agents should use is co
 <p>The figure and the numbers on this page come from
 <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/blob/master/jupedsim.org/docs/understanding/floor_field_pitfalls/make_figures.py">make_figures.py</a>,
 next to the source of this page.
-They were computed with <em>JuPedSim</em> at commit <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/commit/880378eca">880378e</a>.
+They were computed with <em>JuPedSim</em> at commit <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/commit/4519e27e5">4519e27</a>.
 To reproduce them, run it from the root of the repository with a build of <em>JuPedSim</em> on the path:</p>
 <div class="highlight-bash notranslate" data-lang="bash"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>&lt;build-dir&gt;/stage<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>jupedsim.org/docs/understanding/floor_field_pitfalls/make_figures.py
 </pre></div>
@@ -414,9 +390,9 @@ To reproduce them, run it from the root of the repository with a build of <em>Ju
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-05</footer>
+<footer class="report-footer">Last updated 2026-12-08</footer>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="index.html" rel="prev"><small>Previous</small>Understanding simulation behaviour</a><a class="book-pagenav-next" href="time_step.html" rel="next"><small>Next</small>Time step: what to watch for</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="index.html" rel="prev"><small>Previous</small>Common problems</a><a class="book-pagenav-next" href="time_step.html" rel="next"><small>Next</small>Time step: what to watch for</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
