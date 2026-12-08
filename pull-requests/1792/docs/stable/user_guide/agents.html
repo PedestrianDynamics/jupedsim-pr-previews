@@ -35,7 +35,9 @@
   </head><body>
 <input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
 <input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
 <label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
 <header class="site-bar">
 <div class="site-bar-inner">
 <label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
@@ -55,6 +57,7 @@
 <ul class="book-search-results" id="book-search-results" hidden></ul>
 </form>
 <button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
 </div>
 </header>
 <main class="book">
@@ -137,8 +140,515 @@
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
 <section class="tex2jax_ignore mathjax_ignore" id="agents">
 <h1>Agents<a class="headerlink" href="#agents" title="Link to this heading">#</a></h1>
-<p>This page will explain how agents are added, changed and removed, and the pedestrian models that move them.</p>
-<p>You can find short scripts for single tasks in the corresponding <a class="reference internal" href="../cookbook/agents.html"><span class="doc">Cookbook section</span></a>.</p>
+<p>An <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Agent" title="jupedsim.Agent"><code class="xref py py-class docutils literal notranslate"><span class="pre">Agent</span></code></a> represents one pedestrian in a
+<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation" title="jupedsim.Simulation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Simulation</span></code></a>. Each agent starts at a location, heads toward a
+target, and has its own movement parameters.
+The simulation’s <strong>movement model</strong> determines how agents walk and respond to
+neighbors and walls. All agents in a simulation use the same model. Each agent
+has its own <strong>model state</strong>, which holds settings such as its desired speed and
+radius.</p>
+<p>This page shows how to add agents, set and change their state, and remove them
+from the simulation.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The following examples use <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModel" title="jupedsim.CollisionFreeSpeedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code></a> and its
+matching <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModelState" title="jupedsim.CollisionFreeSpeedModelState"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModelState</span></code></a>. See
+<a class="reference internal" href="../understanding/model_parameters.html"><span class="doc">Model parameters: what to watch for</span></a> for how different models and settings
+affect movement. In these examples, agents head to a single exit without
+intermediate targets. See <a class="reference internal" href="routing.html"><span class="doc">Routing</span></a> for how to set up routes and explore
+other routing options.</p>
+</div>
+<section id="adding-agents-to-the-simulation">
+<h2>Adding agents to the simulation<a class="headerlink" href="#adding-agents-to-the-simulation" title="Link to this heading">#</a></h2>
+<p>This example uses a 12 m × 6 m hall. <code class="docutils literal notranslate"><span class="pre">agentA</span></code> and <code class="docutils literal notranslate"><span class="pre">agentB</span></code> start at different
+positions and head for the exit at the east end.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
+
+<span class="n">builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+<span class="n">hall</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span><span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">exit_area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">11.6</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">)</span>
+<span class="n">exit_target</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">exit_area</span><span class="p">,</span> <span class="n">hall</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"exit"</span><span class="p">)</span>
+<span class="n">route_to_exit</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">exit_target</span><span class="p">)]</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>To add an agent, call <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.add_agent" title="jupedsim.Simulation.add_agent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_agent()</span></code></a> with a location
+in the geometry, such as <code class="docutils literal notranslate"><span class="pre">hall.at(2,</span> <span class="pre">2)</span></code>. <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Region.at" title="jupedsim.Region.at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">at()</span></code></a> specifies
+a point on a particular walkable surface. Pass <code class="docutils literal notranslate"><span class="pre">name=</span></code> to look up the agent
+by that name later. When adding an agent, you need to specify its model state.
+In this example, we define different desired speeds for the agents.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span>
+    <span class="n">hall</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="n">route</span><span class="o">=</span><span class="n">route_to_exit</span><span class="p">,</span>
+    <span class="n">state</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModelState</span><span class="p">(</span><span class="n">desired_speed</span><span class="o">=</span><span class="mf">0.8</span><span class="p">),</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"agentA"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span>
+    <span class="n">hall</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+    <span class="n">route</span><span class="o">=</span><span class="n">route_to_exit</span><span class="p">,</span>
+    <span class="n">state</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModelState</span><span class="p">(</span><span class="n">desired_speed</span><span class="o">=</span><span class="mf">1.5</span><span class="p">),</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"agentB"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Agent(id=2, name='agentB')
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_polygon</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.notebook_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_geometry</span>
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plot_geometry</span><span class="p">(</span><span class="n">simulation</span><span class="o">.</span><span class="n">geometry</span><span class="p">)</span>
+<span class="n">plot_polygon</span><span class="p">(</span><span class="n">exit_area</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">add_points</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C1"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.35</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">"exit"</span><span class="p">,</span> <span class="n">exit_area</span><span class="o">.</span><span class="n">centroid</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agents</span><span class="p">():</span>
+    <span class="n">radius</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">radius</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">Circle</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"C0"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"0.2"</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">agent</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">agent</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">desired_speed</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> m/s"</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">radius</span><span class="p">),</span>
+        <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+        <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"x (m)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"y (m)"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Starting positions in the hall"</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<img alt="../_images/210f7fab856525054f265082bd67ddace06564a30d9294a406d7791ad9a309fa.png" src="../_images/210f7fab856525054f265082bd67ddace06564a30d9294a406d7791ad9a309fa.png" />
+</div>
+</div>
+<p>Every agent’s starting position must be inside the walkable area of its region.
+With the collision-free speed model, keep that position at least one agent radius
+from walls and obstacle boundaries. If the model rejects a starting position
+because it is too close to a wall or another agent, <code class="docutils literal notranslate"><span class="pre">add_agent()</span></code> raises
+<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.InvalidValueError" title="jupedsim.InvalidValueError"><code class="xref py py-class docutils literal notranslate"><span class="pre">InvalidValueError</span></code></a>. Common messages look like this:</p>
+<p><strong>Too close to a wall</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>InvalidValueError: Model constraint violation: Agent at (0.1, 2) too close to geometry boundaries, distance &lt; 0.155
+</pre></div>
+</div>
+<p><strong>Too close to another agent</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>InvalidValueError: Model constraint violation: Agent (2.25, 2) too close to agent (2, 2): distance 0.25
+</pre></div>
+</div>
+</section>
+<section id="understanding-model-state">
+<h2>Understanding model state<a class="headerlink" href="#understanding-model-state" title="Link to this heading">#</a></h2>
+<p>The model state holds the values the model uses for one particular agent.
+The built-in models provide default states that you can change for each agent.
+The table lists the per-agent values for the collision-free speed model.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>What it controls</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">desired_speed</span></code></p></td>
+<td><p>Unimpeded walking speed in free flow, in m/s. The agent slows down when space is limited.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">radius</span></code></p></td>
+<td><p>Radius of the agent’s circular shape, in meters.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">time_gap</span></code></p></td>
+<td><p>Time constant, in seconds, that describes how fast a pedestrian closes gaps.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">orientation</span></code></p></td>
+<td><p>The direction the agent faces, represented by a unit vector. The model updates it as the agent moves.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">strength_neighbor_repulsion</span></code>, <code class="docutils literal notranslate"><span class="pre">range_neighbor_repulsion</span></code></p></td>
+<td><p>How strongly nearby agents affect walking direction and how quickly that influence fades with distance.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">strength_geometry_repulsion</span></code>, <code class="docutils literal notranslate"><span class="pre">range_geometry_repulsion</span></code></p></td>
+<td><p>How strongly walls and obstacle boundaries affect walking direction and how quickly that influence fades with distance.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">neighbor_repulsion_anisotropy</span></code></p></td>
+<td><p>How much the repulsion depends on the neighbor’s direction.</p></td>
+</tr>
+</tbody>
+</table>
+<p>You typically specify an agent’s desired speed when adding it. Change agent
+size with care. Larger agents leave less free space between them at the same
+starting positions, lower the maximum density you can place without overlap,
+and can affect bottleneck capacity. The appropriate agent size depends on the
+model. For example, the generalized centrifugal force model approximates an
+agent with an ellipse. See <a class="reference internal" href="../understanding/model_parameters.html#model-checks"><span class="std std-ref">What JuPedSim checks</span></a> for model-specific requirements.</p>
+</section>
+<section id="inspecting-changing-and-removing-agents">
+<h2>Inspecting, changing, and removing agents<a class="headerlink" href="#inspecting-changing-and-removing-agents" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.add_agent" title="jupedsim.Simulation.add_agent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_agent()</span></code></a> returns an agent handle. Keep that
+handle or retrieve it later with <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.agent" title="jupedsim.Simulation.agent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">agent()</span></code></a>, using
+the name or numeric ID. Non-empty names must be unique among the agents
+currently in the simulation. A name becomes available again once the
+corresponding agent is removed from the simulation. Use the handle to read
+the agent’s location or model state.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">agent_a</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent</span><span class="p">(</span><span class="s2">"agentA"</span><span class="p">)</span>
+<span class="n">agent_b</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent</span><span class="p">(</span><span class="s2">"agentB"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">agent_a</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">agent_a</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">,</span> <span class="n">agent_a</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">desired_speed</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent</span><span class="p">(</span><span class="n">agent_a</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="o">==</span> <span class="n">agent_a</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>agentA (2.0, 2.0) 0.8
+</pre></div>
+</div>
+</div>
+</div>
+<p>An agent handle stays usable across iterations as long as the agent is present.
+A lookup for a missing ID or name raises <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.NotFoundError" title="jupedsim.NotFoundError"><code class="xref py py-class docutils literal notranslate"><span class="pre">NotFoundError</span></code></a>.
+To inspect several agents, use
+<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.agents" title="jupedsim.Simulation.agents"><code class="xref py py-meth docutils literal notranslate"><span class="pre">agents()</span></code></a> or see <a class="reference internal" href="observe_and_react.html"><span class="doc">Observe and react during a simulation</span></a> for
+bulk and spatial queries.</p>
+<p>Recipe: <a class="reference internal" href="../cookbook/agents.html#find-agents-by-position-or-name"><span class="std std-ref">Find agents by position or name</span></a>.</p>
+<p>To adjust an agent’s movement properties during the simulation, change a model
+parameter through <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Agent.state" title="jupedsim.Agent.state"><code class="xref py py-attr docutils literal notranslate"><span class="pre">state</span></code></a> between iterations. The model
+uses the new value the next time it moves the agent.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">agent_a</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">desired_speed</span> <span class="o">=</span> <span class="mf">1.2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">agent_a</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">desired_speed</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.2
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>JuPedSim checks model requirements when adding an agent. After changing its
+state directly, check that the new values still meet those requirements. For
+example, a larger radius may leave too little space between the agent and a
+wall or neighbor.</p>
+</div>
+<p>An agent that reaches an <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Exit" title="jupedsim.Exit"><code class="xref py py-class docutils literal notranslate"><span class="pre">Exit</span></code></a> leaves at the start of the
+next iteration. To remove an agent yourself, pass its handle to
+<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.mark_agent_for_removal" title="jupedsim.Simulation.mark_agent_for_removal"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mark_agent_for_removal()</span></code></a>. The
+<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Agent.leaving" title="jupedsim.Agent.leaving"><code class="xref py py-attr docutils literal notranslate"><span class="pre">leaving</span></code></a> flag is true while removal is pending.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span><span class="o">.</span><span class="n">mark_agent_for_removal</span><span class="p">(</span><span class="n">agent_b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">agent_b</span><span class="o">.</span><span class="n">leaving</span><span class="p">)</span>
+
+<span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">removed_agents</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Agent </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="si">}</span><span class="s2"> left at t = </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="n">simulation</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
+Agent 2 left at t = 1.00 s
+</pre></div>
+</div>
+</div>
+</div>
+<p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.removed_agents" title="jupedsim.Simulation.removed_agents"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removed_agents()</span></code></a> reports removals from the most
+recent <code class="docutils literal notranslate"><span class="pre">iterate()</span></code> call. You can also add agents between iterations. Make sure
+there is enough room for the new agent on the walkable surface.</p>
+<p>Recipes: <a class="reference internal" href="../cookbook/agents.html#change-an-agent-s-parameters-during-the-run"><span class="std std-ref">Change an agent’s parameters during the run</span></a>,
+<a class="reference internal" href="../cookbook/agents.html#add-agents-during-the-run-and-remove-them-without-an-exit"><span class="std std-ref">Add agents during the run and remove them without an exit</span></a>.</p>
+</section>
+<section id="distributing-agents-across-areas-and-levels">
+<h2>Distributing agents across areas and levels<a class="headerlink" href="#distributing-agents-across-areas-and-levels" title="Link to this heading">#</a></h2>
+<p>You can use helper functions to calculate distributed start positions for a group of agents within an area.
+Use <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.distribute_by_number" title="jupedsim.distribute_by_number"><code class="xref py py-func docutils literal notranslate"><span class="pre">distribute_by_number()</span></code></a> to calculate a fixed number of
+starting positions or <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.distribute_by_density" title="jupedsim.distribute_by_density"><code class="xref py py-func docutils literal notranslate"><span class="pre">distribute_by_density()</span></code></a> to reach a target
+density within a Shapely polygon. Both functions return a list of <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> points.
+The distribution can fail with <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.AgentNumberError" title="jupedsim.AgentNumberError"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentNumberError</span></code></a> if the
+requested number of agents cannot be placed within the spacing constraints.</p>
+<p>To control placement within the polygon, set <code class="docutils literal notranslate"><span class="pre">distance_to_agents</span></code> for the
+minimum center-to-center distance between agents and <code class="docutils literal notranslate"><span class="pre">distance_to_polygon</span></code> for
+the minimum distance from an agent’s center position to the boundary of the
+walkable surface, including hole boundaries.</p>
+<p>Positions are calculated independently for each polygon.
+When placing agents in nearby areas on the same level, check the spacing
+between their positions and those of agents already in the simulation.</p>
+<p>In this scenario, two floors are joined by a stair.
+We distribute agents in a 24 m² area on each floor. The ground-floor polygon
+is 7.5 m × 3.2 m, and the upper-floor polygon is 8 m × 3 m. The initial
+densities differ, with 0.5 agents/m² downstairs and 1.0 agents/m² upstairs.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+<span class="n">rooms</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">wall</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">7.9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">8.1</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">)</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">7.9</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">,</span> <span class="mf">8.1</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">pillar</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">3.6</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">)</span>
+<span class="n">stairwell</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+
+<span class="n">ground</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">rooms</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">wall</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">pillar</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">stairwell</span><span class="p">),</span>
+    <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"ground floor"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">upper</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">rooms</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">stairwell</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"upper floor"</span>
+<span class="p">)</span>
+<span class="n">stair</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">connect_regions</span><span class="p">(</span>
+    <span class="n">from_region</span><span class="o">=</span><span class="n">ground</span><span class="p">,</span>
+    <span class="n">from_edge</span><span class="o">=</span><span class="p">((</span><span class="mi">9</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">)),</span>
+    <span class="n">to_region</span><span class="o">=</span><span class="n">upper</span><span class="p">,</span>
+    <span class="n">to_edge</span><span class="o">=</span><span class="p">((</span><span class="mi">14</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">8</span><span class="p">)),</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"stair"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">geometry</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">)</span>
+<span class="n">exit_area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">15.5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">exit_target</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">exit_area</span><span class="p">,</span> <span class="n">ground</span><span class="p">)]))</span>
+<span class="n">route_to_exit</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">exit_target</span><span class="p">)]</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">ground_area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">Polygon</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mf">7.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mf">7.5</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">)])</span>
+<span class="n">upper_area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">Polygon</span><span class="p">([(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">)])</span>
+<span class="n">spacing</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"distance_to_agents"</span><span class="p">:</span> <span class="mf">0.55</span><span class="p">,</span> <span class="s2">"distance_to_polygon"</span><span class="p">:</span> <span class="mf">0.25</span><span class="p">}</span>
+<span class="n">ground_points</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">distribute_by_density</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">ground_area</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="o">**</span><span class="n">spacing</span>
+<span class="p">)</span>
+<span class="n">upper_points</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">distribute_by_density</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">upper_area</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="o">**</span><span class="n">spacing</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Add an agent at each sampled position on the corresponding floor.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">ground_agents</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">ground</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">route_to_exit</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">ground_points</span>
+<span class="p">]</span>
+<span class="n">upper_agents</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">upper</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">route_to_exit</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">upper_points</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The 3D overview shows the agents’ starting positions colored by placement area.
+The stair is shaded dark gray, and the ground-floor exit is outlined in green.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mpl_toolkits.mplot3d.art3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">Line3DCollection</span><span class="p">,</span> <span class="n">Poly3DCollection</span>
+
+<span class="n">vertices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">vertices</span><span class="p">())</span>
+<span class="n">triangles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">triangles</span><span class="p">())</span>
+<span class="n">region_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">region_id_per_face</span><span class="p">())</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">subplot_kw</span><span class="o">=</span><span class="p">{</span><span class="s2">"projection"</span><span class="p">:</span> <span class="s2">"3d"</span><span class="p">})</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">right</span><span class="o">=</span><span class="mf">0.82</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">region</span> <span class="ow">in</span> <span class="n">geometry</span><span class="o">.</span><span class="n">regions</span><span class="p">():</span>
+    <span class="n">faces</span> <span class="o">=</span> <span class="n">triangles</span><span class="p">[</span><span class="n">region_ids</span> <span class="o">==</span> <span class="n">region</span><span class="o">.</span><span class="n">id</span><span class="p">]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_collection3d</span><span class="p">(</span>
+        <span class="n">Poly3DCollection</span><span class="p">(</span>
+            <span class="n">vertices</span><span class="p">[</span><span class="n">faces</span><span class="p">],</span>
+            <span class="n">facecolors</span><span class="o">=</span><span class="s2">"0.45"</span> <span class="k">if</span> <span class="n">region</span> <span class="o">==</span> <span class="n">stair</span> <span class="k">else</span> <span class="s2">"0.85"</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.65</span> <span class="k">if</span> <span class="n">region</span> <span class="o">==</span> <span class="n">stair</span> <span class="k">else</span> <span class="mf">0.18</span><span class="p">,</span>
+            <span class="n">edgecolors</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="c1"># Edges shared by two faces are internal to the region.</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span>
+        <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">edge</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">faces</span>
+        <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">),</span> <span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="p">))</span>
+    <span class="p">)</span>
+    <span class="n">outline</span> <span class="o">=</span> <span class="p">[</span><span class="n">vertices</span><span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">edge</span><span class="p">)]</span> <span class="k">for</span> <span class="n">edge</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">edges</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">count</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_collection3d</span><span class="p">(</span><span class="n">Line3DCollection</span><span class="p">(</span><span class="n">outline</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s2">"0.35"</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">0.8</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">region</span><span class="p">,</span> <span class="n">agents</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">[</span>
+    <span class="p">(</span><span class="n">ground</span><span class="p">,</span> <span class="n">ground_agents</span><span class="p">,</span> <span class="s2">"tab:purple"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">upper_agents</span><span class="p">,</span> <span class="s2">"tab:orange"</span><span class="p">),</span>
+<span class="p">]:</span>
+    <span class="n">locations</span> <span class="o">=</span> <span class="p">[</span><span class="n">agent</span><span class="o">.</span><span class="n">location</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">agents</span><span class="p">]</span>
+    <span class="n">xyz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="n">loc</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">loc</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">loc</span><span class="o">.</span><span class="n">z</span><span class="p">)</span> <span class="k">for</span> <span class="n">loc</span> <span class="ow">in</span> <span class="n">locations</span><span class="p">])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">xyz</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">region</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">capitalize</span><span class="p">(),</span> <span class="n">depthshade</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">exit_area</span><span class="o">.</span><span class="n">exterior</span><span class="o">.</span><span class="n">xy</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:green"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Exit"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+    <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span>
+    <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
+    <span class="n">zlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">),</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"x (m)"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"y (m)"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_box_aspect</span><span class="p">((</span><span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">view_init</span><span class="p">(</span><span class="n">elev</span><span class="o">=</span><span class="mi">27</span><span class="p">,</span> <span class="n">azim</span><span class="o">=-</span><span class="mi">63</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">xaxis</span><span class="p">,</span> <span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="p">,</span> <span class="n">ax</span><span class="o">.</span><span class="n">zaxis</span><span class="p">):</span>
+    <span class="n">axis</span><span class="o">.</span><span class="n">pane</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="c1"># A figure label stays visible when the notebook crops the 3D plot.</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.84</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">,</span> <span class="s2">"z (m)"</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<img alt="../_images/7bf93d5fb5a8109b43c50f33829c8f34ca4983d4fd213dbcf3d9d3d766ca0bfc.png" src="../_images/7bf93d5fb5a8109b43c50f33829c8f34ca4983d4fd213dbcf3d9d3d766ca0bfc.png" />
+</div>
+</div>
+<p>See <a class="reference internal" href="geometry/connecting_regions.html"><span class="doc">Connecting regions</span></a> and the recipe <a class="reference internal" href="../cookbook/geometry.html#join-two-floors-with-a-stair"><span class="std std-ref">Join two floors with a stair</span></a>
+for multi-level geometry. The recipe <a class="reference internal" href="../cookbook/agents.html#place-agents-in-an-area"><span class="std std-ref">Place agents in an area</span></a> shows
+the other placement functions.</p>
+</section>
+<section id="assigning-desired-speed-profiles">
+<h2>Assigning desired speed profiles<a class="headerlink" href="#assigning-desired-speed-profiles" title="Link to this heading">#</a></h2>
+<p>A typical use case is to configure agents’ desired speeds using a normal
+distribution. If the simulation includes other groups whose expected desired
+speeds differ, assign a desired speed to each agent.</p>
+<p>The following example assigns speed profiles to the agents added above. For
+each profile, you calculate and assign desired speeds drawn from a normal
+distribution.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">profiles</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Slow"</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span> <span class="s2">"Weidmann"</span><span class="p">:</span> <span class="p">(</span><span class="mf">1.34</span><span class="p">,</span> <span class="mf">0.26</span><span class="p">)}</span>
+<span class="n">agents_by_profile</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Slow"</span><span class="p">:</span> <span class="n">ground_agents</span><span class="p">,</span> <span class="s2">"Weidmann"</span><span class="p">:</span> <span class="n">upper_agents</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">assign_speed_profile</span><span class="p">(</span><span class="n">agents</span><span class="p">,</span> <span class="n">profile</span><span class="p">):</span>
+    <span class="n">mean</span><span class="p">,</span> <span class="n">std_dev</span> <span class="o">=</span> <span class="n">profiles</span><span class="p">[</span><span class="n">profile</span><span class="p">]</span>
+    <span class="n">speeds</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="n">mean</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">std_dev</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">agents</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">agent</span><span class="p">,</span> <span class="n">speed</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">agents</span><span class="p">,</span> <span class="n">speeds</span><span class="p">):</span>
+        <span class="n">agent</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">desired_speed</span> <span class="o">=</span> <span class="n">speed</span>
+
+
+<span class="n">assign_speed_profile</span><span class="p">(</span><span class="n">ground_agents</span><span class="p">,</span> <span class="s2">"Slow"</span><span class="p">)</span>
+<span class="n">assign_speed_profile</span><span class="p">(</span><span class="n">upper_agents</span><span class="p">,</span> <span class="s2">"Weidmann"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Agents starting on the ground floor use an illustrative slower profile with a
+mean of <strong>0.8 m/s</strong> and standard deviation of <strong>0.1 m/s</strong>. Agents starting
+upstairs use a normal distribution with Weidmann’s free-flow mean of
+<strong>1.34 m/s</strong> and standard deviation of <strong>0.26 m/s</strong>.</p>
+<p>The two top views show the starting positions used for the speed-profile run.
+Dashed rectangles mark the placement areas. Blue marks the slower profile
+and red marks the Weidmann profile. The histogram counts agents in 0.1 m/s
+intervals.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.ticker</span><span class="w"> </span><span class="kn">import</span> <span class="n">MaxNLocator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_polygon</span>
+
+<span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Slow"</span><span class="p">:</span> <span class="s2">"tab:blue"</span><span class="p">,</span> <span class="s2">"Weidmann"</span><span class="p">:</span> <span class="s2">"tab:red"</span><span class="p">}</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="n">floors</span> <span class="o">=</span> <span class="p">[(</span><span class="n">ground</span><span class="p">,</span> <span class="n">ground_area</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Slow"</span><span class="p">),</span> <span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">upper_area</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"Weidmann"</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">region</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">profile</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">floors</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">polygon</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">from_wkt</span><span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">polygon</span><span class="p">()</span><span class="o">.</span><span class="n">as_wkt</span><span class="p">())</span>
+    <span class="n">plot_polygon</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">add_points</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"0.95"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"0.4"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">area</span><span class="o">.</span><span class="n">exterior</span><span class="o">.</span><span class="n">xy</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.45"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">region</span> <span class="o">==</span> <span class="n">ground</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">exit_area</span><span class="o">.</span><span class="n">exterior</span><span class="o">.</span><span class="n">xy</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:green"</span><span class="p">)</span>
+    <span class="n">xy</span> <span class="o">=</span> <span class="p">[</span><span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">agents_by_profile</span><span class="p">[</span><span class="n">profile</span><span class="p">]]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">xy</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">profile</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="n">profile</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">aspect</span><span class="o">=</span><span class="s2">"equal"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"x (m)"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">region</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">title</span><span class="p">()</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s2"> m)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y (m)"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">speed_samples</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">profile</span><span class="p">:</span> <span class="p">[</span><span class="n">agent</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">desired_speed</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">agents</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">profile</span><span class="p">,</span> <span class="n">agents</span> <span class="ow">in</span> <span class="n">agents_by_profile</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+<span class="p">}</span>
+<span class="n">bin_width</span> <span class="o">=</span> <span class="mf">0.1</span>
+<span class="n">lower_limit</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">speeds</span><span class="p">)</span> <span class="k">for</span> <span class="n">speeds</span> <span class="ow">in</span> <span class="n">speed_samples</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<span class="n">upper_limit</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">speeds</span><span class="p">)</span> <span class="k">for</span> <span class="n">speeds</span> <span class="ow">in</span> <span class="n">speed_samples</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<span class="n">bins</span> <span class="o">=</span> <span class="n">bin_width</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span>
+    <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">lower_limit</span> <span class="o">/</span> <span class="n">bin_width</span><span class="p">)),</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">upper_limit</span> <span class="o">/</span> <span class="n">bin_width</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">profile</span><span class="p">,</span> <span class="n">speeds</span> <span class="ow">in</span> <span class="n">speed_samples</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">speeds</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">profile</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">profile</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Desired speed (m/s)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Number of agents"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">set_major_locator</span><span class="p">(</span><span class="n">MaxNLocator</span><span class="p">(</span><span class="n">integer</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<img alt="../_images/b61beed48f0ca89057d65d6f3d1e2215aa1739a7fc39a3c6abc878c4e55b59c7.png" src="../_images/b61beed48f0ca89057d65d6f3d1e2215aa1739a7fc39a3c6abc878c4e55b59c7.png" />
+<img alt="../_images/50978f788f0e326870433a9d4a74f63253c297b3637e129ade38ce8141af406c.png" src="../_images/50978f788f0e326870433a9d4a74f63253c297b3637e129ade38ce8141af406c.png" />
+</div>
+</div>
+</section>
 </section>
 
 </div>
@@ -147,6 +657,22 @@
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="geometry/from_files.html" rel="prev"><small>Previous</small>Floor plans from files</a><a class="book-pagenav-next" href="routing.html" rel="next"><small>Next</small>Routing</a>
 </nav>
 </div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">Agents</a><ul>
+<li><a class="reference internal" href="#adding-agents-to-the-simulation">Adding agents to the simulation</a></li>
+<li><a class="reference internal" href="#understanding-model-state">Understanding model state</a></li>
+<li><a class="reference internal" href="#inspecting-changing-and-removing-agents">Inspecting, changing, and removing agents</a></li>
+<li><a class="reference internal" href="#distributing-agents-across-areas-and-levels">Distributing agents across areas and levels</a></li>
+<li><a class="reference internal" href="#assigning-desired-speed-profiles">Assigning desired speed profiles</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
 </main><footer class="site-footer"><div class="site-footer-inner">
 <p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
 <ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1792/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1792/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
