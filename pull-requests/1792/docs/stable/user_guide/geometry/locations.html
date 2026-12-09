@@ -145,9 +145,11 @@
 <section class="tex2jax_ignore mathjax_ignore" id="locations">
 <h1>Locations<a class="headerlink" href="#locations" title="Link to this heading">#</a></h1>
 <p>A location is a place on the geometry: a region together with a point
-<code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> in it. Agents, targets and queries refer to places by locations.</p>
+<code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> in it. Agents, targets and queries refer to places by locations.
+This page shows how to get a location from a region, what it contains and
+where the API uses locations.</p>
 <p>The examples use the building of <a class="reference internal" href="connecting_regions.html"><span class="doc">Connecting regions</span></a>: a ground floor,
-an upper floor 3 m above it, and a stair between them.</p>
+an upper floor 3 m above it, and stairs between them.</p>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -172,12 +174,12 @@ an upper floor 3 m above it, and a stair between them.</p>
 <span class="n">upper</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
     <span class="n">polygon</span><span class="o">=</span><span class="n">rooms</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">stairwell</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"upper floor"</span>
 <span class="p">)</span>
-<span class="n">stair</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">connect_regions</span><span class="p">(</span>
+<span class="n">stairs</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">connect_regions</span><span class="p">(</span>
     <span class="n">from_region</span><span class="o">=</span><span class="n">ground</span><span class="p">,</span>
     <span class="n">from_edge</span><span class="o">=</span><span class="p">((</span><span class="mi">9</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">)),</span>
     <span class="n">to_region</span><span class="o">=</span><span class="n">upper</span><span class="p">,</span>
     <span class="n">to_edge</span><span class="o">=</span><span class="p">((</span><span class="mi">14</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">8</span><span class="p">)),</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"stair"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"stairs"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">geometry</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 </pre></div>
@@ -229,16 +231,16 @@ floor:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">xy</span></code>: the point</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">z</span></code>: the height on the surface</p></li>
 </ul>
-<p>On the stair, the height lies between those of the floors:</p>
+<p>On the stairs, the height lies between those of the floors:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">on_stair</span> <span class="o">=</span> <span class="n">stair</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">11.5</span><span class="p">,</span> <span class="mf">7.25</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">on_stair</span><span class="o">.</span><span class="n">region</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"xy=</span><span class="si">{</span><span class="n">on_stair</span><span class="o">.</span><span class="n">xy</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"z=</span><span class="si">{</span><span class="n">on_stair</span><span class="o">.</span><span class="n">z</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">on_stairs</span> <span class="o">=</span> <span class="n">stairs</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">11.5</span><span class="p">,</span> <span class="mf">7.25</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">on_stairs</span><span class="o">.</span><span class="n">region</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"xy=</span><span class="si">{</span><span class="n">on_stairs</span><span class="o">.</span><span class="n">xy</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"z=</span><span class="si">{</span><span class="n">on_stairs</span><span class="o">.</span><span class="n">z</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Region(id=2, name='stair') xy=(11.5, 7.25) z=1.5
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Region(id=2, name='stairs') xy=(11.5, 7.25) z=1.5
 </pre></div>
 </div>
 </div>

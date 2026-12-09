@@ -147,7 +147,7 @@
 <p>A region is a flat polygon at a certain height. Complex geometries are
 built by connecting regions. Therefore regions form the basis of each
 geometry.</p>
-<p>In this chapter you will learn:</p>
+<p>This page covers:</p>
 <ul class="simple">
 <li><p>how to build a geometry with the <code class="docutils literal notranslate"><span class="pre">GeometryBuilder</span></code></p></li>
 <li><p>how to define a region</p></li>
@@ -189,7 +189,7 @@ an optional list of holes:</p>
 or left out.</p>
 </div>
 <p>A region can get a <code class="docutils literal notranslate"><span class="pre">name</span></code>, which must be unique within the geometry. If provided,
-it will be shown in error messages and you can look up the region up using it, see
+it will be shown in error messages and you can look up the region using it, see
 <a class="reference internal" href="#region-handles"><span class="std std-ref">Region handles</span></a>:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
     <span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"ground floor"</span>
@@ -269,7 +269,7 @@ is added to the left room:</p>
 <code class="docutils literal notranslate"><span class="pre">difference</span></code> has two parts and is no longer one polygon.</p></li>
 </ul>
 </div>
-<p>See also: <a class="reference internal" href="../../cookbook/geometry.html#build-a-walkable-area-with-obstacles"><span class="std std-ref">Build a walkable area with obstacles</span></a>.</p>
+<p>Recipe: <a class="reference internal" href="../../cookbook/geometry.html#build-a-walkable-area-with-obstacles"><span class="std std-ref">Build a walkable area with obstacles</span></a>.</p>
 </section>
 <section id="walls">
 <h2>Walls<a class="headerlink" href="#walls" title="Link to this heading">#</a></h2>
@@ -286,7 +286,7 @@ agents can get stuck or cannot even enter those areas; see
 </section>
 <section id="regions-at-different-heights">
 <h2>Regions at different heights<a class="headerlink" href="#regions-at-different-heights" title="Link to this heading">#</a></h2>
-<p>Regions at the same height must not touch. Typically you define a building
+<p>Regions at the same height must not touch. Typically, a building
 with several levels has one region per floor, each at its own <code class="docutils literal notranslate"><span class="pre">height</span></code>.
 Regions above each other may overlap, but they need a headroom of at least
 1.5 m where they do. To allow agents to walk from one floor to another, you
@@ -352,7 +352,7 @@ a numeric <code class="docutils literal notranslate"><span class="pre">id</span>
 </div>
 </div>
 <p>Handles are equal if they refer to the same region, and you use them
-to refer to a region throughout the API. You can loolk up a region by
+to refer to a region throughout the API. You can look up a region by
 its id or name, and list all of them:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">

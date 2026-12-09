@@ -219,7 +219,7 @@ and its siblings. Without a callback, the messages are dropped.</p>
 </div>
 </div>
 </div>
-<p>Recipes: <a class="reference internal" href="../cookbook/basics.html#receive-log-messages"><span class="std std-ref">Receive log messages</span></a>.</p>
+<p>Recipe: <a class="reference internal" href="../cookbook/basics.html#receive-log-messages"><span class="std std-ref">Receive log messages</span></a>.</p>
 </section>
 <section id="necessary-ingredients-to-run-a-simulation">
 <h2>Necessary ingredients to run a simulation<a class="headerlink" href="#necessary-ingredients-to-run-a-simulation" title="Link to this heading">#</a></h2>
@@ -234,9 +234,11 @@ an agent heading towards it. More information can be found in the recipe
 <div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.notebook_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_simulation</span>
 
 <span class="n">exit_area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">11.6</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">)</span>
-<span class="n">exit_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">exit_area</span><span class="p">,</span> <span class="n">hall</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"exit"</span><span class="p">)</span>
-<span class="n">route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">([</span><span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">exit_</span><span class="p">)])</span>
-<span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">hall</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">route</span><span class="p">)</span>
+<span class="n">exit_target</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">exit_area</span><span class="p">,</span> <span class="n">hall</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"exit"</span><span class="p">)</span>
+<span class="n">route_to_exit</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">exit_target</span><span class="p">)]</span>
+<span class="p">)</span>
+<span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">hall</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">route_to_exit</span><span class="p">)</span>
 
 <span class="n">plot_simulation</span><span class="p">(</span><span class="n">simulation</span><span class="p">);</span>
 </pre></div>
@@ -321,12 +323,12 @@ Where reasonable, the errors also derive from the matching Python error:</p>
 <p>A <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.JupedsimInternalError" title="jupedsim.JupedsimInternalError"><code class="xref py py-class docutils literal notranslate"><span class="pre">JupedsimInternalError</span></code></a> signals a bug in <em>JuPedSim</em>.
 Please <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/discussions">report it</a>.</p>
 </div>
-<p>Recipes: <a class="reference internal" href="../cookbook/basics.html#catch-errors"><span class="std std-ref">Catch errors</span></a>.</p>
+<p>Recipe: <a class="reference internal" href="../cookbook/basics.html#catch-errors"><span class="std std-ref">Catch errors</span></a>.</p>
 </section>
 <section id="closing-the-simulation">
 <h2>Closing the simulation<a class="headerlink" href="#closing-the-simulation" title="Link to this heading">#</a></h2>
 <p>It is best practice to <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.close" title="jupedsim.Simulation.close"><code class="xref py py-meth docutils literal notranslate"><span class="pre">close()</span></code></a> a simulation at the
-end which automatically closes any trajectory writer attached to it. A convenient
+end, which automatically closes any trajectory writer attached to it. A convenient
 way is to use a <code class="docutils literal notranslate"><span class="pre">with</span></code> statement:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">

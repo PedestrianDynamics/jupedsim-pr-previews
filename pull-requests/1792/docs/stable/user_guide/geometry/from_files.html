@@ -164,7 +164,7 @@ a region with the height you provide for it. Afterwards
 <h2>WKT<a class="headerlink" href="#wkt" title="Link to this heading">#</a></h2>
 <p>WKT (well-known text) is a plain text format for geometries and shapely
 reads it directly. A floor plan in WKT is often a <code class="docutils literal notranslate"><span class="pre">GEOMETRYCOLLECTION</span></code> of
-several polygons. You can use <code class="docutils literal notranslate"><span class="pre">union_all</span></code> joins its parts into the one
+several polygons. You can use <code class="docutils literal notranslate"><span class="pre">union_all</span></code> to join its parts into one
 polygon:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -180,11 +180,11 @@ polygon:</p>
 <img alt="../../_images/9c191d01420a843bbcc5cd36c325b575e93e5bff9afe3faaa9c11c6538aba83e.svg" src="../../_images/9c191d01420a843bbcc5cd36c325b575e93e5bff9afe3faaa9c11c6538aba83e.svg" />
 </div>
 </div>
-<p>See also: <a class="reference internal" href="../../cookbook/geometry.html#load-a-walkable-area-from-a-wkt-file"><span class="std std-ref">Load a walkable area from a WKT file</span></a>.</p>
+<p>Recipe: <a class="reference internal" href="../../cookbook/geometry.html#load-a-walkable-area-from-a-wkt-file"><span class="std std-ref">Load a walkable area from a WKT file</span></a>.</p>
 </section>
 <section id="dxf">
 <h2>DXF<a class="headerlink" href="#dxf" title="Link to this heading">#</a></h2>
-<p>DXF files are produced by CAD programs. <em>JuPedSim</em> cannot use them directly. not read them, but
+<p>DXF files are produced by CAD programs. <em>JuPedSim</em> cannot read them directly, but
 a library such as <a class="reference external" href="https://ezdxf.mozman.at">ezdxf</a> does: its closed
 polylines can be turned into shapely polygons.</p>
 <p>The script <code class="docutils literal notranslate"><span class="pre">scripts/dxf2wkt.py</span></code> in the
@@ -201,15 +201,15 @@ the <code class="docutils literal notranslate"><span class="pre">jupedsim</span>
 <a class="reference external" href="https://geopandas.org">GeoPandas</a>; its <code class="docutils literal notranslate"><span class="pre">geometry</span></code> column holds shapely
 geometries. Please note:</p>
 <ul class="simple">
-<li><p>The coordinates must be in metres. Data in longitude and latitude has to
+<li><p>The coordinates must be in meters. Data in longitude and latitude has to
 be projected first, for example with <code class="docutils literal notranslate"><span class="pre">GeoDataFrame.to_crs</span></code> into a UTM zone.</p></li>
 <li><p>Projected coordinates are large, see the next section.</p></li>
 </ul>
 </section>
 <section id="units-and-coordinates">
 <h2>Units and coordinates<a class="headerlink" href="#units-and-coordinates" title="Link to this heading">#</a></h2>
-<p>All coordinates are in metres. Drawings are often in millimetres or
-centimetres. You can e.g. use <code class="docutils literal notranslate"><span class="pre">shapely.affinity.scale</span></code> to convert them:</p>
+<p>All coordinates are in meters. Drawings are often in millimeters or
+centimeters. You can e.g. use <code class="docutils literal notranslate"><span class="pre">shapely.affinity.scale</span></code> to convert them:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="c1"># mm to m: divide every coordinate by 1000; origin=(0, 0) keeps the</span>
 <span class="c1"># coordinate system</span>
 <span class="n">polygon</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">affinity</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>

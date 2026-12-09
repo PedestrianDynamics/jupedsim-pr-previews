@@ -176,10 +176,10 @@ positions and head for the exit at the east end.</p>
 <div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
 
-<span class="n">builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
-<span class="n">hall</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span><span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">geo_builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+<span class="n">hall</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span><span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
 <span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
-    <span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -249,13 +249,13 @@ In this example, we define different desired speeds for the agents.</p>
         <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
         <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span>
     <span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"x (m)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"y (m)"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Starting positions in the hall"</span><span class="p">);</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"x / m"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"y / m"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Starting positions in the hall"</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/210f7fab856525054f265082bd67ddace06564a30d9294a406d7791ad9a309fa.png" src="../_images/210f7fab856525054f265082bd67ddace06564a30d9294a406d7791ad9a309fa.png" />
+<img alt="../_images/77ca02abbc810efac6c4a33a22714075531b8a6033e199708116a0d38adc300e.png" src="../_images/77ca02abbc810efac6c4a33a22714075531b8a6033e199708116a0d38adc300e.png" />
 </div>
 </div>
 <p>Every agent’s starting position must be inside the walkable area of its region.
@@ -411,7 +411,7 @@ walkable surface, including hole boundaries.</p>
 <p>Positions are calculated independently for each polygon.
 When placing agents in nearby areas on the same level, check the spacing
 between their positions and those of agents already in the simulation.</p>
-<p>In this scenario, two floors are joined by a stair.
+<p>In this scenario, two floors are joined by stairs.
 We distribute agents in a 24 m² area on each floor. The ground-floor polygon
 is 7.5 m × 3.2 m, and the upper-floor polygon is 8 m × 3 m. The initial
 densities differ, with 0.5 agents/m² downstairs and 1.0 agents/m² upstairs.</p>
@@ -422,28 +422,28 @@ densities differ, with 0.5 agents/m² downstairs and 1.0 agents/m² upstairs.</p
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">geo_builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
 <span class="n">rooms</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
 <span class="n">wall</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">7.9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">8.1</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">)</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">7.9</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">,</span> <span class="mf">8.1</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
 <span class="n">pillar</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">3.6</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">)</span>
 <span class="n">stairwell</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
 
-<span class="n">ground</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
+<span class="n">ground</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
     <span class="n">polygon</span><span class="o">=</span><span class="n">rooms</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">wall</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">pillar</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">stairwell</span><span class="p">),</span>
     <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
     <span class="n">name</span><span class="o">=</span><span class="s2">"ground floor"</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">upper</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
+<span class="n">upper</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
     <span class="n">polygon</span><span class="o">=</span><span class="n">rooms</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">stairwell</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"upper floor"</span>
 <span class="p">)</span>
-<span class="n">stair</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">connect_regions</span><span class="p">(</span>
+<span class="n">stairs</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">connect_regions</span><span class="p">(</span>
     <span class="n">from_region</span><span class="o">=</span><span class="n">ground</span><span class="p">,</span>
     <span class="n">from_edge</span><span class="o">=</span><span class="p">((</span><span class="mi">9</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">)),</span>
     <span class="n">to_region</span><span class="o">=</span><span class="n">upper</span><span class="p">,</span>
     <span class="n">to_edge</span><span class="o">=</span><span class="p">((</span><span class="mi">14</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">8</span><span class="p">)),</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"stair"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"stairs"</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">geometry</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="n">geometry</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">)</span>
 <span class="n">exit_area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">15.5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
 <span class="n">exit_target</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">exit_area</span><span class="p">,</span> <span class="n">ground</span><span class="p">)]))</span>
@@ -486,7 +486,7 @@ densities differ, with 0.5 agents/m² downstairs and 1.0 agents/m² upstairs.</p
 </div>
 </div>
 <p>The 3D overview shows the agents’ starting positions colored by placement area.
-The stair is shaded dark gray, and the ground-floor exit is outlined in red.</p>
+The stairs are shaded gray, and the ground-floor exit is outlined in red.</p>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -494,37 +494,12 @@ The stair is shaded dark gray, and the ground-floor exit is outlined in red.</p>
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mpl_toolkits.mplot3d.art3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">Line3DCollection</span><span class="p">,</span> <span class="n">Poly3DCollection</span>
 
-<span class="n">vertices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">vertices</span><span class="p">())</span>
-<span class="n">triangles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">triangles</span><span class="p">())</span>
-<span class="n">region_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">region_id_per_face</span><span class="p">())</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">subplot_kw</span><span class="o">=</span><span class="p">{</span><span class="s2">"projection"</span><span class="p">:</span> <span class="s2">"3d"</span><span class="p">})</span>
-<span class="n">fig</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">right</span><span class="o">=</span><span class="mf">0.82</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.notebook_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_surface</span>
 
-<span class="k">for</span> <span class="n">region</span> <span class="ow">in</span> <span class="n">geometry</span><span class="o">.</span><span class="n">regions</span><span class="p">():</span>
-    <span class="n">faces</span> <span class="o">=</span> <span class="n">triangles</span><span class="p">[</span><span class="n">region_ids</span> <span class="o">==</span> <span class="n">region</span><span class="o">.</span><span class="n">id</span><span class="p">]</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">add_collection3d</span><span class="p">(</span>
-        <span class="n">Poly3DCollection</span><span class="p">(</span>
-            <span class="n">vertices</span><span class="p">[</span><span class="n">faces</span><span class="p">],</span>
-            <span class="n">facecolors</span><span class="o">=</span><span class="s2">"0.45"</span> <span class="k">if</span> <span class="n">region</span> <span class="o">==</span> <span class="n">stair</span> <span class="k">else</span> <span class="s2">"0.85"</span><span class="p">,</span>
-            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.65</span> <span class="k">if</span> <span class="n">region</span> <span class="o">==</span> <span class="n">stair</span> <span class="k">else</span> <span class="mf">0.18</span><span class="p">,</span>
-            <span class="n">edgecolors</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span>
-        <span class="p">)</span>
-    <span class="p">)</span>
-    <span class="c1"># Edges shared by two faces are internal to the region.</span>
-    <span class="n">edges</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span>
-        <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">edge</span><span class="p">))</span>
-        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">faces</span>
-        <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">),</span> <span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="p">))</span>
-    <span class="p">)</span>
-    <span class="n">outline</span> <span class="o">=</span> <span class="p">[</span><span class="n">vertices</span><span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">edge</span><span class="p">)]</span> <span class="k">for</span> <span class="n">edge</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">edges</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">count</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">add_collection3d</span><span class="p">(</span><span class="n">Line3DCollection</span><span class="p">(</span><span class="n">outline</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s2">"0.35"</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">0.8</span><span class="p">))</span>
-
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plot_surface</span><span class="p">(</span><span class="n">geometry</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">region</span><span class="p">,</span> <span class="n">agents</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">[</span>
     <span class="p">(</span><span class="n">ground</span><span class="p">,</span> <span class="n">ground_agents</span><span class="p">,</span> <span class="s2">"C0"</span><span class="p">),</span>
     <span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">upper_agents</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">),</span>
@@ -535,20 +510,6 @@ The stair is shaded dark gray, and the ground-floor exit is outlined in red.</p>
 
 <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">exit_area</span><span class="o">.</span><span class="n">exterior</span><span class="o">.</span><span class="n">xy</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C1"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Exit"</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
-    <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span>
-    <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
-    <span class="n">zlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">),</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"x (m)"</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"y (m)"</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_box_aspect</span><span class="p">((</span><span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">view_init</span><span class="p">(</span><span class="n">elev</span><span class="o">=</span><span class="mi">27</span><span class="p">,</span> <span class="n">azim</span><span class="o">=-</span><span class="mi">63</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">xaxis</span><span class="p">,</span> <span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="p">,</span> <span class="n">ax</span><span class="o">.</span><span class="n">zaxis</span><span class="p">):</span>
-    <span class="n">axis</span><span class="o">.</span><span class="n">pane</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<span class="c1"># A figure label stays visible when the notebook crops the 3D plot.</span>
-<span class="n">fig</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.84</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">,</span> <span class="s2">"z (m)"</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
@@ -556,7 +517,7 @@ The stair is shaded dark gray, and the ground-floor exit is outlined in red.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/64f41441d2bbc67fc4678e2dbbf4f5f90a1aefedde0fc04bc0a6d4f022320623.png" src="../_images/64f41441d2bbc67fc4678e2dbbf4f5f90a1aefedde0fc04bc0a6d4f022320623.png" />
+<img alt="../_images/91fd324e72208b7c838ec3fdcec84f04c6452e9dce44f1d06ee41c9bc6b320c5.png" src="../_images/91fd324e72208b7c838ec3fdcec84f04c6452e9dce44f1d06ee41c9bc6b320c5.png" />
 </div>
 </div>
 <p>See <a class="reference internal" href="geometry/connecting_regions.html"><span class="doc">Connecting regions</span></a> and the recipe <a class="reference internal" href="../cookbook/geometry.html#join-two-floors-with-a-stair"><span class="std std-ref">Join two floors with a stair</span></a>
@@ -620,9 +581,9 @@ intervals.</p>
         <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">exit_area</span><span class="o">.</span><span class="n">exterior</span><span class="o">.</span><span class="n">xy</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C1"</span><span class="p">)</span>
     <span class="n">xy</span> <span class="o">=</span> <span class="p">[</span><span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">agents_by_profile</span><span class="p">[</span><span class="n">profile</span><span class="p">]]</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">xy</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">profile</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="n">profile</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">aspect</span><span class="o">=</span><span class="s2">"equal"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"x (m)"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">region</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">title</span><span class="p">()</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s2"> m)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">aspect</span><span class="o">=</span><span class="s2">"equal"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"x / m"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">region</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">title</span><span class="p">()</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s2"> m)"</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y (m)"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y / m"</span><span class="p">)</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
@@ -639,7 +600,7 @@ intervals.</p>
 <span class="p">)</span>
 <span class="k">for</span> <span class="n">profile</span><span class="p">,</span> <span class="n">speeds</span> <span class="ow">in</span> <span class="n">speed_samples</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">speeds</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">profile</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">profile</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Desired speed (m/s)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Number of agents"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Desired speed / (m/s)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Number of agents"</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">set_major_locator</span><span class="p">(</span><span class="n">MaxNLocator</span><span class="p">(</span><span class="n">integer</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -648,8 +609,8 @@ intervals.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/0a55dfdc713bd207ac76d3bf9e142261f8538c972e8ad7e02561fc70d38f7e77.png" src="../_images/0a55dfdc713bd207ac76d3bf9e142261f8538c972e8ad7e02561fc70d38f7e77.png" />
-<img alt="../_images/d1912398caf46e61483170551409732d90738362ff2e3fabe173fdf802593a09.png" src="../_images/d1912398caf46e61483170551409732d90738362ff2e3fabe173fdf802593a09.png" />
+<img alt="../_images/31fa2cdcf0e8c25be2dba7957d4c2e11784dd5bcbdca206bf04a2a00afc28d68.png" src="../_images/31fa2cdcf0e8c25be2dba7957d4c2e11784dd5bcbdca206bf04a2a00afc28d68.png" />
+<img alt="../_images/f1637506b002518af20cdac47564bc46bad60ac166543a43f511f585eafec6e1.png" src="../_images/f1637506b002518af20cdac47564bc46bad60ac166543a43f511f585eafec6e1.png" />
 </div>
 </div>
 </section>
