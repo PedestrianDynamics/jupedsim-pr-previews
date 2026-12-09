@@ -13,8 +13,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
     <link rel="stylesheet" type="text/css" href="../_static/content.css?v=f72f0f1e" />
-    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=63a47efa" />
-    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=883a7469" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=33aa4c3e" />
+    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=11098594" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
     <script src="../_static/documentation_options.js?v=7f41d439"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
@@ -90,30 +90,15 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/agents.html">Agents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../user_guide/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/routing/index.html">Routing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/targets_and_routes.html">Targets and transitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/route_branching.html">Strategies for route branching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/change_target.html">Change an agent’s target during a simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/pathfinding.html">Control pathfinding</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/observe_and_react.html">Observe and react during a simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/output.html">Output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/index.html">Cookbook</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../cookbook/basics.html">Basics</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../cookbook/geometry.html">Geometry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../cookbook/agents.html">Agents</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../cookbook/routing.html">Routing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../cookbook/models.html">Movement models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../cookbook/output.html">Output</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/index.html">Examples</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../notebooks/corner.html">Movement around Corners</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../notebooks/single-file.html">Simulating Single-File Movement</a></li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
 </ul>
@@ -126,10 +111,33 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/output.html">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html">Movement around Corners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/motivation.html">Modelling Motivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/single-file.html">Simulating Single-File Movement</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
 </ul>
 </li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../citation/citation.html">Cite JuPedSim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer</a></li>
 </ul>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
+    <title>Routing &#8212; JuPedSim  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/content.css?v=f72f0f1e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=33aa4c3e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/components.css?v=11098594" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments-dark.css?v=37dd6961" />
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/routing/index.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Targets and transitions" href="targets_and_routes.html" />
+    <link rel="prev" title="Agents" href="../agents.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1792/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1792/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<ul class="site-bar-links">
+<li><a href="https://github.com/PedestrianDynamics/jupedsim" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a></li>
+<li><a href="https://doi.org/10.5281/zenodo.1293771" aria-label="Zenodo (all versions, DOI)" title="Zenodo (all versions, DOI)"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.5 3v1.6h4.6L4.3 10.6V12h7.2v-1.6H6.8l4.7-5V4Z"/></svg></a></li>
+</ul>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1792/docs/versions.json" data-match="v2.0.0" data-page="user_guide/routing/index.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../simulation.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/index.html">Geometry</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/regions.html">Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/connecting_regions.html">Connecting regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/locations.html">Locations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/from_files.html">Floor plans from files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../agents.html">Agents</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Routing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="targets_and_routes.html">Targets and transitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="route_branching.html">Strategies for route branching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="change_target.html">Change an agent’s target during a simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pathfinding.html">Control pathfinding</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../observe_and_react.html">Observe and react during a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../output.html">Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/output.html">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/index.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html">Movement around Corners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/motivation.html">Modelling Motivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/single-file.html">Simulating Single-File Movement</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../citation/citation.html">Cite JuPedSim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../disclaimer.html">Disclaimer</a></li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Routing">
+<header class="report-header">
+<p class="report-kicker">Docs</p>
+<h1 class="report-title">Routing</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
+<section class="tex2jax_ignore mathjax_ignore" id="routing">
+<h1>Routing<a class="headerlink" href="#routing" title="Link to this heading">#</a></h1>
+<p>Routing answers two questions for each agent. Where should it go next, and
+how should it get there? The agent’s <strong>route</strong> defines how its next target is
+chosen. <strong>Wayfinding</strong> guides it from its current position to that target.</p>
+<section id="route-planning">
+<h2>Route planning<a class="headerlink" href="#route-planning" title="Link to this heading">#</a></h2>
+<p>A route is a directed network of <strong>targets</strong> connected by <strong>transitions</strong>.
+A route target is a destination consisting of one or more areas. An agent
+reaches it by entering any one of those areas. JuPedSim defines two kinds
+of route target:</p>
+<ul class="simple">
+<li><p>A <strong>waypoint</strong> marks a place to visit. Its outgoing transition chooses the
+next target. If there is no outgoing transition, the route ends at the
+waypoint and the agent stays in the simulation.</p></li>
+<li><p>An <strong>exit</strong> marks a place to leave the simulation. An agent that reaches
+an exit is removed at the start of the next simulation iteration.</p></li>
+</ul>
+<p>If you want to branch the graph at a waypoint,
+JuPedSim offers two strategies for distributing agents among the next targets.
+Round-robin uses weights to split choices in a given proportion, while
+least-targeted chooses the target with the fewest agents currently heading
+toward it.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">waypoint_color</span> <span class="o">=</span> <span class="s2">"C0"</span>
+<span class="n">exit_color</span> <span class="o">=</span> <span class="s2">"C1"</span>
+<span class="n">edge_styles</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Fixed"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"0.45"</span><span class="p">,</span> <span class="s2">"linestyle"</span><span class="p">:</span> <span class="s2">"-"</span><span class="p">},</span>
+    <span class="s2">"Round-robin"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"C2"</span><span class="p">,</span> <span class="s2">"linestyle"</span><span class="p">:</span> <span class="s2">"-"</span><span class="p">},</span>
+    <span class="s2">"Least-targeted"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"C3"</span><span class="p">,</span> <span class="s2">"linestyle"</span><span class="p">:</span> <span class="s2">"--"</span><span class="p">},</span>
+<span class="p">}</span>
+<span class="n">assigned_first_target</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"0.35"</span><span class="p">,</span> <span class="s2">"linestyle"</span><span class="p">:</span> <span class="s2">":"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_arrow</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">style</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">start_padding</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">end_padding</span><span class="o">=</span><span class="mi">11</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+        <span class="s2">""</span><span class="p">,</span>
+        <span class="n">target</span><span class="p">,</span>
+        <span class="n">source</span><span class="p">,</span>
+        <span class="n">arrowprops</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"arrowstyle"</span><span class="p">:</span> <span class="s2">"-|&gt;"</span><span class="p">,</span>
+            <span class="s2">"shrinkA"</span><span class="p">:</span> <span class="n">start_padding</span><span class="p">,</span>
+            <span class="s2">"shrinkB"</span><span class="p">:</span> <span class="n">end_padding</span><span class="p">,</span>
+            <span class="s2">"lw"</span><span class="p">:</span> <span class="mf">1.4</span><span class="p">,</span>
+            <span class="s2">"mutation_scale"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">style</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_agent</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">location</span><span class="p">,</span> <span class="n">label</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">location</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.15"</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">1.6</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+        <span class="n">label</span><span class="p">,</span> <span class="n">location</span><span class="p">,</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">11</span><span class="p">),</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span>
+        <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"top"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">branches</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+<span class="n">branches</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+<span class="n">branches</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+<span class="n">branches</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">7.7</span><span class="p">)</span>
+<span class="n">branches</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.45</span><span class="p">,</span> <span class="mf">3.05</span><span class="p">)</span>
+<span class="n">agent_a</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.50</span><span class="p">,</span> <span class="mf">1.65</span><span class="p">)</span>
+<span class="n">agent_b</span> <span class="o">=</span> <span class="p">(</span><span class="mf">2.90</span><span class="p">,</span> <span class="mf">0.18</span><span class="p">)</span>
+<span class="n">first</span> <span class="o">=</span> <span class="p">(</span><span class="mf">2.05</span><span class="p">,</span> <span class="mf">1.65</span><span class="p">)</span>
+<span class="n">upper</span> <span class="o">=</span> <span class="p">(</span><span class="mf">3.85</span><span class="p">,</span> <span class="mf">2.45</span><span class="p">)</span>
+<span class="n">lower</span> <span class="o">=</span> <span class="p">(</span><span class="mf">3.85</span><span class="p">,</span> <span class="mf">1.07</span><span class="p">)</span>
+<span class="n">exits</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">5.95</span><span class="p">,</span> <span class="mf">2.70</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.95</span><span class="p">,</span> <span class="mf">1.60</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.95</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">)]</span>
+
+<span class="n">draw_agent</span><span class="p">(</span><span class="n">branches</span><span class="p">,</span> <span class="n">agent_a</span><span class="p">,</span> <span class="s2">"Agent A"</span><span class="p">)</span>
+<span class="n">draw_agent</span><span class="p">(</span><span class="n">branches</span><span class="p">,</span> <span class="n">agent_b</span><span class="p">,</span> <span class="s2">"Agent B"</span><span class="p">)</span>
+<span class="n">draw_arrow</span><span class="p">(</span><span class="n">branches</span><span class="p">,</span> <span class="n">agent_a</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">assigned_first_target</span><span class="p">,</span> <span class="n">start_padding</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">draw_arrow</span><span class="p">(</span><span class="n">branches</span><span class="p">,</span> <span class="n">agent_b</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">assigned_first_target</span><span class="p">,</span> <span class="n">start_padding</span><span class="o">=</span><span class="mi">17</span><span class="p">)</span>
+<span class="n">branches</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">upper</span><span class="p">,</span> <span class="n">lower</span><span class="p">),</span> <span class="n">s</span><span class="o">=</span><span class="mi">220</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">waypoint_color</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">branches</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">exits</span><span class="p">),</span> <span class="n">s</span><span class="o">=</span><span class="mi">220</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">exit_color</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">target</span><span class="p">,</span> <span class="n">weight</span> <span class="ow">in</span> <span class="p">[(</span><span class="n">upper</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">lower</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]:</span>
+    <span class="n">draw_arrow</span><span class="p">(</span><span class="n">branches</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">edge_styles</span><span class="p">[</span><span class="s2">"Round-robin"</span><span class="p">])</span>
+    <span class="n">midpoint</span> <span class="o">=</span> <span class="p">((</span><span class="n">first</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">target</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">target</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">branches</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+        <span class="nb">str</span><span class="p">(</span><span class="n">weight</span><span class="p">),</span> <span class="n">midpoint</span><span class="p">,</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="s2">"C2"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="n">draw_arrow</span><span class="p">(</span><span class="n">branches</span><span class="p">,</span> <span class="n">upper</span><span class="p">,</span> <span class="n">exits</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edge_styles</span><span class="p">[</span><span class="s2">"Fixed"</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">exits</span><span class="p">:</span>
+    <span class="n">draw_arrow</span><span class="p">(</span><span class="n">branches</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">edge_styles</span><span class="p">[</span><span class="s2">"Least-targeted"</span><span class="p">])</span>
+
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">style</span> <span class="ow">in</span> <span class="n">edge_styles</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">branches</span><span class="o">.</span><span class="n">plot</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="o">**</span><span class="n">style</span><span class="p">)</span>
+<span class="n">branches</span><span class="o">.</span><span class="n">plot</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Assigned first target"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="o">**</span><span class="n">assigned_first_target</span><span class="p">)</span>
+<span class="n">branches</span><span class="o">.</span><span class="n">scatter</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">s</span><span class="o">=</span><span class="mi">55</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">waypoint_color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Waypoint"</span><span class="p">)</span>
+<span class="n">branches</span><span class="o">.</span><span class="n">scatter</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">s</span><span class="o">=</span><span class="mi">55</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">exit_color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Exit"</span><span class="p">)</span>
+<span class="n">branches</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">0.825</span><span class="p">,</span> <span class="mf">0.98</span><span class="p">))</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<figure class="align-default" id="id1">
+<img alt="Agents A and B head to different first waypoints. The route uses fixed, round-robin and least-targeted transitions and has three separate exits." src="../../_images/b2b1be9bd22a97480f6aa090938f2b2f22a7e81cc24978467a44d3751509030c.png" />
+<figcaption>
+<p><span class="caption-text">Example route graph with fixed, round-robin, and least-targeted transitions.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+</div>
+<p>Several agents can share a route and enter it at different targets. In the
+example above, Agents A and B start at different positions.
+Agent A heads to the leftmost waypoint, where the round-robin transition
+sends twice as many agents toward the lower waypoint as toward the upper
+one. Agent B heads straight to the lower waypoint. The upper waypoint
+has a fixed transition to one exit, and the lower waypoint’s
+least-targeted transition chooses among three exits.</p>
+<p>You can define a target with one or more areas. If a target has several
+areas, wayfinding guides each agent toward the area with the lowest
+estimated travel time. In the following plot, reaching either light blue
+area counts as reaching the same waypoint, and the same transition leads
+onward. Reaching any of the three red areas counts as reaching the exit.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_rgb</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Polygon</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_target_group</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">boundary</span><span class="p">,</span> <span class="n">areas</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">target_type</span><span class="p">,</span> <span class="n">label_at</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+        <span class="n">Polygon</span><span class="p">(</span>
+            <span class="n">boundary</span><span class="p">,</span>
+            <span class="n">fill</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+            <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+            <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">area_color</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="mf">0.6</span> <span class="o">*</span> <span class="n">channel</span> <span class="o">+</span> <span class="mf">0.4</span> <span class="k">for</span> <span class="n">channel</span> <span class="ow">in</span> <span class="n">to_rgb</span><span class="p">(</span><span class="n">color</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">areas</span><span class="p">),</span> <span class="n">s</span><span class="o">=</span><span class="mi">220</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">area_color</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">target_type</span><span class="si">}</span><span class="s2"> area"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"One </span><span class="si">{</span><span class="n">target_type</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2"> target"</span><span class="p">,</span>
+        <span class="n">label_at</span><span class="p">,</span>
+        <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">8</span><span class="p">),</span>
+        <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span>
+        <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+        <span class="n">va</span><span class="o">=</span><span class="s2">"top"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">grouped</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+<span class="n">grouped</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+<span class="n">grouped</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+<span class="n">grouped</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">8.65</span><span class="p">)</span>
+<span class="n">grouped</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">3.30</span><span class="p">)</span>
+<span class="n">grouped</span><span class="o">.</span><span class="n">plot</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Fixed"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="o">**</span><span class="n">edge_styles</span><span class="p">[</span><span class="s2">"Fixed"</span><span class="p">])</span>
+<span class="n">grouped</span><span class="o">.</span><span class="n">plot</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Assigned first target"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="o">**</span><span class="n">assigned_first_target</span><span class="p">)</span>
+<span class="n">agent_a</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.50</span><span class="p">,</span> <span class="mf">2.55</span><span class="p">)</span>
+<span class="n">agent_b</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.68</span><span class="p">)</span>
+<span class="n">first</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.65</span><span class="p">,</span> <span class="mf">2.55</span><span class="p">)</span>
+<span class="n">last</span> <span class="o">=</span> <span class="p">(</span><span class="mf">4.70</span><span class="p">,</span> <span class="mf">1.65</span><span class="p">)</span>
+<span class="n">draw_agent</span><span class="p">(</span><span class="n">grouped</span><span class="p">,</span> <span class="n">agent_a</span><span class="p">,</span> <span class="s2">"Agent A"</span><span class="p">)</span>
+<span class="n">draw_agent</span><span class="p">(</span><span class="n">grouped</span><span class="p">,</span> <span class="n">agent_b</span><span class="p">,</span> <span class="s2">"Agent B"</span><span class="p">)</span>
+<span class="n">grouped</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+    <span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">last</span><span class="p">),</span> <span class="n">s</span><span class="o">=</span><span class="mi">220</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">waypoint_color</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s2">"Single-area waypoint"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">draw_target_group</span><span class="p">(</span>
+    <span class="n">grouped</span><span class="p">,</span>
+    <span class="p">[(</span><span class="mf">2.75</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">),</span> <span class="p">(</span><span class="mf">3.55</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">),</span> <span class="p">(</span><span class="mf">3.55</span><span class="p">,</span> <span class="mf">2.85</span><span class="p">),</span> <span class="p">(</span><span class="mf">2.75</span><span class="p">,</span> <span class="mf">2.85</span><span class="p">)],</span>
+    <span class="p">[(</span><span class="mf">3.15</span><span class="p">,</span> <span class="mf">0.80</span><span class="p">),</span> <span class="p">(</span><span class="mf">3.15</span><span class="p">,</span> <span class="mf">2.45</span><span class="p">)],</span>
+    <span class="n">waypoint_color</span><span class="p">,</span>
+    <span class="s2">"Waypoint"</span><span class="p">,</span>
+    <span class="n">label_at</span><span class="o">=</span><span class="p">(</span><span class="mf">3.15</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">draw_target_group</span><span class="p">(</span>
+    <span class="n">grouped</span><span class="p">,</span>
+    <span class="p">[(</span><span class="mf">6.05</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">),</span> <span class="p">(</span><span class="mf">6.95</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">),</span> <span class="p">(</span><span class="mf">6.95</span><span class="p">,</span> <span class="mf">3.05</span><span class="p">),</span> <span class="p">(</span><span class="mf">6.05</span><span class="p">,</span> <span class="mf">3.05</span><span class="p">)],</span>
+    <span class="p">[(</span><span class="mf">6.50</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">),</span> <span class="p">(</span><span class="mf">6.50</span><span class="p">,</span> <span class="mf">1.65</span><span class="p">),</span> <span class="p">(</span><span class="mf">6.50</span><span class="p">,</span> <span class="mf">2.70</span><span class="p">)],</span>
+    <span class="n">exit_color</span><span class="p">,</span>
+    <span class="s2">"Exit"</span><span class="p">,</span>
+    <span class="n">label_at</span><span class="o">=</span><span class="p">(</span><span class="mf">6.50</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">draw_arrow</span><span class="p">(</span><span class="n">grouped</span><span class="p">,</span> <span class="n">agent_a</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">assigned_first_target</span><span class="p">,</span> <span class="n">start_padding</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">draw_arrow</span><span class="p">(</span><span class="n">grouped</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="p">(</span><span class="mf">2.75</span><span class="p">,</span> <span class="mf">1.76</span><span class="p">),</span> <span class="n">edge_styles</span><span class="p">[</span><span class="s2">"Fixed"</span><span class="p">],</span> <span class="n">end_padding</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">draw_arrow</span><span class="p">(</span>
+    <span class="n">grouped</span><span class="p">,</span> <span class="n">agent_b</span><span class="p">,</span> <span class="p">(</span><span class="mf">2.75</span><span class="p">,</span> <span class="mf">1.49</span><span class="p">),</span> <span class="n">assigned_first_target</span><span class="p">,</span>
+    <span class="n">start_padding</span><span class="o">=</span><span class="mi">17</span><span class="p">,</span> <span class="n">end_padding</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">draw_arrow</span><span class="p">(</span>
+    <span class="n">grouped</span><span class="p">,</span> <span class="p">(</span><span class="mf">3.55</span><span class="p">,</span> <span class="mf">1.65</span><span class="p">),</span> <span class="n">last</span><span class="p">,</span> <span class="n">edge_styles</span><span class="p">[</span><span class="s2">"Fixed"</span><span class="p">],</span> <span class="n">start_padding</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">draw_arrow</span><span class="p">(</span><span class="n">grouped</span><span class="p">,</span> <span class="n">last</span><span class="p">,</span> <span class="p">(</span><span class="mf">6.05</span><span class="p">,</span> <span class="mf">1.65</span><span class="p">),</span> <span class="n">edge_styles</span><span class="p">[</span><span class="s2">"Fixed"</span><span class="p">],</span> <span class="n">end_padding</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">grouped</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">0.825</span><span class="p">,</span> <span class="mf">0.98</span><span class="p">),</span> <span class="n">markerscale</span><span class="o">=</span><span class="mf">0.65</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<figure class="align-default" id="id2">
+<img alt="Two arrows converge on a tall blue waypoint box. The route continues through a single-area waypoint to a red rectangular box with three exit areas in a vertical line." src="../../_images/bfb31ec1f5ae2ec83acc61379885934bb2c1fe9a849b6ff5fb02cb38a9c107ce.png" />
+<figcaption>
+<p><span class="caption-text">Example route graph with multi-area waypoint and exit targets.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+</div>
+<p>Both single-area and multi-area targets can be part of a route. Agent A first
+visits a single-area waypoint, while Agent B heads straight to the
+two-area waypoint. From there, both agents follow the same transitions
+through another single-area waypoint to the three-area exit.</p>
+</section>
+<section id="wayfinding-to-the-next-target">
+<h2>Wayfinding to the next target<a class="headerlink" href="#wayfinding-to-the-next-target" title="Link to this heading">#</a></h2>
+<p>For an agent following a route, JuPedSim uses a <strong>floor field</strong> for the
+current target. Think of estimated travel time spreading outward from the
+target, where it is zero. It increases as it spreads through the walkable
+area, around obstacles and across connections such as stairs. The
+calculation uses a <strong>speed field</strong>, so it takes longer to spread through
+areas where the assumed walking speed is lower.</p>
+<p>At each step, the floor field points the agent toward lower travel times.
+In the room below, the pedestrian starts to the left of the obstacle.
+The red line shows the path it takes to the exit. If the target has several
+areas, travel times spread from all of them. The resulting field leads the
+agent toward the area it can reach soonest at the assumed speeds. The
+movement model uses the routing direction along with nearby walls and
+agents to determine how the agent moves.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.patheffects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">path_effects</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
+
+<span class="n">obstacle</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="n">walkable_area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">obstacle</span><span class="p">)</span>
+<span class="n">exit_area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+<span class="n">room</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span><span class="n">polygon</span><span class="o">=</span><span class="n">walkable_area</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="p">)</span> <span class="k">as</span> <span class="n">simulation</span><span class="p">:</span>
+    <span class="n">exit_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">exit_area</span><span class="p">,</span> <span class="n">room</span><span class="p">)]))</span>
+    <span class="n">route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">([</span><span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">exit_</span><span class="p">)])</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">room</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">)</span>
+    <span class="n">pedestrian</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">route</span><span class="o">=</span><span class="n">route</span><span class="p">)</span>
+    <span class="n">field</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">travel_times</span><span class="p">(</span><span class="n">exit_</span><span class="p">)[</span><span class="n">room</span><span class="p">]</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">default_speed_fields</span><span class="p">()[</span><span class="n">room</span><span class="p">]</span><span class="o">.</span><span class="n">cell_centers</span>
+    <span class="n">positions</span> <span class="o">=</span> <span class="p">[</span><span class="n">start</span><span class="o">.</span><span class="n">xy</span><span class="p">]</span>
+    <span class="k">while</span> <span class="n">simulation</span><span class="o">.</span><span class="n">elapsed_time</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">30</span><span class="p">:</span>
+        <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+        <span class="n">reached</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">reached_targets</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">reached</span><span class="p">:</span>
+            <span class="n">positions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">reached</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">)</span>
+            <span class="k">break</span>
+        <span class="n">positions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pedestrian</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"The pedestrian did not reach the exit within 30 s."</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_invalid</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">values</span><span class="p">),</span> <span class="n">origin</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">field</span><span class="o">.</span><span class="n">extent</span>
+<span class="p">)</span>
+<span class="n">sample</span> <span class="o">=</span> <span class="p">(</span><span class="nb">slice</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="n">field</span><span class="o">.</span><span class="n">directions</span><span class="p">[</span><span class="n">sample</span><span class="p">]</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">quiver</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">sample</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">sample</span><span class="p">],</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.85</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">walkable_area</span><span class="o">.</span><span class="n">exterior</span><span class="o">.</span><span class="n">xy</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.35"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">obstacle</span><span class="o">.</span><span class="n">exterior</span><span class="o">.</span><span class="n">xy</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.35"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">exit_area</span><span class="o">.</span><span class="n">exterior</span><span class="o">.</span><span class="n">xy</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">14.8</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"exit"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">positions</span><span class="p">),</span>
+    <span class="n">color</span><span class="o">=</span><span class="s2">"C1"</span><span class="p">,</span>
+    <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">path_effects</span><span class="o">=</span><span class="p">[</span><span class="n">path_effects</span><span class="o">.</span><span class="n">withStroke</span><span class="p">(</span><span class="n">linewidth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">foreground</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)],</span>
+    <span class="n">label</span><span class="o">=</span><span class="s2">"Pedestrian path"</span><span class="p">,</span>
+    <span class="n">zorder</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">positions</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+    <span class="n">color</span><span class="o">=</span><span class="s2">"C1"</span><span class="p">,</span>
+    <span class="n">edgecolors</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
+    <span class="n">linewidths</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+    <span class="n">s</span><span class="o">=</span><span class="mi">55</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s2">"Starting position"</span><span class="p">,</span>
+    <span class="n">zorder</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"x (m)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"y (m)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Estimated travel time (s)"</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.8</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<img alt="A red line shows a pedestrian's simulated path from the left side of the room, around the central obstacle, to the exit on the right. The background shows estimated travel times and white direction arrows." src="../../_images/926736b807e1f9f272dd5f6b22574dd99c52ac8f033c272249dbe8ecb697ddf9.png" />
+</div>
+</div>
+<p>With <strong>direct steering</strong>, you give an agent a specific location on the
+walkable surface. JuPedSim guides the agent along a shortest path to
+that location.</p>
+<p>A simulation can have agents following routes with floor fields and agents
+using direct steering at the same time. Each agent uses one mode at a time
+and can switch between iterations.</p>
+</section>
+<section id="pages-in-this-section">
+<h2>Pages in this section<a class="headerlink" href="#pages-in-this-section" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Page</p></th>
+<th class="head"><p>What it covers</p></th>
+<th class="head"><p>Read it if</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="targets_and_routes.html"><span class="doc">Targets and transitions</span></a></p></td>
+<td><p>Exits, waypoints, fixed transitions and starting targets</p></td>
+<td><p>you want to send agents to one or more destinations</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="route_branching.html"><span class="doc">Strategies for route branching</span></a></p></td>
+<td><p>Round-robin and least-targeted transitions</p></td>
+<td><p>you want to send agents from the same waypoint to different targets</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="change_target.html"><span class="doc">Change an agent’s target during a simulation</span></a></p></td>
+<td><p>Switching routes, choosing a new target and direct steering</p></td>
+<td><p>you need to redirect agents during the run</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="pathfinding.html"><span class="doc">Control pathfinding</span></a></p></td>
+<td><p>Travel times, floor field options and speed fields</p></td>
+<td><p>you want to inspect or influence the path to a target</p></td>
+</tr>
+</tbody>
+</table>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-09</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../agents.html" rel="prev"><small>Previous</small>Agents</a><a class="book-pagenav-next" href="targets_and_routes.html" rel="next"><small>Next</small>Targets and transitions</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">Routing</a><ul>
+<li><a class="reference internal" href="#route-planning">Route planning</a></li>
+<li><a class="reference internal" href="#wayfinding-to-the-next-target">Wayfinding to the next target</a></li>
+<li><a class="reference internal" href="#pages-in-this-section">Pages in this section</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1792/#cite-jupedsim">Cite</a></li><li><a href="/pull-requests/1792/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1792/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>
