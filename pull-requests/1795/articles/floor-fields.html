@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link href="../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
-    <title>Floor fields in JuPedSim 2.0 &#8212; JuPedSim  documentation</title>
+    <title>Floor fields in JuPedSim &#8212; JuPedSim  documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -75,44 +75,40 @@
 </nav>
 </aside>
 <div class="book-page">
-<article class="report" data-pagefind-filter="section:Article" data-pagefind-meta="title:Floor fields in JuPedSim 2.0">
+<article class="report" data-pagefind-filter="section:Article" data-pagefind-meta="title:Floor fields in JuPedSim">
 <header class="report-header">
 <p class="report-kicker">Article</p>
-<h1 class="report-title">Floor fields in JuPedSim 2.0</h1>
+<h1 class="report-title">Floor fields in JuPedSim</h1>
 <p class="report-subtitle">How floor fields guide agents towards waypoints and exits, and how speed fields can redirect them around congestion.</p>
-<p class="report-meta"><span class="meta-item">JuPedSim team</span><span class="meta-item"><time datetime="2026-11-10" data-pagefind-meta="date[datetime]">2026-11-10</time></span><span class="meta-item">1825 words</span><span class="meta-item">9 min read</span>
+<p class="report-meta"><span class="meta-item">JuPedSim team</span><span class="meta-item"><time datetime="2026-11-10" data-pagefind-meta="date[datetime]">2026-11-10</time></span><span class="meta-item">1837 words</span><span class="meta-item">9 min read</span>
 </p>
 </header>
 <div class="report-body" data-pagefind-body>
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
-<section class="tex2jax_ignore mathjax_ignore" id="floor-fields-in-jupedsim-2-0">
-<h1>Floor fields in JuPedSim 2.0<a class="headerlink" href="#floor-fields-in-jupedsim-2-0" title="Link to this heading">#</a></h1>
-<p>In JuPedSim 2.0, agents use floor fields to reach their targets. A floor field assigns an estimated travel time to each grid cell, based on a prescribed speed field. Agents follow decreasing travel times towards their destination, around obstacles and through connected regions and stairs. Their actual movement is determined by the operational model.</p>
+<section class="tex2jax_ignore mathjax_ignore" id="floor-fields-in-jupedsim">
+<h1>Floor fields in JuPedSim<a class="headerlink" href="#floor-fields-in-jupedsim" title="Link to this heading">#</a></h1>
+<p>In JuPedSim, agents use floor fields to reach their targets. A floor field assigns an estimated travel time to each grid cell, based on a prescribed speed field. Agents follow decreasing travel times towards their destination, around obstacles and through connected regions and stairs. Their actual movement, however, is determined by the operational model.</p>
 <p>In this article, we will cover how to look at the fields, and how to change them, for example to reroute agents
 around congestion. It ends with what we chose not to do (yet) and what comes next.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Floor fields need JuPedSim 2.0 or later.</p>
 </div>
-<section id="what-a-floor-field-is">
-<h2>What a floor field is<a class="headerlink" href="#what-a-floor-field-is" title="Link to this heading">#</a></h2>
-<p>A destination is the area of a waypoint or an exit; in the API it is the target
-<code class="docutils literal notranslate"><span class="pre">add_target</span></code> returned. For every destination, JuPedSim covers each region of
+<section id="what-is-a-floor-field">
+<h2>What is a floor field?<a class="headerlink" href="#what-is-a-floor-field" title="Link to this heading">#</a></h2>
+<p>A destination is the area of a waypoint or an exit; in the API it is the returned target from
+<code class="docutils literal notranslate"><span class="pre">add_target</span></code>. For every destination, JuPedSim covers each region of
 your walkable surface with a grid of square cells and computes, for every cell, the
 travel time to the destination. The computation follows a wave that starts in the
 destination’s area and spreads out at the local walking speed: around obstacles, through
 the openings between regions, and across stairs that connect floors. Mathematically
-it solves the eikonal equation with the fast sweeping method.</p>
+it solves the Eikonal equation with the fast sweeping method.</p>
 <p>Two consequences are worth knowing:</p>
 <ul class="simple">
 <li><p><strong>Agents head towards the part of the destination with the lowest estimated travel time.</strong> For a wide exit or a destination comprising several areas, this need not be its centre or the closest point.</p></li>
-<li><p><strong>Routes keep some distance from walls.</strong> Within <code class="docutils literal notranslate"><span class="pre">wall_influence_radius</span></code> of a wall
-the field assumes slower walking, so the quickest route runs a little away from
-walls and does not cut corners tightly. Doors and the openings between regions do
-not count as walls.</p></li>
+<li><p><strong>Routes tend to keep some distance from walls.</strong> Within <code class="docutils literal notranslate"><span class="pre">wall_influence_radius</span></code> of a wall, the floor field is computed using a reduced walking speed. This favours paths that keep some distance from walls and avoid cutting corners tightly. Doors and openings between regions are not treated as walls.</p></li>
 </ul>
-<p>Direct steering is not affected: an agent with a direct steering target
-still walks the shortest path to that single point.</p>
+<p>Direct steering does not use floor fields. Agents follow the shortest path to a specified point rather than the path with the lowest estimated travel time.</p>
 </section>
 <section id="tuning-the-grid">
 <h2>Tuning the grid<a class="headerlink" href="#tuning-the-grid" title="Link to this heading">#</a></h2>
@@ -203,7 +199,7 @@ trajectory, and the loader reads them back in the same form as <code class="docu
 </pre></div>
 </div>
 <p>The travel times are written when the writer is closed, so destinations added during the
-run are included. They are stored as 32-bit floats.</p>
+simulation are included. Travel times are stored as 32-bit floating-point values.</p>
 </section>
 </section>
 <section id="rerouting-around-congestion-speed-fields">
@@ -354,8 +350,8 @@ Please also report behaviour that differs from this description.</p>
 <p class="book-toc-title">On this page</p>
 <nav id="TableOfContents">
 <ul>
-<li><a class="reference internal" href="#">Floor fields in JuPedSim 2.0</a><ul>
-<li><a class="reference internal" href="#what-a-floor-field-is">What a floor field is</a></li>
+<li><a class="reference internal" href="#">Floor fields in JuPedSim</a><ul>
+<li><a class="reference internal" href="#what-is-a-floor-field">What is a floor field?</a></li>
 <li><a class="reference internal" href="#tuning-the-grid">Tuning the grid</a></li>
 <li><a class="reference internal" href="#looking-at-the-fields">Looking at the fields</a><ul>
 <li><a class="reference internal" href="#saving-them-with-the-trajectory">Saving them with the trajectory</a></li>
