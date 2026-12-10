@@ -87,7 +87,11 @@
 <li class="toctree-l3"><a class="reference internal" href="geometry/from_files.html">Floor plans from files</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="agents/index.html">Agents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="agents/adding_agents.html">Adding agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="agents/changing_agents.html">Changing and removing agents</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="routing/index.html">Routing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="routing/targets_and_routes.html">Targets and transitions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="routing/route_branching.html">Strategies for route branching</a></li>
@@ -172,7 +176,7 @@ inside a simulation.</p>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
 <td><p>Pedestrian model: Defining the model behavior</p></td>
-<td><p><a class="reference internal" href="agents.html"><span class="doc">Agents</span></a></p></td>
+<td><p><a class="reference internal" href="agents/index.html"><span class="doc">Agents</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">geometry</span></code></p></td>
 <td><p>Geometry: the area the agents walk on</p></td>
@@ -232,7 +236,7 @@ and its siblings. Without a callback, the messages are dropped.</p>
 <section id="necessary-ingredients-to-run-a-simulation">
 <h2>Necessary ingredients to run a simulation<a class="headerlink" href="#necessary-ingredients-to-run-a-simulation" title="Link to this heading">#</a></h2>
 <p>Besides the simulation object, you need to define targets and routes
-(see <a class="reference internal" href="routing/index.html"><span class="doc">Routing</span></a>) as well as add agents (see <a class="reference internal" href="agents.html"><span class="doc">Agents</span></a>) to
+(see <a class="reference internal" href="routing/index.html"><span class="doc">Routing</span></a>) as well as add agents (see <a class="reference internal" href="agents/index.html"><span class="doc">Agents</span></a>) to
 your simulation.
 The following example adds an exit area at the east border and
 an agent heading towards it. More information can be found in the recipe
@@ -390,7 +394,7 @@ next iteration, not immediately.</p></li>
 <p>Between two iterations, your script can</p>
 <ul class="simple">
 <li><p>add agents, mark agents for removal, change agents’ parameters or send
-them elsewhere; see <a class="reference internal" href="agents.html"><span class="doc">Agents</span></a> and <a class="reference internal" href="routing/index.html"><span class="doc">Routing</span></a>,</p></li>
+them elsewhere; see <a class="reference internal" href="agents/index.html"><span class="doc">Agents</span></a> and <a class="reference internal" href="routing/index.html"><span class="doc">Routing</span></a>,</p></li>
 <li><p><a class="reference internal" href="observe_and_react.html"><span class="doc">Observe and react during a simulation</span></a>: check which agents have reached a target or
 left the simulation in the last iteration, find agents within a certain
 area.</p></li>

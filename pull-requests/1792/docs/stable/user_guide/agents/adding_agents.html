@@ -1,35 +1,35 @@
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../">
+<html lang="en" data-content_root="../../">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link href="../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
-    <title>Agents &#8212; JuPedSim  documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
-    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
-    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
-    <link rel="stylesheet" type="text/css" href="../_static/content.css?v=f72f0f1e" />
-    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=33aa4c3e" />
-    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=11098594" />
-    <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
-    <script src="../_static/documentation_options.js?v=7f41d439"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script defer="defer" src="../_static/theme.js?v=385cc215"></script>
-    <script defer="defer" src="../_static/search.js?v=322617c8"></script>
-    <script defer="defer" src="../_static/switcher.js?v=bc5f7bca"></script>
-    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <link href="../../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
+    <title>Adding agents &#8212; JuPedSim  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/content.css?v=f72f0f1e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=33aa4c3e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/components.css?v=11098594" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments-dark.css?v=37dd6961" />
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/agents.html" />
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Routing" href="routing/index.html" />
-    <link rel="prev" title="Floor plans from files" href="geometry/from_files.html" />
+    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/agents/adding_agents.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Changing and removing agents" href="changing_agents.html" />
+    <link rel="prev" title="Agents" href="index.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
   </head><body>
@@ -41,7 +41,7 @@
 <header class="site-bar">
 <div class="site-bar-inner">
 <label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
-<a class="book-brand" href="/pull-requests/1792/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<a class="book-brand" href="/pull-requests/1792/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
 <nav class="site-nav" aria-label="Site">
 <ul>
 <li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
@@ -52,7 +52,7 @@
 </ul>
 </nav>
 <label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
-<form class="book-search" action="../search.html" method="get" role="search">
+<form class="book-search" action="../../search.html" method="get" role="search">
 <input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1792/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
 <ul class="book-search-results" id="book-search-results" hidden></ul>
 </form>
@@ -74,100 +74,95 @@
 <li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
 </ul>
 </nav>
-<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1792/docs/versions.json" data-match="v2.0.0" data-page="user_guide/agents.html" hidden></select>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1792/docs/versions.json" data-match="v2.0.0" data-page="user_guide/agents/adding_agents.html" hidden></select>
 <nav class="book-tree" aria-label="Documentation">
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../notebooks/getting_started.html">Getting started</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">User guide</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="simulation.html">Simulation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="geometry/index.html">Geometry</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="geometry/regions.html">Regions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="geometry/connecting_regions.html">Connecting regions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="geometry/locations.html">Locations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="geometry/from_files.html">Floor plans from files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../simulation.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/index.html">Geometry</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/regions.html">Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/connecting_regions.html">Connecting regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/locations.html">Locations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/from_files.html">Floor plans from files</a></li>
 </ul>
 </li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Agents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="routing/index.html">Routing</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="routing/targets_and_routes.html">Targets and transitions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="routing/route_branching.html">Strategies for route branching</a></li>
-<li class="toctree-l3"><a class="reference internal" href="routing/change_target.html">Change an agent’s target during a simulation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="routing/pathfinding.html">Control pathfinding</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Agents</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Adding agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="changing_agents.html">Changing and removing agents</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="observe_and_react.html">Observe and react during a simulation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="output.html">Output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../routing/index.html">Routing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../routing/targets_and_routes.html">Targets and transitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../routing/route_branching.html">Strategies for route branching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../routing/change_target.html">Change an agent’s target during a simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../routing/pathfinding.html">Control pathfinding</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../understanding/index.html">Common problems</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../understanding/floor_field_pitfalls.html">Floor fields</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../understanding/time_step.html">Time step</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../understanding/model_parameters.html">Model parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../observe_and_react.html">Observe and react during a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../output.html">Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model parameters</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../cookbook/index.html">Cookbook</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/basics.html">Basics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/geometry.html">Geometry</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/agents.html">Agents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/routing.html">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/models.html">Movement models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/output.html">Output</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Examples</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html">Movement around Corners</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/single-file.html">Simulating Single-File Movement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/index.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html">Movement around Corners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/motivation.html">Modelling Motivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/single-file.html">Simulating Single-File Movement</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
 </ul>
 </li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../citation/citation.html">Cite JuPedSim</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation/citation.html">Cite JuPedSim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../disclaimer.html">Disclaimer</a></li>
 </ul>
 
 </nav>
 </aside>
 <div class="book-page">
-<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Agents">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Adding agents">
 <header class="report-header">
 <p class="report-kicker">Docs</p>
-<h1 class="report-title">Agents</h1>
+<h1 class="report-title">Adding agents</h1>
 </header>
 <div class="report-body" data-pagefind-body>
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
-<section class="tex2jax_ignore mathjax_ignore" id="agents">
-<h1>Agents<a class="headerlink" href="#agents" title="Link to this heading">#</a></h1>
-<p>An <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Agent" title="jupedsim.Agent"><code class="xref py py-class docutils literal notranslate"><span class="pre">Agent</span></code></a> represents one pedestrian in a
-<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation" title="jupedsim.Simulation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Simulation</span></code></a>. Each agent starts at a location, heads toward a
-target, and has its own movement parameters.
-The simulation’s <strong>movement model</strong> determines how agents walk and respond to
-neighbors and walls. All agents in a simulation use the same model. Each agent
-has its own <strong>model state</strong>, which holds settings such as its desired speed and
-radius.</p>
-<p>This page shows how to add agents, set and change their state, and remove them
-from the simulation.</p>
+<section class="tex2jax_ignore mathjax_ignore" id="adding-agents">
+<h1>Adding agents<a class="headerlink" href="#adding-agents" title="Link to this heading">#</a></h1>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The following examples use <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModel" title="jupedsim.CollisionFreeSpeedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code></a> and its
-matching <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModelState" title="jupedsim.CollisionFreeSpeedModelState"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModelState</span></code></a>. See
-<a class="reference internal" href="../understanding/model_parameters.html"><span class="doc">Model parameters: what to watch for</span></a> for how different models and settings
+<p>The following examples use <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModel" title="jupedsim.CollisionFreeSpeedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code></a> and its
+matching <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModelState" title="jupedsim.CollisionFreeSpeedModelState"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModelState</span></code></a>. See
+<a class="reference internal" href="../../understanding/model_parameters.html"><span class="doc">Model parameters: what to watch for</span></a> for how different models and settings
 affect movement. In these examples, agents head to a single exit without
-intermediate targets. See <a class="reference internal" href="routing/index.html"><span class="doc">Routing</span></a> for how to set up routes and explore
+intermediate targets. See <a class="reference internal" href="../routing/index.html"><span class="doc">Routing</span></a> for how to set up routes and explore
 other routing options.</p>
 </div>
 <section id="adding-agents-to-the-simulation">
@@ -205,8 +200,8 @@ positions and head for the exit at the east end.</p>
 </div>
 </div>
 </div>
-<p>To add an agent, call <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.add_agent" title="jupedsim.Simulation.add_agent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_agent()</span></code></a> with a location
-in the geometry, such as <code class="docutils literal notranslate"><span class="pre">hall.at(2,</span> <span class="pre">2)</span></code>. <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Region.at" title="jupedsim.Region.at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">at()</span></code></a> specifies
+<p>To add an agent, call <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.add_agent" title="jupedsim.Simulation.add_agent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_agent()</span></code></a> with a location
+in the geometry, such as <code class="docutils literal notranslate"><span class="pre">hall.at(2,</span> <span class="pre">2)</span></code>. <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Region.at" title="jupedsim.Region.at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">at()</span></code></a> specifies
 a point on a particular walkable surface. Pass <code class="docutils literal notranslate"><span class="pre">name=</span></code> to look up the agent
 by that name later. When adding an agent, you need to specify its model state.
 In this example, we define different desired speeds for the agents.</p>
@@ -263,14 +258,14 @@ In this example, we define different desired speeds for the agents.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/77ca02abbc810efac6c4a33a22714075531b8a6033e199708116a0d38adc300e.png" src="../_images/77ca02abbc810efac6c4a33a22714075531b8a6033e199708116a0d38adc300e.png" />
+<img alt="../../_images/77ca02abbc810efac6c4a33a22714075531b8a6033e199708116a0d38adc300e.png" src="../../_images/77ca02abbc810efac6c4a33a22714075531b8a6033e199708116a0d38adc300e.png" />
 </div>
 </div>
 <p>Every agent’s starting position must be inside the walkable area of its region.
 With the collision-free speed model, keep that position at least one agent radius
 from walls and obstacle boundaries. If the model rejects a starting position
 because it is too close to a wall or another agent, <code class="docutils literal notranslate"><span class="pre">add_agent()</span></code> raises
-<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.InvalidValueError" title="jupedsim.InvalidValueError"><code class="xref py py-class docutils literal notranslate"><span class="pre">InvalidValueError</span></code></a>. Common messages look like this:</p>
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.InvalidValueError" title="jupedsim.InvalidValueError"><code class="xref py py-class docutils literal notranslate"><span class="pre">InvalidValueError</span></code></a>. Common messages look like this:</p>
 <p><strong>Too close to a wall</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>InvalidValueError: Model constraint violation: Agent at (0.1, 2) too close to geometry boundaries, distance &lt; 0.155
 </pre></div>
@@ -320,97 +315,15 @@ size with care. Larger agents leave less free space between them at the same
 starting positions, lower the maximum density you can place without overlap,
 and can affect bottleneck capacity. The appropriate agent size depends on the
 model. For example, the generalized centrifugal force model approximates an
-agent with an ellipse. See <a class="reference internal" href="../understanding/model_parameters.html#model-checks"><span class="std std-ref">What JuPedSim checks</span></a> for model-specific requirements.</p>
-</section>
-<section id="inspecting-changing-and-removing-agents">
-<h2>Inspecting, changing, and removing agents<a class="headerlink" href="#inspecting-changing-and-removing-agents" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.add_agent" title="jupedsim.Simulation.add_agent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_agent()</span></code></a> returns an agent handle. Keep that
-handle or retrieve it later with <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.agent" title="jupedsim.Simulation.agent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">agent()</span></code></a>, using
-the name or numeric ID. Non-empty names must be unique among the agents
-currently in the simulation. A name becomes available again once the
-corresponding agent is removed from the simulation. Use the handle to read
-the agent’s location or model state.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">agent_a</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent</span><span class="p">(</span><span class="s2">"agentA"</span><span class="p">)</span>
-<span class="n">agent_b</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent</span><span class="p">(</span><span class="s2">"agentB"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">agent_a</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">agent_a</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">,</span> <span class="n">agent_a</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">desired_speed</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent</span><span class="p">(</span><span class="n">agent_a</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="o">==</span> <span class="n">agent_a</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>agentA (2.0, 2.0) 0.8
-</pre></div>
-</div>
-</div>
-</div>
-<p>An agent handle stays usable across iterations as long as the agent is present.
-A lookup for a missing ID or name raises <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.NotFoundError" title="jupedsim.NotFoundError"><code class="xref py py-class docutils literal notranslate"><span class="pre">NotFoundError</span></code></a>.
-To inspect several agents, use
-<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.agents" title="jupedsim.Simulation.agents"><code class="xref py py-meth docutils literal notranslate"><span class="pre">agents()</span></code></a> or see <a class="reference internal" href="observe_and_react.html"><span class="doc">Observe and react during a simulation</span></a> for
-bulk and spatial queries.</p>
-<p>Recipe: <a class="reference internal" href="../cookbook/agents.html#find-agents-by-position-or-name"><span class="std std-ref">Find agents by position or name</span></a>.</p>
-<p>To adjust an agent’s movement properties during the simulation, change a model
-parameter through <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Agent.state" title="jupedsim.Agent.state"><code class="xref py py-attr docutils literal notranslate"><span class="pre">state</span></code></a> between iterations. The model
-uses the new value the next time it moves the agent.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-<span class="n">agent_a</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">desired_speed</span> <span class="o">=</span> <span class="mf">1.2</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">agent_a</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">desired_speed</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.2
-</pre></div>
-</div>
-</div>
-</div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>JuPedSim checks model requirements when adding an agent. After changing its
-state directly, check that the new values still meet those requirements. For
-example, a larger radius may leave too little space between the agent and a
-wall or neighbor.</p>
-</div>
-<p>An agent that reaches an <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Exit" title="jupedsim.Exit"><code class="xref py py-class docutils literal notranslate"><span class="pre">Exit</span></code></a> leaves at the start of the
-next iteration. To remove an agent yourself, pass its handle to
-<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.mark_agent_for_removal" title="jupedsim.Simulation.mark_agent_for_removal"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mark_agent_for_removal()</span></code></a>. The
-<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Agent.leaving" title="jupedsim.Agent.leaving"><code class="xref py py-attr docutils literal notranslate"><span class="pre">leaving</span></code></a> flag is true while removal is pending.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span><span class="o">.</span><span class="n">mark_agent_for_removal</span><span class="p">(</span><span class="n">agent_b</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">agent_b</span><span class="o">.</span><span class="n">leaving</span><span class="p">)</span>
-
-<span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">()</span>
-<span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">removed_agents</span><span class="p">():</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Agent </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="si">}</span><span class="s2"> left at t = </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
-<span class="n">simulation</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
-Agent 2 left at t = 1.00 s
-</pre></div>
-</div>
-</div>
-</div>
-<p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.removed_agents" title="jupedsim.Simulation.removed_agents"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removed_agents()</span></code></a> reports removals from the most
-recent <code class="docutils literal notranslate"><span class="pre">iterate()</span></code> call. You can also add agents between iterations. Make sure
-there is enough room for the new agent on the walkable surface.</p>
-<p>Recipes: <a class="reference internal" href="../cookbook/agents.html#change-an-agent-s-parameters-during-the-run"><span class="std std-ref">Change an agent’s parameters during the run</span></a>,
-<a class="reference internal" href="../cookbook/agents.html#add-agents-during-the-run-and-remove-them-without-an-exit"><span class="std std-ref">Add agents during the run and remove them without an exit</span></a>.</p>
+agent with an ellipse. See <a class="reference internal" href="../../understanding/model_parameters.html#model-checks"><span class="std std-ref">What JuPedSim checks</span></a> for model-specific requirements.</p>
 </section>
 <section id="distributing-agents-across-areas-and-levels">
 <h2>Distributing agents across areas and levels<a class="headerlink" href="#distributing-agents-across-areas-and-levels" title="Link to this heading">#</a></h2>
 <p>You can use helper functions to calculate distributed start positions for a group of agents within an area.
-Use <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.distribute_by_number" title="jupedsim.distribute_by_number"><code class="xref py py-func docutils literal notranslate"><span class="pre">distribute_by_number()</span></code></a> to calculate a fixed number of
-starting positions or <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.distribute_by_density" title="jupedsim.distribute_by_density"><code class="xref py py-func docutils literal notranslate"><span class="pre">distribute_by_density()</span></code></a> to reach a target
+Use <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.distribute_by_number" title="jupedsim.distribute_by_number"><code class="xref py py-func docutils literal notranslate"><span class="pre">distribute_by_number()</span></code></a> to calculate a fixed number of
+starting positions or <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.distribute_by_density" title="jupedsim.distribute_by_density"><code class="xref py py-func docutils literal notranslate"><span class="pre">distribute_by_density()</span></code></a> to reach a target
 density within a Shapely polygon. Both functions return a list of <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> points.
-The distribution can fail with <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.AgentNumberError" title="jupedsim.AgentNumberError"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentNumberError</span></code></a> if the
+The distribution can fail with <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.AgentNumberError" title="jupedsim.AgentNumberError"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentNumberError</span></code></a> if the
 requested number of agents cannot be placed within the spacing constraints.</p>
 <p>To control placement within the polygon, set <code class="docutils literal notranslate"><span class="pre">distance_to_agents</span></code> for the
 minimum center-to-center distance between agents and <code class="docutils literal notranslate"><span class="pre">distance_to_polygon</span></code> for
@@ -478,22 +391,7 @@ densities differ, with 0.5 agents/m² downstairs and 1.0 agents/m² upstairs.</p
 </div>
 </div>
 </div>
-<p>Add an agent at each sampled position on the corresponding floor.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">ground_agents</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">ground</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">route_to_exit</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">ground_points</span>
-<span class="p">]</span>
-<span class="n">upper_agents</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">upper</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">route_to_exit</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">upper_points</span>
-<span class="p">]</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p>The 3D overview shows the agents’ starting positions colored by placement area.
+<p>The 3D overview shows the starting positions colored by placement area.
 The stairs are shaded gray, and the ground-floor exit is outlined in red.</p>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -508,12 +406,11 @@ The stairs are shaded gray, and the ground-floor exit is outlined in red.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.notebook_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_surface</span>
 
 <span class="n">ax</span> <span class="o">=</span> <span class="n">plot_surface</span><span class="p">(</span><span class="n">geometry</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">region</span><span class="p">,</span> <span class="n">agents</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">[</span>
-    <span class="p">(</span><span class="n">ground</span><span class="p">,</span> <span class="n">ground_agents</span><span class="p">,</span> <span class="s2">"C0"</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">upper_agents</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">),</span>
+<span class="k">for</span> <span class="n">region</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">[</span>
+    <span class="p">(</span><span class="n">ground</span><span class="p">,</span> <span class="n">ground_points</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">"C0"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">upper_points</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">),</span>
 <span class="p">]:</span>
-    <span class="n">locations</span> <span class="o">=</span> <span class="p">[</span><span class="n">agent</span><span class="o">.</span><span class="n">location</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">agents</span><span class="p">]</span>
-    <span class="n">xyz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="n">loc</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">loc</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">loc</span><span class="o">.</span><span class="n">z</span><span class="p">)</span> <span class="k">for</span> <span class="n">loc</span> <span class="ow">in</span> <span class="n">locations</span><span class="p">])</span>
+    <span class="n">xyz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">points</span><span class="p">])</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">xyz</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">region</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">capitalize</span><span class="p">(),</span> <span class="n">depthshade</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
 <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">exit_area</span><span class="o">.</span><span class="n">exterior</span><span class="o">.</span><span class="n">xy</span>
@@ -525,11 +422,11 @@ The stairs are shaded gray, and the ground-floor exit is outlined in red.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/91fd324e72208b7c838ec3fdcec84f04c6452e9dce44f1d06ee41c9bc6b320c5.png" src="../_images/91fd324e72208b7c838ec3fdcec84f04c6452e9dce44f1d06ee41c9bc6b320c5.png" />
+<img alt="../../_images/91fd324e72208b7c838ec3fdcec84f04c6452e9dce44f1d06ee41c9bc6b320c5.png" src="../../_images/91fd324e72208b7c838ec3fdcec84f04c6452e9dce44f1d06ee41c9bc6b320c5.png" />
 </div>
 </div>
-<p>See <a class="reference internal" href="geometry/connecting_regions.html"><span class="doc">Connecting regions</span></a> and the recipe <a class="reference internal" href="../cookbook/geometry.html#join-two-floors-with-a-stair"><span class="std std-ref">Join two floors with a stair</span></a>
-for multi-level geometry. The recipe <a class="reference internal" href="../cookbook/agents.html#place-agents-in-an-area"><span class="std std-ref">Place agents in an area</span></a> shows
+<p>See <a class="reference internal" href="../geometry/connecting_regions.html"><span class="doc">Connecting regions</span></a> and the recipe <a class="reference internal" href="../../cookbook/geometry.html#join-two-floors-with-a-stair"><span class="std std-ref">Join two floors with a stair</span></a>
+for multi-level geometry. The recipe <a class="reference internal" href="../../cookbook/agents.html#place-agents-in-an-area"><span class="std std-ref">Place agents in an area</span></a> shows
 the other placement functions.</p>
 </section>
 <section id="assigning-desired-speed-profiles">
@@ -537,25 +434,33 @@ the other placement functions.</p>
 <p>A typical use case is to configure agents’ desired speeds using a normal
 distribution. If the simulation includes other groups whose expected desired
 speeds differ, assign a desired speed to each agent.</p>
-<p>The following example assigns speed profiles to the agents added above. For
-each profile, you calculate and assign desired speeds drawn from a normal
-distribution.</p>
+<p>The following example adds an agent at each position calculated above. For
+each profile, you draw the desired speeds from a normal distribution and pass
+them in the model state when adding the agents.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
 <span class="n">profiles</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Slow"</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span> <span class="s2">"Weidmann"</span><span class="p">:</span> <span class="p">(</span><span class="mf">1.34</span><span class="p">,</span> <span class="mf">0.26</span><span class="p">)}</span>
-<span class="n">agents_by_profile</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Slow"</span><span class="p">:</span> <span class="n">ground_agents</span><span class="p">,</span> <span class="s2">"Weidmann"</span><span class="p">:</span> <span class="n">upper_agents</span><span class="p">}</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">assign_speed_profile</span><span class="p">(</span><span class="n">agents</span><span class="p">,</span> <span class="n">profile</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_agents_with_profile</span><span class="p">(</span><span class="n">region</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">profile</span><span class="p">):</span>
     <span class="n">mean</span><span class="p">,</span> <span class="n">std_dev</span> <span class="o">=</span> <span class="n">profiles</span><span class="p">[</span><span class="n">profile</span><span class="p">]</span>
-    <span class="n">speeds</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="n">mean</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">std_dev</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">agents</span><span class="p">))</span>
-    <span class="k">for</span> <span class="n">agent</span><span class="p">,</span> <span class="n">speed</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">agents</span><span class="p">,</span> <span class="n">speeds</span><span class="p">):</span>
-        <span class="n">agent</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">desired_speed</span> <span class="o">=</span> <span class="n">speed</span>
+    <span class="n">speeds</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="n">mean</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">std_dev</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">))</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span>
+            <span class="n">region</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span>
+            <span class="n">route</span><span class="o">=</span><span class="n">route_to_exit</span><span class="p">,</span>
+            <span class="n">state</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModelState</span><span class="p">(</span><span class="n">desired_speed</span><span class="o">=</span><span class="n">speed</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">speed</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">speeds</span><span class="p">)</span>
+    <span class="p">]</span>
 
 
-<span class="n">assign_speed_profile</span><span class="p">(</span><span class="n">ground_agents</span><span class="p">,</span> <span class="s2">"Slow"</span><span class="p">)</span>
-<span class="n">assign_speed_profile</span><span class="p">(</span><span class="n">upper_agents</span><span class="p">,</span> <span class="s2">"Weidmann"</span><span class="p">)</span>
+<span class="n">ground_agents</span> <span class="o">=</span> <span class="n">add_agents_with_profile</span><span class="p">(</span><span class="n">ground</span><span class="p">,</span> <span class="n">ground_points</span><span class="p">,</span> <span class="s2">"Slow"</span><span class="p">)</span>
+<span class="n">upper_agents</span> <span class="o">=</span> <span class="n">add_agents_with_profile</span><span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">upper_points</span><span class="p">,</span> <span class="s2">"Weidmann"</span><span class="p">)</span>
+<span class="n">agents_by_profile</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Slow"</span><span class="p">:</span> <span class="n">ground_agents</span><span class="p">,</span> <span class="s2">"Weidmann"</span><span class="p">:</span> <span class="n">upper_agents</span><span class="p">}</span>
 </pre></div>
 </div>
 </div>
@@ -617,8 +522,8 @@ intervals.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/31fa2cdcf0e8c25be2dba7957d4c2e11784dd5bcbdca206bf04a2a00afc28d68.png" src="../_images/31fa2cdcf0e8c25be2dba7957d4c2e11784dd5bcbdca206bf04a2a00afc28d68.png" />
-<img alt="../_images/f1637506b002518af20cdac47564bc46bad60ac166543a43f511f585eafec6e1.png" src="../_images/f1637506b002518af20cdac47564bc46bad60ac166543a43f511f585eafec6e1.png" />
+<img alt="../../_images/31fa2cdcf0e8c25be2dba7957d4c2e11784dd5bcbdca206bf04a2a00afc28d68.png" src="../../_images/31fa2cdcf0e8c25be2dba7957d4c2e11784dd5bcbdca206bf04a2a00afc28d68.png" />
+<img alt="../../_images/f1637506b002518af20cdac47564bc46bad60ac166543a43f511f585eafec6e1.png" src="../../_images/f1637506b002518af20cdac47564bc46bad60ac166543a43f511f585eafec6e1.png" />
 </div>
 </div>
 </section>
@@ -627,17 +532,16 @@ intervals.</p>
 </div>
 <footer class="report-footer">Last updated 2026-12-10</footer>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="geometry/from_files.html" rel="prev"><small>Previous</small>Floor plans from files</a><a class="book-pagenav-next" href="routing/index.html" rel="next"><small>Next</small>Routing</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="index.html" rel="prev"><small>Previous</small>Agents</a><a class="book-pagenav-next" href="changing_agents.html" rel="next"><small>Next</small>Changing and removing agents</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
 <p class="book-toc-title">On this page</p>
 <nav id="TableOfContents">
 <ul>
-<li><a class="reference internal" href="#">Agents</a><ul>
+<li><a class="reference internal" href="#">Adding agents</a><ul>
 <li><a class="reference internal" href="#adding-agents-to-the-simulation">Adding agents to the simulation</a></li>
 <li><a class="reference internal" href="#understanding-model-state">Understanding model state</a></li>
-<li><a class="reference internal" href="#inspecting-changing-and-removing-agents">Inspecting, changing, and removing agents</a></li>
 <li><a class="reference internal" href="#distributing-agents-across-areas-and-levels">Distributing agents across areas and levels</a></li>
 <li><a class="reference internal" href="#assigning-desired-speed-profiles">Assigning desired speed profiles</a></li>
 </ul>
