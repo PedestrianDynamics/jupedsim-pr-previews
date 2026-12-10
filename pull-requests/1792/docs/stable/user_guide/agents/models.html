@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
+    <title>Pedestrian models &#8212; JuPedSim  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/content.css?v=f72f0f1e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=33aa4c3e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/components.css?v=11098594" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments-dark.css?v=37dd6961" />
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/agents/models.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Routing" href="../routing/index.html" />
+    <link rel="prev" title="Changing and removing agents" href="changing_agents.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1792/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1792/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<ul class="site-bar-links">
+<li><a href="https://github.com/PedestrianDynamics/jupedsim" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a></li>
+<li><a href="https://doi.org/10.5281/zenodo.1293771" aria-label="Zenodo (all versions, DOI)" title="Zenodo (all versions, DOI)"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.5 3v1.6h4.6L4.3 10.6V12h7.2v-1.6H6.8l4.7-5V4Z"/></svg></a></li>
+</ul>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1792/docs/versions.json" data-match="v2.0.0" data-page="user_guide/agents/models.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../simulation.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/index.html">Geometry</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/regions.html">Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/connecting_regions.html">Connecting regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/locations.html">Locations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/from_files.html">Floor plans from files</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Agents</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="adding_agents.html">Adding agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="changing_agents.html">Changing and removing agents</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Pedestrian models</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../routing/index.html">Routing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../routing/targets_and_routes.html">Targets and transitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../routing/route_branching.html">Strategies for route branching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../routing/change_target.html">Change an agent’s target during a simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../routing/pathfinding.html">Control pathfinding</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../observe_and_react.html">Observe and react during a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../output.html">Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/output.html">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/index.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html">Movement around Corners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/motivation.html">Modelling Motivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/single-file.html">Simulating Single-File Movement</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../citation/citation.html">Cite JuPedSim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../disclaimer.html">Disclaimer</a></li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Pedestrian models">
+<header class="report-header">
+<p class="report-kicker">Docs</p>
+<h1 class="report-title">Pedestrian models</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
+<section class="tex2jax_ignore mathjax_ignore" id="pedestrian-models">
+<h1>Pedestrian models<a class="headerlink" href="#pedestrian-models" title="Link to this heading">#</a></h1>
+<p>The pedestrian model decides how the agents move. In every iteration, it
+computes each agent’s next position based on the direction to its next
+target, its neighbors and the walls nearby. Each simulation runs with
+one model, which you define when
+<a class="reference internal" href="../simulation.html#creating-a-simulation"><span class="std std-ref">creating the simulation</span></a>, so all agents in
+that simulation use it.</p>
+<section id="model-and-model-state">
+<h2>Model and model state<a class="headerlink" href="#model-and-model-state" title="Link to this heading">#</a></h2>
+<p>A model has parameters in two places:</p>
+<ul class="simple">
+<li><p>The <strong>model</strong> holds the parameters shared by all agents. You pass them to the
+model’s constructor.</p></li>
+<li><p>The <strong>model state</strong> holds the parameters of one agent. You pass it to
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.add_agent" title="jupedsim.Simulation.add_agent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_agent()</span></code></a> and can change it later through
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Agent.state" title="jupedsim.Agent.state"><code class="xref py py-attr docutils literal notranslate"><span class="pre">state</span></code></a>.</p></li>
+</ul>
+<p>In this example, the social force model has the body force and friction
+for all agents, while each agent has its own mass and desired speed:</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
+
+<span class="n">geo_builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+<span class="n">hall</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span><span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">exit_area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">11.6</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">SocialForceModel</span><span class="p">(</span><span class="n">body_force</span><span class="o">=</span><span class="mi">120000</span><span class="p">,</span> <span class="n">friction</span><span class="o">=</span><span class="mi">240000</span><span class="p">),</span>
+    <span class="n">geometry</span><span class="o">=</span><span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">(),</span>
+<span class="p">)</span>
+<span class="n">exit_target</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">exit_area</span><span class="p">,</span> <span class="n">hall</span><span class="p">)]))</span>
+<span class="n">route_to_exit</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">exit_target</span><span class="p">)]</span>
+<span class="p">)</span>
+<span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span>
+    <span class="n">hall</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="n">route</span><span class="o">=</span><span class="n">route_to_exit</span><span class="p">,</span>
+    <span class="n">state</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">SocialForceModelState</span><span class="p">(</span><span class="n">mass</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">desired_speed</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span>
+    <span class="n">hall</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+    <span class="n">route</span><span class="o">=</span><span class="n">route_to_exit</span><span class="p">,</span>
+    <span class="n">state</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">SocialForceModelState</span><span class="p">(</span><span class="n">mass</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">desired_speed</span><span class="o">=</span><span class="mf">1.4</span><span class="p">),</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Every model has its own state class, and the state must match the model:
+<code class="docutils literal notranslate"><span class="pre">add_agent()</span></code> raises <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.InvalidTypeError" title="jupedsim.InvalidTypeError"><code class="xref py py-class docutils literal notranslate"><span class="pre">InvalidTypeError</span></code></a> for the state of
+another model. If you do not pass <code class="docutils literal notranslate"><span class="pre">state</span></code>, the agent uses the model’s default
+state.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A model object can be used for only one simulation. If you create several
+simulations, you need to create a new model for each of them.</p>
+</div>
+<p>The parameters of a model, with their units and defaults, are listed in the
+<a class="reference internal" href="../../api/jupedsim/index.html"><span class="doc">API reference</span></a> of the model and its state class.
+Typical things every state describes are the agent’s <strong>desired speed</strong> and its
+<strong>size</strong>. Most models represent an agent as a circle with a <code class="docutils literal notranslate"><span class="pre">radius</span></code>. The
+generalized centrifugal force model uses an ellipse whose axes depend on the
+agent’s speed.</p>
+<p>Change agent size with care. Larger agents leave less free space between them
+at the same starting positions, lower the maximum density you can place
+without overlap, and can affect bottleneck capacity. The appropriate size
+depends on the model. See <a class="reference internal" href="../../understanding/model_parameters.html#model-checks"><span class="std std-ref">What JuPedSim checks</span></a> for model-specific requirements.</p>
+</section>
+<section id="built-in-models">
+<h2>Built-in models<a class="headerlink" href="#built-in-models" title="Link to this heading">#</a></h2>
+<p><em>JuPedSim</em> ships these models. They differ in how they turn the
+surroundings of an agent into its movement:</p>
+<ul class="simple">
+<li><p><strong>Speed and velocity models</strong> compute the velocity of an agent directly.</p></li>
+<li><p><strong>Force models</strong> compute forces that change the velocity of an agent.</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Approach</p></th>
+<th class="head"><p>Agent shape</p></th>
+<th class="head"><p>Publication</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModel" title="jupedsim.CollisionFreeSpeedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code></a></p></td>
+<td><p>Speed model: speed from the free space ahead, direction from the repulsion of neighbors and walls</p></td>
+<td><p>Circle</p></td>
+<td><p>Based on Tordeux et al. (2016), with a vision factor and calibrated defaults (<a class="reference external" href="https://pedestriandynamics.org/notes/dakota-defaults/">note</a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModelTordeux2016" title="jupedsim.CollisionFreeSpeedModelTordeux2016"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModelTordeux2016</span></code></a></p></td>
+<td><p>As above, as published</p></td>
+<td><p>Circle</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/1512.05597">Tordeux et al. (2016)</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.MotivationCollisionFreeSpeedModel" title="jupedsim.MotivationCollisionFreeSpeedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">MotivationCollisionFreeSpeedModel</span></code></a></p></td>
+<td><p>Speed model with rotational steering</p></td>
+<td><p>Circle</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/2604.26858">Üsten et al. (2026)</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.AnticipationVelocityModel" title="jupedsim.AnticipationVelocityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnticipationVelocityModel</span></code></a></p></td>
+<td><p>Velocity model: anticipates the movement of neighbors</p></td>
+<td><p>Circle</p></td>
+<td><p><a class="reference external" href="https://doi.org/10.1016/j.trc.2021.103464">Xu et al. (2021)</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.WarpDriverModel" title="jupedsim.WarpDriverModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">WarpDriverModel</span></code></a></p></td>
+<td><p>Velocity model: predicts collisions as probabilities</p></td>
+<td><p>Circle</p></td>
+<td><p>Wolinski, Lin and Pettré (2016)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.GeneralizedCentrifugalForceModel" title="jupedsim.GeneralizedCentrifugalForceModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeneralizedCentrifugalForceModel</span></code></a></p></td>
+<td><p>Force model</p></td>
+<td><p>Ellipse</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/1008.4297">Chraibi et al. (2010)</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.SocialForceModel" title="jupedsim.SocialForceModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SocialForceModel</span></code></a></p></td>
+<td><p>Force model, with body force and friction when agents touch</p></td>
+<td><p>Circle</p></td>
+<td><p><a class="reference external" href="https://doi.org/10.1038/35035023">Helbing et al. (2000)</a></p></td>
+</tr>
+</tbody>
+</table>
+<p>Detailed descriptions of models can be found on
+<a class="reference external" href="https://pedestriandynamics.org/models/">PedestrianDynamics</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The collision-free speed models were renamed in 2.0:
+<code class="docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code> of 1.x is now <code class="docutils literal notranslate"><span class="pre">CollisionFreeSpeedModelTordeux2016</span></code>,
+<code class="docutils literal notranslate"><span class="pre">CollisionFreeSpeedModelV2</span></code> is now <code class="docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code> and
+<code class="docutils literal notranslate"><span class="pre">CollisionFreeSpeedModelV3</span></code> is now <code class="docutils literal notranslate"><span class="pre">MotivationCollisionFreeSpeedModel</span></code>.</p>
+</div>
+</section>
+<section id="choosing-a-model">
+<h2>Choosing a model<a class="headerlink" href="#choosing-a-model" title="Link to this heading">#</a></h2>
+<p>Start with <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModel" title="jupedsim.CollisionFreeSpeedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code></a>. It is the default
+model, its parameters are calibrated on bottleneck and entrance experiments,
+and it is actively maintained. Use
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModelTordeux2016" title="jupedsim.CollisionFreeSpeedModelTordeux2016"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModelTordeux2016</span></code></a> if you need results
+comparable with the publication.</p>
+<p>Values far from the defaults can give implausible motion. Before comparing
+models, read <a class="reference internal" href="../../understanding/model_parameters.html"><span class="doc">Model parameters: what to watch for</span></a>: it shows the symptoms of
+unsuitable parameters, such as overlaps, oscillations and clogging, and what
+<em>JuPedSim</em> checks. The example <a class="reference internal" href="../../notebooks/model-comparison.html"><span class="doc">Comparative Analysis of Pedestrian Dynamics Models</span></a> runs several
+models on the same scenarios.</p>
+<p>To write a model of your own in Python, see the recipe
+<a class="reference internal" href="../../cookbook/models.html#write-your-own-movement-model-in-python"><span class="std std-ref">Write your own movement model in Python</span></a>.</p>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-10</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="changing_agents.html" rel="prev"><small>Previous</small>Changing and removing agents</a><a class="book-pagenav-next" href="../routing/index.html" rel="next"><small>Next</small>Routing</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">Pedestrian models</a><ul>
+<li><a class="reference internal" href="#model-and-model-state">Model and model state</a></li>
+<li><a class="reference internal" href="#built-in-models">Built-in models</a></li>
+<li><a class="reference internal" href="#choosing-a-model">Choosing a model</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1792/#cite-jupedsim">Cite</a></li><li><a href="/pull-requests/1792/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1792/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>

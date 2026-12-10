@@ -90,6 +90,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Agents</a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Adding agents</a></li>
 <li class="toctree-l3"><a class="reference internal" href="changing_agents.html">Changing and removing agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="models.html">Pedestrian models</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../routing/index.html">Routing</a><ul>
@@ -275,47 +276,12 @@ because it is too close to a wall or another agent, <code class="docutils litera
 </pre></div>
 </div>
 </section>
-<section id="understanding-model-state">
-<h2>Understanding model state<a class="headerlink" href="#understanding-model-state" title="Link to this heading">#</a></h2>
-<p>The model state holds the values the model uses for one particular agent.
-The built-in models provide default states that you can change for each agent.
-The table lists the per-agent values for the collision-free speed model.</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>What it controls</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">desired_speed</span></code></p></td>
-<td><p>Unimpeded walking speed in free flow, in m/s. The agent slows down when space is limited.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">radius</span></code></p></td>
-<td><p>Radius of the agent’s circular shape, in meters.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">time_gap</span></code></p></td>
-<td><p>Time constant, in seconds, that describes how fast a pedestrian closes gaps.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">orientation</span></code></p></td>
-<td><p>The direction the agent faces, represented by a unit vector. The model updates it as the agent moves.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">strength_neighbor_repulsion</span></code>, <code class="docutils literal notranslate"><span class="pre">range_neighbor_repulsion</span></code></p></td>
-<td><p>How strongly nearby agents affect walking direction and how quickly that influence fades with distance.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">strength_geometry_repulsion</span></code>, <code class="docutils literal notranslate"><span class="pre">range_geometry_repulsion</span></code></p></td>
-<td><p>How strongly walls and obstacle boundaries affect walking direction and how quickly that influence fades with distance.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">neighbor_repulsion_anisotropy</span></code></p></td>
-<td><p>How much the repulsion depends on the neighbor’s direction.</p></td>
-</tr>
-</tbody>
-</table>
-<p>You typically specify an agent’s desired speed when adding it. Change agent
-size with care. Larger agents leave less free space between them at the same
-starting positions, lower the maximum density you can place without overlap,
-and can affect bottleneck capacity. The appropriate agent size depends on the
-model. For example, the generalized centrifugal force model approximates an
-agent with an ellipse. See <a class="reference internal" href="../../understanding/model_parameters.html#model-checks"><span class="std std-ref">What JuPedSim checks</span></a> for model-specific requirements.</p>
+<section id="model-state">
+<h2>Model state<a class="headerlink" href="#model-state" title="Link to this heading">#</a></h2>
+<p>The model state holds the values the model uses for one particular agent, such
+as its desired speed and radius. Which values a state has depends on the
+model; see <a class="reference internal" href="models.html"><span class="doc">Pedestrian models</span></a>. You typically specify an agent’s desired speed when
+adding it and keep the defaults for the other values.</p>
 </section>
 <section id="distributing-agents-across-areas-and-levels">
 <h2>Distributing agents across areas and levels<a class="headerlink" href="#distributing-agents-across-areas-and-levels" title="Link to this heading">#</a></h2>
@@ -541,7 +507,7 @@ intervals.</p>
 <ul>
 <li><a class="reference internal" href="#">Adding agents</a><ul>
 <li><a class="reference internal" href="#adding-agents-to-the-simulation">Adding agents to the simulation</a></li>
-<li><a class="reference internal" href="#understanding-model-state">Understanding model state</a></li>
+<li><a class="reference internal" href="#model-state">Model state</a></li>
 <li><a class="reference internal" href="#distributing-agents-across-areas-and-levels">Distributing agents across areas and levels</a></li>
 <li><a class="reference internal" href="#assigning-desired-speed-profiles">Assigning desired speed profiles</a></li>
 </ul>
