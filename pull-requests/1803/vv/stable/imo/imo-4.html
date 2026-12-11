@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>IMO 4: Exit flow rate &#8212; JuPedSim V+V  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../_static/content.css?v=c071c94f" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=3d8bd01d" />
+    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=883a7469" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
+    <link rel="stylesheet" type="text/css" href="../_static/vv.css?v=0ade5168" />
+    <script src="../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/vv/stable/imo/imo-4.html" />
+    <link rel="icon" href="../_static/logo.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="IMO 5: Response duration" href="imo-5.html" />
+    <link rel="prev" title="IMO 3: Maintaining a set walking speed down a staircase" href="imo-3.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1803/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1803/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1803/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1803/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1803/vv/stable/" aria-current="page">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1803/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1803/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<ul class="site-bar-links">
+<li><a href="https://github.com/PedestrianDynamics/jupedsim" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a></li>
+<li><a href="https://doi.org/10.5281/zenodo.1293771" aria-label="Zenodo (all versions, DOI)" title="Zenodo (all versions, DOI)"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.5 3v1.6h4.6L4.3 10.6V12h7.2v-1.6H6.8l4.7-5V4Z"/></svg></a></li>
+</ul>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1803/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1803/notes/">[Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1803/docs/stable/">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1803/vv/stable/" aria-current="page">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1803/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1803/vv/versions.json" data-match="v2.0.0" data-page="imo/imo-4.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">IMO MSC.1/Circ.1533</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="imo-1.html">IMO 1: Maintaining a set walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="imo-2.html">IMO 2: Maintaining a set walking speed up a staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="imo-3.html">IMO 3: Maintaining a set walking speed down a staircase</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">IMO 4: Exit flow rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="imo-5.html">IMO 5: Response duration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="imo-6.html">IMO 6: Rounding corners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="imo-7.html">IMO 7: Assignment of population demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="imo-8.html">IMO 8: Counterflow: two rooms connected by a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="imo-9.html">IMO 9: Exit flow: crowd dissipation from a large public room</a></li>
+<li class="toctree-l2"><a class="reference internal" href="imo-10.html">IMO 10: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="imo-11.html">IMO 11: Staircase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="imo-12.html">IMO 12: Flow-density relation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../rimea/index.html">RiMEA 4.1.1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-1.html">Test 1: Walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-2.html">Test 2: Walking speed up stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-3.html">Test 3: Walking speed down stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-4.html">Test 4: Measurement of the fundamental diagram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-5.html">Test 5: Premovement time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-6.html">Test 6: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-7.html">Test 7: Allocation of demographic parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-8.html">Test 8: Parameter study on a three-storey plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-9.html">Test 9: Crowd leaving a large public space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-10.html">Test 10: Allocation of escape routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-11.html">Test 11: Choice of escape route</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-12a.html">Test 12a: Position of the goal behind a bottleneck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-12b.html">Test 12b: Length of a bottleneck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-12c.html">Test 12c: Influence of congestion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-12d.html">Test 12d: Bottleneck width and flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-13.html">Test 13: Fundamental diagram on stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-14.html">Test 14: Choice of route</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-15.html">Test 15: Large crowd around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rimea/rimea-16.html">Test 16: 1D fundamental diagram</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../nist/index.html">NIST TN 1822</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-1-1.html">Verif.1.1: Pre-evacuation time distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-2-1.html">Verif.2.1: Speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-2-2-stairs-up.html">Verif.2.2: Speed on stairs, upward</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-2-2-stairs-down.html">Verif.2.2: Speed on stairs, downward</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-2-3.html">Verif.2.3: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-2-4.html">Verif.2.4: Assigned occupant demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-2-5.html">Verif.2.5: Reduced visibility vs walking speed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-2-6.html">Verif.2.6: Occupant incapacitation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-2-7.html">Verif.2.7: Elevator usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-2-8.html">Verif.2.8: Horizontal counter-flows in rooms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-2-9.html">Verif.2.9: Group behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-2-10.html">Verif.2.10: People with movement disabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-3-1.html">Verif.3.1: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-3-2.html">Verif.3.2: Social influence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-3-3.html">Verif.3.3: Affiliation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-4-1.html">Verif.4.1: Dynamic availability of exits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-5-1.html">Verif.5.1: Congestion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nist/nist-5-2.html">Verif.5.2: Maximum flow rates</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../iso/index.html">ISO 20414:2020</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-1.html">Test 1: Pre-evacuation time assignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-2.html">Test 2: Walking speed in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-3.html">Test 3: Walking speed on stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-4.html">Test 4: Movement around a corner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-5.html">Test 5: Assigned occupant demographics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-6.html">Test 6: Horizontal counter-flows (rooms)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-7.html">Test 7: Overtaking people with movement disabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-8.html">Test 8: Exit route allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-9.html">Test 9: Dynamic availability of exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-10.html">Test 10: Congestion in front of a flight of stairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-11.html">Test 11: Maximum flow rates at an opening/exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-12.html">Test 12: Stair flow rates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-13.html">Test 13: Relationship between flow rate, density and walking speeds in a corridor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-14.html">Test 14: Group behaviour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-15.html">Test 15: Social influence on exit choice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-16.html">Test 16: Affiliation to familiar exits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-17.html">Test 17: Route choice based on geometric layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-18.html">Test 18: Reduced visibility vs walking speed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-19.html">Test 19: Occupant incapacitation by fire/smoke</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-20.html">Test 20: Lift usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iso/iso-21.html">Test 21: Escalator usage</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:V+V" data-pagefind-meta="title:IMO 4: Exit flow rate">
+<header class="report-header">
+<p class="report-kicker">V+V</p>
+<h1 class="report-title">IMO 4: Exit flow rate</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<section class="tex2jax_ignore mathjax_ignore" id="imo-4-exit-flow-rate">
+<h1>IMO 4: Exit flow rate<a class="headerlink" href="#imo-4-exit-flow-rate" title="Link to this heading">#</a></h1>
+<p><strong>Standard:</strong> <a class="reference internal" href="index.html"><span class="std std-doc">IMO MSC.1/Circ.1533</span></a> · <strong>Kind:</strong> analytical</p>
+<section id="definition">
+<h2>Definition<a class="headerlink" href="#definition" title="Link to this heading">#</a></h2>
+<p>100 persons stand in a room of 8 m by 5 m. A 1 m wide exit sits at the centre of one of the 5 m walls. The flow rate measured over the whole evacuation must not exceed 1.33 p/s. Section 3.2.6 states the same limit as a specific flow of 1.33 p/m/s for any exit.</p>
+<p>Source: IMO MSC.1/Circ.1533, Annex 3, Appendix 2, Test 4, para. 6, p. 9; see also Section 3.2.6, p. 6. This is a paraphrase, not the text of the standard.</p>
+</section>
+<section id="expected-result">
+<h2>Expected result<a class="headerlink" href="#expected-result" title="Link to this heading">#</a></h2>
+<p>The flow does not exceed 1.33 p/s. The text does not define the averaging period beyond &quot;the entire period&quot;.</p>
+</section>
+<section id="deviations">
+<h2>Deviations<a class="headerlink" href="#deviations" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The exit throughput limiter is switched on at 1.33 p/s (decision D12). The test therefore checks that the limiter holds the flow at the cap. The flow the model produces without the limiter is printed by a second test and is not asserted.</p></li>
+<li><p>The flow is (N - 1) / (t_last - t_first) over the exit times of the 100 agents, divided by the exit width of 1 m. The standard does not name this window.</p></li>
+<li><p>The pass rule is the suite's own: measured flow is at most 1.33 p/s plus a 1 % tolerance.</p></li>
+<li><p>The exit is a 1 m by 1 m absorbing square inside the room, against the right-hand 5 m wall, not an opening in the wall. Agents are removed when they touch it.</p></li>
+<li><p>The 100 agents start in the left 6 m of the room (x = 0 m to 6 m), not spread over the whole room.</p></li>
+<li><p>Agents have a constant desired speed of 1.2 m/s and the suite's default body radius of 0.15 m; one seed (42). The scenario is built in code (tests/vv/test_imo.py).</p></li>
+</ul>
+</section>
+<section id="scenario">
+<h2>Scenario<a class="headerlink" href="#scenario" title="Link to this heading">#</a></h2>
+<p>The notebook builds the scenario in code.</p>
+<p class="vv-note">Scenario figure: not available in this build.</p></section>
+<section id="result">
+<h2>Result<a class="headerlink" href="#result" title="Link to this heading">#</a></h2>
+<div class="vv-row"><p class="vv-status"><span class="vv-label">Outcome</span> <span class="vv-badge vv-badge-not-run">Not run</span></p><p class="vv-note">No V+V run result for this row in this build.</p><p class="vv-notebook">Executed notebook: not available in this build.</p><p class="vv-download"><a href="../_vv_downloads/imo/imo-4.ipynb" download="imo-4.ipynb">Download imo-4.ipynb</a> (not executed)</p></div></section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-11</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="imo-3.html" rel="prev"><small>Previous</small>IMO 3: Maintaining a set walking speed down a staircase</a><a class="book-pagenav-next" href="imo-5.html" rel="next"><small>Next</small>IMO 5: Response duration</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">IMO 4: Exit flow rate</a><ul>
+<li><a class="reference internal" href="#definition">Definition</a></li>
+<li><a class="reference internal" href="#expected-result">Expected result</a></li>
+<li><a class="reference internal" href="#deviations">Deviations</a></li>
+<li><a class="reference internal" href="#scenario">Scenario</a></li>
+<li><a class="reference internal" href="#result">Result</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1803/#cite-jupedsim">Cite</a></li><li><a href="/pull-requests/1803/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1803/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>
