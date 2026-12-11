@@ -100,7 +100,6 @@
 <li class="toctree-l3"><a class="reference internal" href="../routing/pathfinding.html">Control pathfinding</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../observe_and_react.html">Observe and react during a simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../output.html">Output</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../debugging/index.html">Debugging</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
@@ -221,9 +220,9 @@ the agent’s location or model state.</p>
 </div>
 <p>An agent handle stays usable across iterations as long as the agent is present.
 A lookup for a missing ID or name raises <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.NotFoundError" title="jupedsim.NotFoundError"><code class="xref py py-class docutils literal notranslate"><span class="pre">NotFoundError</span></code></a>.
-To inspect several agents, use
-<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.agents" title="jupedsim.Simulation.agents"><code class="xref py py-meth docutils literal notranslate"><span class="pre">agents()</span></code></a> or see <a class="reference internal" href="../observe_and_react.html"><span class="doc">Observe and react during a simulation</span></a> for
-bulk and spatial queries.</p>
+To inspect several agents, use <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.agents" title="jupedsim.Simulation.agents"><code class="xref py py-meth docutils literal notranslate"><span class="pre">agents()</span></code></a>, or
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.agents_in_range" title="jupedsim.Simulation.agents_in_range"><code class="xref py py-meth docutils literal notranslate"><span class="pre">agents_in_range()</span></code></a> and
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.agents_in_polygon" title="jupedsim.Simulation.agents_in_polygon"><code class="xref py py-meth docutils literal notranslate"><span class="pre">agents_in_polygon()</span></code></a> for the agents in an area.</p>
 <p>Recipe: <a class="reference internal" href="../../cookbook/agents.html#find-agents-by-position-or-name"><span class="std std-ref">Find agents by position or name</span></a>.</p>
 </section>
 <section id="changing-the-model-state">
@@ -287,7 +286,7 @@ there is enough room for the new agent on the walkable surface.</p>
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-10</footer>
+<footer class="report-footer">Last updated 2026-12-11</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="adding_agents.html" rel="prev"><small>Previous</small>Adding agents</a><a class="book-pagenav-next" href="models.html" rel="next"><small>Next</small>Pedestrian models</a>
 </nav>
