@@ -85,6 +85,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../user_guide/agents/adding_agents.html">Adding agents</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../user_guide/agents/changing_agents.html">Changing and removing agents</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../user_guide/agents/models.html">Pedestrian models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/agents/python_models.html">Python models</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/routing/index.html">Routing</a><ul>
@@ -153,38 +154,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Grid</span>
-
-
-<div class="viewcode-block" id="AgentNumberError">
-<a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.AgentNumberError">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">AgentNumberError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="n">message</span></div>
-
-
-
-<div class="viewcode-block" id="IncorrectParameterError">
-<a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.IncorrectParameterError">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">IncorrectParameterError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="n">message</span></div>
-
-
-
-<div class="viewcode-block" id="OverlappingCirclesError">
-<a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.OverlappingCirclesError">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">OverlappingCirclesError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="n">message</span></div>
-
-
-
-<div class="viewcode-block" id="NegativeValueError">
-<a class="viewcode-back" href="../../api/jupedsim/index.html#jupedsim.NegativeValueError">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">NegativeValueError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="n">message</span></div>
-
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.pyjupedsim</span><span class="w"> </span><span class="kn">import</span> <span class="n">InvalidTypeError</span><span class="p">,</span> <span class="n">InvalidValueError</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">__intersecting_area_polygon_circle</span><span class="p">(</span><span class="n">mid_point</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">polygon</span><span class="p">):</span>
@@ -263,15 +233,14 @@
 <span class="sd">        2D coordinates</span>
 
 <span class="sd">    Raises:</span>
-<span class="sd">        :class:`AgentNumberError`: if not all agents could be placed.</span>
-<span class="sd">        :class:`IncorrectParameterError`: if polygon is not of type</span>
+<span class="sd">        :class:`~jupedsim.InvalidValueError`: if not all agents could be</span>
+<span class="sd">            placed.</span>
+<span class="sd">        :class:`~jupedsim.InvalidTypeError`: if polygon is not of type</span>
 <span class="sd">            :class:`~shapely.Polygon`</span>
 
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">shapely</span><span class="o">.</span><span class="n">Polygon</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="n">IncorrectParameterError</span><span class="p">(</span>
-            <span class="s2">"Polygon is expected to be a shapely Polygon"</span>
-        <span class="p">)</span>
+        <span class="k">raise</span> <span class="n">InvalidTypeError</span><span class="p">(</span><span class="s2">"Polygon is expected to be a shapely Polygon"</span><span class="p">)</span>
     <span class="n">box</span> <span class="o">=</span> <span class="n">__get_bounding_box</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
 
     <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
@@ -285,7 +254,7 @@
                 <span class="sa">f</span><span class="s2">"Only </span><span class="si">{</span><span class="n">created_points</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">number_of_agents</span><span class="si">}</span><span class="s2">  could be placed."</span>
                 <span class="sa">f</span><span class="s2">" density: </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">created_points</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">polygon</span><span class="o">.</span><span class="n">area</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> p/m²"</span>
             <span class="p">)</span>
-            <span class="k">raise</span> <span class="n">AgentNumberError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">InvalidValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
         <span class="n">temp_point</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">box</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]),</span>
             <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">box</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]),</span>
@@ -341,16 +310,15 @@
 <span class="sd">        2D coordinates</span>
 
 <span class="sd">    Raises:</span>
-<span class="sd">        :class:`AgentNumberError`: if not all agents could be placed.</span>
-<span class="sd">        :class:`IncorrectParameterError`: if polygon is not of type</span>
+<span class="sd">        :class:`~jupedsim.InvalidValueError`: if not all agents could be</span>
+<span class="sd">            placed.</span>
+<span class="sd">        :class:`~jupedsim.InvalidTypeError`: if polygon is not of type</span>
 <span class="sd">            :class:`~shapely.Polygon`</span>
 
 <span class="sd">    """</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">shapely</span><span class="o">.</span><span class="n">Polygon</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="n">IncorrectParameterError</span><span class="p">(</span>
-            <span class="s2">"Polygon is expected to be a shapely Polygon"</span>
-        <span class="p">)</span>
+        <span class="k">raise</span> <span class="n">InvalidTypeError</span><span class="p">(</span><span class="s2">"Polygon is expected to be a shapely Polygon"</span><span class="p">)</span>
     <span class="n">area</span> <span class="o">=</span> <span class="n">polygon</span><span class="o">.</span><span class="n">area</span>
     <span class="n">number</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">density</span> <span class="o">*</span> <span class="n">area</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">distribute_by_number</span><span class="p">(</span>
@@ -370,32 +338,30 @@
 <span class="w">    </span><span class="sd">"""checks if an input parameter is incorrect and raises an Exception"""</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">shapely</span><span class="o">.</span><span class="n">Polygon</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="n">IncorrectParameterError</span><span class="p">(</span>
-            <span class="s2">"Polygon is expected to be a shapely Polygon"</span>
-        <span class="p">)</span>
+        <span class="k">raise</span> <span class="n">InvalidTypeError</span><span class="p">(</span><span class="s2">"Polygon is expected to be a shapely Polygon"</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">center_point</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">IncorrectParameterError</span><span class="p">(</span>
+            <span class="k">raise</span> <span class="n">InvalidValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"Center_point expected a tuple of 2 numbers, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">center_point</span><span class="p">)</span><span class="si">}</span><span class="s2"> were given"</span>
             <span class="p">)</span>
     <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
         <span class="c1"># center point is no tuple or list</span>
-        <span class="k">raise</span> <span class="n">IncorrectParameterError</span><span class="p">(</span>
+        <span class="k">raise</span> <span class="n">InvalidTypeError</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"Center_point expected a tuple of 2 numbers, given Type: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">center_point</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">circle_segment_radii</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">fill_parameters</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="n">IncorrectParameterError</span><span class="p">(</span>
+        <span class="k">raise</span> <span class="n">InvalidValueError</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"the number of circle segments does not match the number of fill parameters.</span><span class="se">\n</span><span class="s2">"</span>
             <span class="sa">f</span><span class="s2">"radii given for </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">circle_segment_radii</span><span class="p">)</span><span class="si">}</span><span class="s2"> circle segments,"</span>
             <span class="sa">f</span><span class="s2">"fill parameter given for </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fill_parameters</span><span class="p">)</span><span class="si">}</span><span class="s2"> circle segments"</span>
         <span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c_s_radius</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">circle_segment_radii</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">c_s_radius</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">c_s_radius</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">NegativeValueError</span><span class="p">(</span>
+            <span class="k">raise</span> <span class="n">InvalidValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"Circle segment </span><span class="si">{</span><span class="n">c_s_radius</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> : </span><span class="si">{</span><span class="n">c_s_radius</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> is expected to be positiv"</span>
             <span class="p">)</span>
         <span class="k">if</span> <span class="n">c_s_radius</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">c_s_radius</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
-            <span class="k">raise</span> <span class="n">OverlappingCirclesError</span><span class="p">(</span>
+            <span class="k">raise</span> <span class="n">InvalidValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"inner radius bigger than/equal to outer radius</span><span class="se">\n</span><span class="s2">"</span>
                 <span class="sa">f</span><span class="s2">"a Circle segment from </span><span class="si">{</span><span class="n">c_s_radius</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">c_s_radius</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> is not possible"</span>
             <span class="p">)</span>
@@ -408,7 +374,7 @@
                 <span class="n">j</span> <span class="o">=</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span>
                 <span class="k">continue</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">OverlappingCirclesError</span><span class="p">(</span>
+                <span class="k">raise</span> <span class="n">InvalidValueError</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"the Circle from </span><span class="si">{</span><span class="n">c_s_radius</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">c_s_radius</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> overlaps with others"</span>
                 <span class="p">)</span>
 
@@ -452,11 +418,10 @@
 <span class="sd">        2D coordinates</span>
 
 <span class="sd">    Raises:</span>
-<span class="sd">        :class:`AgentNumberError`: if not all agents could be placed.</span>
-<span class="sd">        :class:`IncorrectParameterError`: if polygon is not of type</span>
+<span class="sd">        :class:`~jupedsim.InvalidValueError`: if not all agents could be</span>
+<span class="sd">            placed, or if rings in circle_segment_radii overlapp</span>
+<span class="sd">        :class:`~jupedsim.InvalidTypeError`: if polygon is not of type</span>
 <span class="sd">            :class:`~shapely.Polygon`</span>
-<span class="sd">        :class:`OverlappingCirclesError`: if rings in circle_segment_radii</span>
-<span class="sd">            overlapp</span>
 <span class="sd">    """</span>
 
     <span class="c1"># catch wrong inputs</span>
@@ -524,7 +489,7 @@
                         <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Only </span><span class="si">{</span><span class="n">placed_count</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">  could be placed."</span>
                         <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">actual density: </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">placed_count</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">placeable_area</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> p/m²"</span>
                     <span class="p">)</span>
-                    <span class="k">raise</span> <span class="n">AgentNumberError</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="n">InvalidValueError</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># placing point inside the bounding box is more likely to find a random point that is inside the circle</span>
             <span class="n">placed_count</span> <span class="o">=</span> <span class="mi">0</span>
@@ -537,7 +502,7 @@
                         <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Only </span><span class="si">{</span><span class="n">placed_count</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">  could be placed."</span>
                         <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">actual density: </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">placed_count</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">placeable_area</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> p/m²"</span>
                     <span class="p">)</span>
-                    <span class="k">raise</span> <span class="n">AgentNumberError</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="n">InvalidValueError</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
                 <span class="n">temp_point</span> <span class="o">=</span> <span class="p">(</span>
                     <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">sec_box</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">sec_box</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]),</span>
                     <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">sec_box</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">sec_box</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]),</span>
@@ -596,11 +561,10 @@
 <span class="sd">        2D coordinates</span>
 
 <span class="sd">    Raises:</span>
-<span class="sd">        :class:`AgentNumberError`: if not all agents could be placed.</span>
-<span class="sd">        :class:`IncorrectParameterError`: if polygon is not of type</span>
+<span class="sd">        :class:`~jupedsim.InvalidValueError`: if not all agents could be</span>
+<span class="sd">            placed, or if rings in circle_segment_radii overlapp</span>
+<span class="sd">        :class:`~jupedsim.InvalidTypeError`: if polygon is not of type</span>
 <span class="sd">            :class:`~shapely.Polygon`</span>
-<span class="sd">        :class:`OverlappingCirclesError`: if rings in circle_segment_radii</span>
-<span class="sd">            overlapp</span>
 <span class="sd">    """</span>
 
     <span class="n">__catch_wrong_inputs</span><span class="p">(</span>
@@ -669,20 +633,19 @@
 <span class="sd">        2D coordinates</span>
 
 <span class="sd">    Raises:</span>
-<span class="sd">        :class:`AgentNumberError`: if not all agents could be placed.</span>
-<span class="sd">        :class:`IncorrectParameterError`: if polygon is not of type</span>
+<span class="sd">        :class:`~jupedsim.InvalidValueError`: if not all agents could be</span>
+<span class="sd">            placed.</span>
+<span class="sd">        :class:`~jupedsim.InvalidTypeError`: if polygon is not of type</span>
 <span class="sd">            :class:`~shapely.Polygon`</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">shapely</span><span class="o">.</span><span class="n">Polygon</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="n">IncorrectParameterError</span><span class="p">(</span>
-            <span class="s2">"Polygon is expected to be a shapely Polygon"</span>
-        <span class="p">)</span>
+        <span class="k">raise</span> <span class="n">InvalidTypeError</span><span class="p">(</span><span class="s2">"Polygon is expected to be a shapely Polygon"</span><span class="p">)</span>
     <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
     <span class="c1"># Shrinking the polygon up front turns the "distance to boundary" constraint</span>
     <span class="c1"># into a plain point-in-polygon test for all subsequent samples.</span>
     <span class="n">polygon_buffered</span> <span class="o">=</span> <span class="n">polygon</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="o">-</span><span class="n">distance_to_polygon</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">polygon_buffered</span><span class="o">.</span><span class="n">is_empty</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">IncorrectParameterError</span><span class="p">(</span>
+        <span class="k">raise</span> <span class="n">InvalidValueError</span><span class="p">(</span>
             <span class="s2">"distance_to_polygon is too large for this polygon."</span>
         <span class="p">)</span>
 
@@ -712,7 +675,7 @@
             <span class="k">break</span>
 
     <span class="k">if</span> <span class="n">initial_sample</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">IncorrectParameterError</span><span class="p">(</span>
+        <span class="k">raise</span> <span class="n">InvalidValueError</span><span class="p">(</span>
             <span class="s2">"The first point could not be placed inside the polygon."</span>
             <span class="s2">" Check if there is enough space for agents provided inside the polygon"</span>
         <span class="p">)</span>
@@ -814,8 +777,9 @@
 <span class="sd">        2D coordinates</span>
 
 <span class="sd">    Raises:</span>
-<span class="sd">        :class:`AgentNumberError`: if not all agents could be placed.</span>
-<span class="sd">        :class:`IncorrectParameterError`: if polygon is not of type</span>
+<span class="sd">        :class:`~jupedsim.InvalidValueError`: if not all agents could be</span>
+<span class="sd">            placed.</span>
+<span class="sd">        :class:`~jupedsim.InvalidTypeError`: if polygon is not of type</span>
 <span class="sd">            :class:`~shapely.Polygon`</span>
 <span class="sd">    """</span>
     <span class="n">samples</span> <span class="o">=</span> <span class="n">distribute_until_filled</span><span class="p">(</span>

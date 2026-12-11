@@ -91,6 +91,7 @@
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Adding agents</a></li>
 <li class="toctree-l3"><a class="reference internal" href="changing_agents.html">Changing and removing agents</a></li>
 <li class="toctree-l3"><a class="reference internal" href="models.html">Pedestrian models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python_models.html">Python models</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../routing/index.html">Routing</a><ul>
@@ -288,7 +289,7 @@ adding it and keep the defaults for the other values.</p>
 Use <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.distribute_by_number" title="jupedsim.distribute_by_number"><code class="xref py py-func docutils literal notranslate"><span class="pre">distribute_by_number()</span></code></a> to calculate a fixed number of
 starting positions or <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.distribute_by_density" title="jupedsim.distribute_by_density"><code class="xref py py-func docutils literal notranslate"><span class="pre">distribute_by_density()</span></code></a> to reach a target
 density within a Shapely polygon. Both functions return a list of <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> points.
-The distribution can fail with <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.AgentNumberError" title="jupedsim.AgentNumberError"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentNumberError</span></code></a> if the
+The distribution can fail with <code class="xref py py-class docutils literal notranslate"><span class="pre">AgentNumberError</span></code> if the
 requested number of agents cannot be placed within the spacing constraints.</p>
 <p>To control placement within the polygon, set <code class="docutils literal notranslate"><span class="pre">distance_to_agents</span></code> for the
 minimum center-to-center distance between agents and <code class="docutils literal notranslate"><span class="pre">distance_to_polygon</span></code> for

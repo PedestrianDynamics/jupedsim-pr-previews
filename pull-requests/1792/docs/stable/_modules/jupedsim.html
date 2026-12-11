@@ -85,6 +85,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/adding_agents.html">Adding agents</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/changing_agents.html">Changing and removing agents</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/models.html">Pedestrian models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/python_models.html">Python models</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/routing/index.html">Routing</a><ul>
@@ -154,10 +155,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.convenience</span><span class="w"> </span><span class="kn">import</span> <span class="n">circle_to_polygon</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.custom_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">CustomOperationalModel</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.distributions</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">AgentNumberError</span><span class="p">,</span>
-    <span class="n">IncorrectParameterError</span><span class="p">,</span>
-    <span class="n">NegativeValueError</span><span class="p">,</span>
-    <span class="n">OverlappingCirclesError</span><span class="p">,</span>
     <span class="n">distribute_by_density</span><span class="p">,</span>
     <span class="n">distribute_by_number</span><span class="p">,</span>
     <span class="n">distribute_by_percentage</span><span class="p">,</span>
@@ -249,7 +246,6 @@
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"AGENT_LOCATION"</span><span class="p">,</span>
     <span class="s2">"Agent"</span><span class="p">,</span>
-    <span class="s2">"AgentNumberError"</span><span class="p">,</span>
     <span class="s2">"AgentStep"</span><span class="p">,</span>
     <span class="s2">"AgentView"</span><span class="p">,</span>
     <span class="s2">"AnticipationVelocityModel"</span><span class="p">,</span>
@@ -271,16 +267,13 @@
     <span class="s2">"GeometryBuilder"</span><span class="p">,</span>
     <span class="s2">"Hdf5TrajectoryLoader"</span><span class="p">,</span>
     <span class="s2">"Hdf5TrajectoryWriter"</span><span class="p">,</span>
-    <span class="s2">"IncorrectParameterError"</span><span class="p">,</span>
     <span class="s2">"InvalidTypeError"</span><span class="p">,</span>
     <span class="s2">"InvalidValueError"</span><span class="p">,</span>
     <span class="s2">"JupedsimInternalError"</span><span class="p">,</span>
     <span class="s2">"LeastTargetedTransition"</span><span class="p">,</span>
     <span class="s2">"Location"</span><span class="p">,</span>
-    <span class="s2">"NegativeValueError"</span><span class="p">,</span>
     <span class="s2">"NeighborView"</span><span class="p">,</span>
     <span class="s2">"NotFoundError"</span><span class="p">,</span>
-    <span class="s2">"OverlappingCirclesError"</span><span class="p">,</span>
     <span class="s2">"Region"</span><span class="p">,</span>
     <span class="s2">"RemovalRecord"</span><span class="p">,</span>
     <span class="s2">"RoundRobinTransition"</span><span class="p">,</span>

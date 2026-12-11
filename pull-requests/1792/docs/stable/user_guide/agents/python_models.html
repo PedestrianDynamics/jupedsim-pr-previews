@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
+    <title>Python models &#8212; JuPedSim  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tokens.css?v=2abdcacb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/content.css?v=f72f0f1e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=33aa4c3e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/components.css?v=11098594" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments-dark.css?v=37dd6961" />
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="../../_static/theme.js?v=385cc215"></script>
+    <script defer="defer" src="../../_static/search.js?v=322617c8"></script>
+    <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/agents/python_models.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Routing" href="../routing/index.html" />
+    <link rel="prev" title="Pedestrian models" href="models.html" />
+ 
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
+  </head><body>
+<input type="checkbox" class="book-control" id="menu-control" aria-label="Toggle navigation" aria-controls="book-menu">
+<input type="checkbox" class="book-control" id="search-control" aria-label="Show search">
+<input type="checkbox" class="book-control" id="toc-control" aria-label="Toggle table of contents" aria-controls="book-toc">
+<label for="menu-control" class="book-overlay book-overlay-menu" aria-hidden="true"></label>
+<label for="toc-control" class="book-overlay book-overlay-toc" aria-hidden="true"></label>
+<header class="site-bar">
+<div class="site-bar-inner">
+<label for="menu-control" class="site-bar-btn site-bar-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+<a class="book-brand" href="/pull-requests/1792/" aria-label="JuPedSim"><img class="book-logo book-logo-light" src="../../_static/jupedsim-mark-light.svg" alt="JuPedSim" width="737" height="200"><img class="book-logo book-logo-dark" src="../../_static/jupedsim-mark-dark.svg" alt="" aria-hidden="true" width="737" height="200"></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
+<form class="book-search" action="../../search.html" method="get" role="search">
+<input type="search" id="book-search-input" name="q" data-pagefind="/pull-requests/1792/pagefind/pagefind.js" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul class="book-search-results" id="book-search-results" hidden></ul>
+</form>
+<button type="button" id="book-theme-toggle" class="book-theme-toggle bracket-label" aria-live="polite">Theme: auto</button>
+<ul class="site-bar-links">
+<li><a href="https://github.com/PedestrianDynamics/jupedsim" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a></li>
+<li><a href="https://doi.org/10.5281/zenodo.1293771" aria-label="Zenodo (all versions, DOI)" title="Zenodo (all versions, DOI)"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.5 3v1.6h4.6L4.3 10.6V12h7.2v-1.6H6.8l4.7-5V4Z"/></svg></a></li>
+</ul>
+<label for="toc-control" class="site-bar-btn site-bar-toc" aria-label="On this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></label>
+</div>
+</header>
+<main class="book">
+<aside class="book-menu" id="book-menu"><nav class="site-nav-drawer" aria-label="Site (menu)">
+<ul>
+<li><a class="bracket-label" href="/pull-requests/1792/articles/">[Articles]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/notes/">[Dev Notes]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/stable/" aria-current="page">[Docs]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/vv/stable/">[V+V]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1792/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+</ul>
+</nav>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1792/docs/versions.json" data-match="v2.0.0" data-page="user_guide/agents/python_models.html" hidden></select>
+<nav class="book-tree" aria-label="Documentation">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../simulation.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/index.html">Geometry</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/regions.html">Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/connecting_regions.html">Connecting regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/locations.html">Locations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/from_files.html">Floor plans from files</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Agents</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="adding_agents.html">Adding agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="changing_agents.html">Changing and removing agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="models.html">Pedestrian models</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Python models</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../routing/index.html">Routing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../routing/targets_and_routes.html">Targets and transitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../routing/route_branching.html">Strategies for route branching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../routing/change_target.html">Change an agent’s target during a simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../routing/pathfinding.html">Control pathfinding</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../output.html">Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/output.html">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/index.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html">Movement around Corners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/motivation.html">Modelling Motivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/single-file.html">Simulating Single-File Movement</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../citation/citation.html">Cite JuPedSim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../disclaimer.html">Disclaimer</a></li>
+</ul>
+
+</nav>
+</aside>
+<div class="book-page">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Python models">
+<header class="report-header">
+<p class="report-kicker">Docs</p>
+<h1 class="report-title">Python models</h1>
+</header>
+<div class="report-body" data-pagefind-body>
+<!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
+<section class="tex2jax_ignore mathjax_ignore" id="python-models">
+<h1>Python models<a class="headerlink" href="#python-models" title="Link to this heading">#</a></h1>
+<p>Besides the <a class="reference internal" href="models.html#built-in-models"><span class="std std-ref">built-in models</span></a>, <em>JuPedSim</em> can run
+pedestrian models written in Python. This allows you to write your own model
+without touching the <em>JuPedSim</em> source code. Please note that Python models
+are much slower than the built-in models and are meant for research or
+prototyping.</p>
+<section id="developing-a-model">
+<h2>Developing a model<a class="headerlink" href="#developing-a-model" title="Link to this heading">#</a></h2>
+<p>This section develops a simplified version of the
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.SocialForceModel" title="jupedsim.SocialForceModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SocialForceModel</span></code></a> in four steps:</p>
+<ol class="arabic simple">
+<li><p>agents walk towards their target</p></li>
+<li><p>agents keep their distance to neighbors and walls</p></li>
+<li><p>agents move with random fluctuations</p></li>
+<li><p>optional: the model checks new agents.</p></li>
+</ol>
+<p>It is important to note that this model just shows the interface. This is no
+production-grade model.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The complete social force model is described in detail on
+<a class="reference external" href="https://pedestriandynamics.org/models/social_force_model/">PedestrianDynamics</a>.</p>
+</div>
+<p>The behavior of agents at a bottleneck is typically critical when developing
+models. Therefore we will use a room with a corridor to the exit and twelve
+agents throughout this page.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">dataclasses</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.notebook_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_simulation</span>
+
+<span class="n">builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+<span class="n">room</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">Polygon</span><span class="p">(</span>
+        <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">2.4</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">2.4</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">)]</span>
+    <span class="p">),</span>
+    <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">geometry</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="n">start_positions</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">distribute_by_number</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">),</span>
+    <span class="n">number_of_agents</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
+    <span class="n">distance_to_agents</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
+    <span class="n">distance_to_polygon</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">add_agents</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+    <span class="n">exit_target</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+        <span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">9.6</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">2.4</span><span class="p">),</span> <span class="n">room</span><span class="p">)])</span>
+    <span class="p">)</span>
+    <span class="n">route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">exit_target</span><span class="p">)]</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">start_positions</span><span class="p">:</span>
+        <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">room</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">route</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">state</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">route</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_and_plot</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">until</span><span class="o">=</span><span class="mf">5.0</span><span class="p">):</span>
+    <span class="n">ids</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_locations</span><span class="p">()</span>
+    <span class="n">paths</span> <span class="o">=</span> <span class="p">{</span><span class="n">agent_id</span><span class="p">:</span> <span class="p">[</span><span class="n">position</span><span class="p">[:</span><span class="mi">2</span><span class="p">]]</span> <span class="k">for</span> <span class="n">agent_id</span><span class="p">,</span> <span class="n">position</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">xyz</span><span class="p">)}</span>
+    <span class="k">while</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_count</span><span class="p">()</span> <span class="ow">and</span> <span class="n">simulation</span><span class="o">.</span><span class="n">elapsed_time</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">until</span><span class="p">:</span>
+        <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">()</span>
+        <span class="n">ids</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_locations</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">agent_id</span><span class="p">,</span> <span class="n">position</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">xyz</span><span class="p">):</span>
+            <span class="n">paths</span><span class="p">[</span><span class="n">agent_id</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">position</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">plot_simulation</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">path</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C2"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agents</span><span class="p">():</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+            <span class="n">Circle</span><span class="p">(</span>
+                <span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">,</span>
+                <span class="n">agent</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">radius</span><span class="p">,</span>
+                <span class="n">facecolor</span><span class="o">=</span><span class="s2">"C0"</span><span class="p">,</span>
+                <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"0.2"</span><span class="p">,</span>
+                <span class="n">zorder</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"x / m"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"y / m"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<section id="walking-towards-the-target">
+<h3>Walking towards the target<a class="headerlink" href="#walking-towards-the-target" title="Link to this heading">#</a></h3>
+<p>Like a built-in model, a Python model has a model and a model state, as
+explained in <a class="reference internal" href="models.html#model-and-model-state"><span class="std std-ref">Model and model state</span></a>. Each is a class of its own:</p>
+<ul class="simple">
+<li><p>The <strong>model state</strong> holds the values of one agent. While any class works,
+a frozen dataclass is a good choice, because its instances should not be
+changed directly.</p></li>
+<li><p>The <strong>model</strong> subclasses <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.CustomOperationalModel" title="jupedsim.CustomOperationalModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CustomOperationalModel</span></code></a> and
+implements <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.CustomOperationalModel.compute_next_state" title="jupedsim.CustomOperationalModel.compute_next_state"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compute_next_state()</span></code></a>.
+Parameters shared by all agents go to its constructor.</p></li>
+</ul>
+<p id="compute-next-state">In every iteration, the simulation calls <code class="docutils literal notranslate"><span class="pre">compute_next_state(state,</span> <span class="pre">step)</span></code>
+once per agent. <code class="docutils literal notranslate"><span class="pre">state</span></code> is the agent’s current model state and <code class="docutils literal notranslate"><span class="pre">step</span></code> an
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.AgentStep" title="jupedsim.AgentStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentStep</span></code></a>, which describes what the agent perceives in
+this iteration. The method returns the agent’s new state and its horizontal
+movement <code class="docutils literal notranslate"><span class="pre">(dx,</span> <span class="pre">dy)</span></code> in this iteration.</p>
+<p>Our first model only has the driving term of the social force model. It
+accelerates the agent towards its desired velocity, the desired speed
+<span class="math notranslate nohighlight">\(v_0\)</span> along the route direction <span class="math notranslate nohighlight">\(\mathbf{e}\)</span>, within the reaction time
+<span class="math notranslate nohighlight">\(\tau\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{a} = \frac{v_0\,\mathbf{e} - \mathbf{v}}{\tau}\]</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="nd">@dataclasses</span><span class="o">.</span><span class="n">dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimpleSocialForceState</span><span class="p">:</span>
+    <span class="n">velocity</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">desired_speed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.2</span>
+    <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DrivingForceModel</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">CustomOperationalModel</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reaction_time</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reaction_time</span> <span class="o">=</span> <span class="n">reaction_time</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">acceleration</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">step</span><span class="p">):</span>
+        <span class="n">desired_velocity</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">desired_speed</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">route_orientation</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">desired_velocity</span> <span class="o">-</span> <span class="n">state</span><span class="o">.</span><span class="n">velocity</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">reaction_time</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_next_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">step</span><span class="p">):</span>
+        <span class="n">velocity</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">velocity</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">acceleration</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span> <span class="o">*</span> <span class="n">step</span><span class="o">.</span><span class="n">dt</span>
+        <span class="n">new_state</span> <span class="o">=</span> <span class="n">dataclasses</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">velocity</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">velocity</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">new_state</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">velocity</span> <span class="o">*</span> <span class="n">step</span><span class="o">.</span><span class="n">dt</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">step.route_orientation</span></code> is the unit vector along the route to the agent’s
+next target and <code class="docutils literal notranslate"><span class="pre">step.dt</span></code> the duration of the iteration in seconds, which you
+set when <a class="reference internal" href="../simulation.html#creating-a-simulation"><span class="std std-ref">creating the simulation</span></a>. A model
+implementation is not allowed to change <code class="docutils literal notranslate"><span class="pre">state</span></code>. Instead, it returns a new
+state. Here we use <code class="docutils literal notranslate"><span class="pre">dataclasses.replace()</span></code> to do so.</p>
+<p>You pass a Python model and its states to the simulation like any built-in
+model:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">DrivingForceModel</span><span class="p">(),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">)</span>
+<span class="n">add_agents</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">SimpleSocialForceState</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Route(id=1, name='')
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">run_and_plot</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<figure class="align-default" id="id1">
+<img alt="Twelve paths run straight from the left part of the room towards the corridor and merge into one line. The agents overlap in front of and inside the corridor." src="../../_images/f8407e2dccc078b4bfe107a1a5d50bfb4c4ab59a0ed81571ead26a3c624d9f9f.png" />
+<figcaption>
+<p><span class="caption-text">With the driving term only, the agents walk straight to the exit and overlap.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+</div>
+<p>The agents walk straight to the exit and overlap, because the model does not
+know about neighbors and walls yet. We will fix this in the next section.</p>
+</section>
+<section id="keeping-distance-to-neighbors-and-walls">
+<h3>Keeping distance to neighbors and walls<a class="headerlink" href="#keeping-distance-to-neighbors-and-walls" title="Link to this heading">#</a></h3>
+<p>The second model adds a repulsion from neighbors and walls that decreases
+exponentially with the gap between the agent and the other agent or wall.
+The agent perceives its surroundings relative to its own position:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.AgentView.other_agents_in_range" title="jupedsim.AgentView.other_agents_in_range"><code class="xref py py-meth docutils literal notranslate"><span class="pre">other_agents_in_range()</span></code></a> returns the neighbors
+within a radius. <code class="docutils literal notranslate"><span class="pre">relative_position</span></code> points from the agent to the neighbor,
+<code class="docutils literal notranslate"><span class="pre">state</span></code> is the neighbor’s model state. Typically, neighbors are filtered
+by visibility. The code below does this by passing
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.AgentView.no_geometry_between" title="jupedsim.AgentView.no_geometry_between"><code class="xref py py-meth docutils literal notranslate"><span class="pre">no_geometry_between()</span></code></a> as a filter.</p></li>
+<li><p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.AgentView.walls_in_range" title="jupedsim.AgentView.walls_in_range"><code class="xref py py-meth docutils literal notranslate"><span class="pre">walls_in_range()</span></code></a> returns the walls within a
+distance. <code class="docutils literal notranslate"><span class="pre">distance</span></code> is the distance to the closest point of the wall,
+<code class="docutils literal notranslate"><span class="pre">normal</span></code> the unit vector from the wall towards the agent.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SimpleSocialForceModel</span><span class="p">(</span><span class="n">DrivingForceModel</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reaction_time</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">force_range</span><span class="o">=</span><span class="mf">0.2</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">reaction_time</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">strength</span> <span class="o">=</span> <span class="n">strength</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">force_range</span> <span class="o">=</span> <span class="n">force_range</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">repulsion</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gap</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">strength</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">gap</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">force_range</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">acceleration</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">step</span><span class="p">):</span>
+        <span class="n">acceleration</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">acceleration</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">neighbor</span> <span class="ow">in</span> <span class="n">step</span><span class="o">.</span><span class="n">other_agents_in_range</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">step</span><span class="o">.</span><span class="n">no_geometry_between</span><span class="p">):</span>
+            <span class="n">offset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">neighbor</span><span class="o">.</span><span class="n">relative_position</span><span class="p">)</span>
+            <span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">offset</span><span class="p">)</span>
+            <span class="n">gap</span> <span class="o">=</span> <span class="n">distance</span> <span class="o">-</span> <span class="n">state</span><span class="o">.</span><span class="n">radius</span> <span class="o">-</span> <span class="n">neighbor</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">radius</span>
+            <span class="n">acceleration</span> <span class="o">-=</span> <span class="bp">self</span><span class="o">.</span><span class="n">repulsion</span><span class="p">(</span><span class="n">gap</span><span class="p">)</span> <span class="o">*</span> <span class="n">offset</span> <span class="o">/</span> <span class="n">distance</span>
+        <span class="k">for</span> <span class="n">wall</span> <span class="ow">in</span> <span class="n">step</span><span class="o">.</span><span class="n">walls_in_range</span><span class="p">(</span><span class="mf">1.0</span><span class="p">):</span>
+            <span class="n">gap</span> <span class="o">=</span> <span class="n">wall</span><span class="o">.</span><span class="n">distance</span> <span class="o">-</span> <span class="n">state</span><span class="o">.</span><span class="n">radius</span>
+            <span class="n">acceleration</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">repulsion</span><span class="p">(</span><span class="n">gap</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">wall</span><span class="o">.</span><span class="n">normal</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">acceleration</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">SimpleSocialForceModel</span><span class="p">(),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">)</span>
+<span class="n">add_agents</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">SimpleSocialForceState</span><span class="p">())</span>
+<span class="n">run_and_plot</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<figure class="align-default" id="id2">
+<img alt="Twelve paths run from the left part of the room towards the corridor. The agents keep their distance to each other and queue in front of the corridor." src="../../_images/bb678fe98fa67871e7f9814c28852b691ce51825d61f31814959811edfa059f6.png" />
+<figcaption>
+<p><span class="caption-text">With the repulsion from neighbors and walls, the agents keep their distance and queue in front of the corridor.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><code class="docutils literal notranslate"><span class="pre">compute_next_state()</span></code> for any agent is based on the <code class="docutils literal notranslate"><span class="pre">state</span></code> at the start of
+the iteration. This includes the states of the neighbors. Therefore, the result
+does not depend on the order in which the agents are computed.</p>
+</div>
+</section>
+<section id="adding-random-fluctuations">
+<h3>Adding random fluctuations<a class="headerlink" href="#adding-random-fluctuations" title="Link to this heading">#</a></h3>
+<p>Some models need random numbers, for example to free agents that are stuck.
+The built-in <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.AnticipationVelocityModel" title="jupedsim.AnticipationVelocityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnticipationVelocityModel</span></code></a> and
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.WarpDriverModel" title="jupedsim.WarpDriverModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">WarpDriverModel</span></code></a> do so. At the same time, a simulation has
+to be reproducible: the same input and the same seed must give the same
+result. Our third model adds a random acceleration and shows how to achieve
+both.</p>
+<p>To make the simulation reproducible, the random numbers have to depend on a
+seed. If each agent has its own random number stream instead of one
+generator for the whole model, its numbers depend only on its own stream,
+not on the order in which the agents are computed. Both built-in models
+above work the same way.</p>
+<p><a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.CustomOperationalModel.seed_agent_state" title="jupedsim.CustomOperationalModel.seed_agent_state"><code class="xref py py-meth docutils literal notranslate"><span class="pre">seed_agent_state()</span></code></a> is the place to
+create the stream. The simulation calls it once for every agent you add, in
+the order of the <code class="docutils literal notranslate"><span class="pre">add_agent()</span></code> calls, and the agent starts with the state it
+returns:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="nd">@dataclasses</span><span class="o">.</span><span class="n">dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NoisySocialForceState</span><span class="p">(</span><span class="n">SimpleSocialForceState</span><span class="p">):</span>
+    <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">dataclasses</span><span class="o">.</span><span class="n">field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compare</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">NoisySocialForceModel</span><span class="p">(</span><span class="n">SimpleSocialForceModel</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seed</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">noise</span> <span class="o">=</span> <span class="n">noise</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seeds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">SeedSequence</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">seed_agent_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seeds</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">dataclasses</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">acceleration</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">step</span><span class="p">):</span>
+        <span class="n">acceleration</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">acceleration</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+        <span class="c1"># 1/sqrt(dt) keeps the effect of the noise over time</span>
+        <span class="c1"># the same for any step size.</span>
+        <span class="n">fluctuation</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">noise</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">dt</span><span class="p">)</span> <span class="o">*</span> <span class="n">state</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">acceleration</span> <span class="o">+</span> <span class="n">fluctuation</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Drawing a number advances the generator in the state. This is the one
+change of a state in place that is safe, because only the agent itself
+draws from its stream.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">NoisySocialForceModel</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">)</span>
+<span class="n">add_agents</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">NoisySocialForceState</span><span class="p">())</span>
+<span class="n">run_and_plot</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<figure class="align-default" id="id3">
+<img alt="Twelve wavy paths run from the left part of the room towards the corridor. The agents keep their distance to each other." src="../../_images/23cdba15ee284289c2ab3a61880aca900071410b8fe28e866185c437569ae15a.png" />
+<figcaption>
+<p><span class="caption-text">With random fluctuations, the paths become irregular.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+</div>
+<p>The same seed gives the same result, a different seed a different one:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">positions_after_3s</span><span class="p">(</span><span class="n">seed</span><span class="p">):</span>
+    <span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="n">NoisySocialForceModel</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span>
+    <span class="p">)</span>
+    <span class="n">add_agents</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">NoisySocialForceState</span><span class="p">())</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_locations</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">xyz</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">positions_after_3s</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">positions_after_3s</span><span class="p">(</span><span class="mi">1</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">positions_after_3s</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">positions_after_3s</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>False
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="validating-new-agents">
+<h3>Validating new agents<a class="headerlink" href="#validating-new-agents" title="Link to this heading">#</a></h3>
+<p>When you add an agent, the simulation calls the model’s
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.CustomOperationalModel.check_model_constraint" title="jupedsim.CustomOperationalModel.check_model_constraint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check_model_constraint()</span></code></a>, before
+<code class="docutils literal notranslate"><span class="pre">seed_agent_state()</span></code>. This lets the model check whether the agent can start
+at its position. A typical check is whether the agent overlaps with a
+neighbor or a wall. To reject the agent, the method raises an
+exception, which <code class="docutils literal notranslate"><span class="pre">add_agent()</span></code> passes on. The method receives an
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.AgentView" title="jupedsim.AgentView"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentView</span></code></a>, which offers the same queries of the
+surroundings as <code class="docutils literal notranslate"><span class="pre">step</span></code> does for
+<a class="reference internal" href="#compute-next-state"><code class="docutils literal notranslate"><span class="pre">compute_next_state()</span></code></a>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ValidatedSocialForceModel</span><span class="p">(</span><span class="n">NoisySocialForceModel</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_model_constraint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">view</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">neighbor</span> <span class="ow">in</span> <span class="n">view</span><span class="o">.</span><span class="n">other_agents_in_range</span><span class="p">(</span><span class="mf">2.0</span><span class="p">):</span>
+            <span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">neighbor</span><span class="o">.</span><span class="n">relative_position</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">distance</span> <span class="o">&lt;</span> <span class="n">state</span><span class="o">.</span><span class="n">radius</span> <span class="o">+</span> <span class="n">neighbor</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">radius</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Agent overlaps with a neighbor </span><span class="si">{</span><span class="n">distance</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> m away"</span>
+                <span class="p">)</span>
+        <span class="k">if</span> <span class="n">view</span><span class="o">.</span><span class="n">walls_in_range</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">radius</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Agent overlaps with a wall"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Given our implementation above, an agent placed 0.1 m next to another one is
+rejected:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">ValidatedSocialForceModel</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span>
+<span class="p">)</span>
+<span class="n">route</span> <span class="o">=</span> <span class="n">add_agents</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">NoisySocialForceState</span><span class="p">())</span>
+<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">start_positions</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span>
+        <span class="n">room</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">route</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">NoisySocialForceState</span><span class="p">()</span>
+    <span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Agent overlaps with a neighbor 0.10 m away
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="rules">
+<h2>Rules<a class="headerlink" href="#rules" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Never change a state in place, neither the agent’s nor a neighbor’s.
+Return a new state from <code class="docutils literal notranslate"><span class="pre">compute_next_state()</span></code>. Returning <code class="docutils literal notranslate"><span class="pre">state</span></code> itself
+raises an error.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">step</span></code> and everything you get from it are valid only during the call.
+Do not store them.</p></li>
+<li><p>Do not change the simulation from within the model: adding, removing or
+rerouting agents raises <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.SimulationError" title="jupedsim.SimulationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationError</span></code></a>.</p></li>
+</ul>
+</section>
+<section id="community-models">
+<h2>Community models<a class="headerlink" href="#community-models" title="Link to this heading">#</a></h2>
+<p>The module <code class="docutils literal notranslate"><span class="pre">jupedsim.models</span></code> contains Python models contributed by the
+community. They are not maintained or validated by the <em>JuPedSim</em> team.
+The
+<a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/blob/master/python_modules/jupedsim/jupedsim/models/README.md">README</a>
+lists the models with their publications. The docstring of each model
+provides equations, parameters and known limitations.</p>
+</section>
+<section id="going-further">
+<h2>Going further<a class="headerlink" href="#going-further" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>A complete Python social force model, with body force and friction:
+<a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/blob/master/python_modules/jupedsim_examples/jupedsim_examples/models/pysocial_force.py"><code class="docutils literal notranslate"><span class="pre">pysocial_force.py</span></code></a>.</p></li>
+<li><p>A minimal model in the Cookbook:
+<a class="reference internal" href="../../cookbook/models.html#write-your-own-movement-model-in-python"><span class="std std-ref">Write your own movement model in Python</span></a>.</p></li>
+<li><p>To delegate to a built-in model, see
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.AgentStep.with_neighbor_state_mapping" title="jupedsim.AgentStep.with_neighbor_state_mapping"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_neighbor_state_mapping()</span></code></a> and
+<a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.CustomOperationalModel.seed_agent_state" title="jupedsim.CustomOperationalModel.seed_agent_state"><code class="xref py py-meth docutils literal notranslate"><span class="pre">seed_agent_state()</span></code></a>.</p></li>
+<li><p>To contribute a model to <code class="docutils literal notranslate"><span class="pre">jupedsim.models</span></code>, see its
+<a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/blob/master/python_modules/jupedsim/jupedsim/models/README.md">README</a>.</p></li>
+</ul>
+</section>
+</section>
+
+</div>
+<footer class="report-footer">Last updated 2026-12-11</footer>
+</article>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="models.html" rel="prev"><small>Previous</small>Pedestrian models</a><a class="book-pagenav-next" href="../routing/index.html" rel="next"><small>Next</small>Routing</a>
+</nav>
+</div>
+<aside class="book-toc" id="book-toc">
+<p class="book-toc-title">On this page</p>
+<nav id="TableOfContents">
+<ul>
+<li><a class="reference internal" href="#">Python models</a><ul>
+<li><a class="reference internal" href="#developing-a-model">Developing a model</a><ul>
+<li><a class="reference internal" href="#walking-towards-the-target">Walking towards the target</a></li>
+<li><a class="reference internal" href="#keeping-distance-to-neighbors-and-walls">Keeping distance to neighbors and walls</a></li>
+<li><a class="reference internal" href="#adding-random-fluctuations">Adding random fluctuations</a></li>
+<li><a class="reference internal" href="#validating-new-agents">Validating new agents</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#rules">Rules</a></li>
+<li><a class="reference internal" href="#community-models">Community models</a></li>
+<li><a class="reference internal" href="#going-further">Going further</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+</aside>
+</main><footer class="site-footer"><div class="site-footer-inner">
+<p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1792/#cite-jupedsim">Cite</a></li><li><a href="/pull-requests/1792/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1792/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+</div></footer>
+  </body>
+</html>

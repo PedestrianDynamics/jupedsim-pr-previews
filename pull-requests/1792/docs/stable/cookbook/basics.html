@@ -91,6 +91,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/adding_agents.html">Adding agents</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/changing_agents.html">Changing and removing agents</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/models.html">Pedestrian models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/python_models.html">Python models</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/routing/index.html">Routing</a><ul>
@@ -289,8 +290,7 @@ Here they go to Python’s <a class="reference external" href="https://docs.pyth
 </section>
 <section id="catch-errors">
 <h2>Catch errors<a class="headerlink" href="#catch-errors" title="Link to this heading">#</a></h2>
-<p>Invalid input raises a <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.SimulationError" title="jupedsim.SimulationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationError</span></code></a> with a message that says what is wrong: an agent too close to a wall, a location outside its region or a parameter out of range.
-The <code class="docutils literal notranslate"><span class="pre">distribute_*</span></code> functions raise their own errors, for example <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.AgentNumberError" title="jupedsim.AgentNumberError"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentNumberError</span></code></a> when not all agents fit:</p>
+<p>Invalid input raises a <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.SimulationError" title="jupedsim.SimulationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationError</span></code></a> with a message that says what is wrong: an agent too close to a wall, a location outside its region or a parameter out of range:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
 
@@ -329,7 +329,7 @@ The <code class="docutils literal notranslate"><span class="pre">distribute_*</s
         <span class="n">distance_to_polygon</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
         <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="p">)</span>
-<span class="k">except</span> <span class="n">jps</span><span class="o">.</span><span class="n">AgentNumberError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<span class="k">except</span> <span class="n">jps</span><span class="o">.</span><span class="n">SimulationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Not enough space: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># A failed add_agent leaves the simulation unchanged.</span>

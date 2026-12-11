@@ -91,6 +91,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../user_guide/agents/adding_agents.html">Adding agents</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../user_guide/agents/changing_agents.html">Changing and removing agents</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../user_guide/agents/models.html">Pedestrian models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/agents/python_models.html">Python models</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/routing/index.html">Routing</a><ul>
@@ -381,30 +382,6 @@
 </tbody>
 </table>
 <dl class="py exception">
-<dt class="sig sig-object py" id="jupedsim.AgentNumberError">
-<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">AgentNumberError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/jupedsim/distributions.html#AgentNumberError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#jupedsim.AgentNumberError" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
-<p>Inappropriate argument value (of correct type).</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="jupedsim.AgentNumberError.message">
-<span class="sig-name descname"><span class="pre">message</span></span><a class="headerlink" href="#jupedsim.AgentNumberError.message" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="py exception">
-<dt class="sig sig-object py" id="jupedsim.IncorrectParameterError">
-<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">IncorrectParameterError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/jupedsim/distributions.html#IncorrectParameterError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#jupedsim.IncorrectParameterError" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
-<p>Inappropriate argument value (of correct type).</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="jupedsim.IncorrectParameterError.message">
-<span class="sig-name descname"><span class="pre">message</span></span><a class="headerlink" href="#jupedsim.IncorrectParameterError.message" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="py exception">
 <dt class="sig sig-object py" id="jupedsim.InvalidTypeError">
 <em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">InvalidTypeError</span></span><a class="headerlink" href="#jupedsim.InvalidTypeError" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#jupedsim.SimulationError" title="jupedsim.SimulationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SimulationError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TypeError</span></code></a></p>
@@ -431,35 +408,11 @@ JuPedSim, please report it.</p>
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="jupedsim.NegativeValueError">
-<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NegativeValueError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/jupedsim/distributions.html#NegativeValueError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#jupedsim.NegativeValueError" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
-<p>Inappropriate argument value (of correct type).</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="jupedsim.NegativeValueError.message">
-<span class="sig-name descname"><span class="pre">message</span></span><a class="headerlink" href="#jupedsim.NegativeValueError.message" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="py exception">
 <dt class="sig sig-object py" id="jupedsim.NotFoundError">
 <em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NotFoundError</span></span><a class="headerlink" href="#jupedsim.NotFoundError" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#jupedsim.SimulationError" title="jupedsim.SimulationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SimulationError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KeyError</span></code></a></p>
 <p>Raised when an id refers to nothing, e.g. an unknown region or agent id.
 It is both a <a class="reference internal" href="#jupedsim.SimulationError" title="jupedsim.SimulationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationError</span></code></a> and a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeyError</span></code></a>.</p>
-</dd></dl>
-
-<dl class="py exception">
-<dt class="sig sig-object py" id="jupedsim.OverlappingCirclesError">
-<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">OverlappingCirclesError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/jupedsim/distributions.html#OverlappingCirclesError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#jupedsim.OverlappingCirclesError" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
-<p>Inappropriate argument value (of correct type).</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="jupedsim.OverlappingCirclesError.message">
-<span class="sig-name descname"><span class="pre">message</span></span><a class="headerlink" href="#jupedsim.OverlappingCirclesError.message" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
 </dd></dl>
 
 <dl class="py exception">
@@ -3372,8 +3325,9 @@ place a random point without constraint violation, default is 10_000</p></li>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference internal" href="#jupedsim.AgentNumberError" title="jupedsim.AgentNumberError"><strong>AgentNumberError</strong></a> – if not all agents could be placed.</p></li>
-<li><p><a class="reference internal" href="#jupedsim.IncorrectParameterError" title="jupedsim.IncorrectParameterError"><strong>IncorrectParameterError</strong></a> – if polygon is not of type
+<li><p><a class="reference internal" href="#jupedsim.InvalidValueError" title="jupedsim.InvalidValueError"><strong>InvalidValueError</strong></a> – if not all agents could be
+placed.</p></li>
+<li><p><a class="reference internal" href="#jupedsim.InvalidTypeError" title="jupedsim.InvalidTypeError"><strong>InvalidTypeError</strong></a> – if polygon is not of type
 <a class="reference external" href="https://shapely.readthedocs.io/en/2.0.1/reference/shapely.Polygon.html#shapely.Polygon" title="(in Shapely)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Polygon</span></code></a></p></li>
 </ul>
 </dd>
@@ -3408,8 +3362,9 @@ place a random point without constraint violation, default is 10_000</p></li>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference internal" href="#jupedsim.AgentNumberError" title="jupedsim.AgentNumberError"><strong>AgentNumberError</strong></a> – if not all agents could be placed.</p></li>
-<li><p><a class="reference internal" href="#jupedsim.IncorrectParameterError" title="jupedsim.IncorrectParameterError"><strong>IncorrectParameterError</strong></a> – if polygon is not of type
+<li><p><a class="reference internal" href="#jupedsim.InvalidValueError" title="jupedsim.InvalidValueError"><strong>InvalidValueError</strong></a> – if not all agents could be
+placed.</p></li>
+<li><p><a class="reference internal" href="#jupedsim.InvalidTypeError" title="jupedsim.InvalidTypeError"><strong>InvalidTypeError</strong></a> – if polygon is not of type
 <a class="reference external" href="https://shapely.readthedocs.io/en/2.0.1/reference/shapely.Polygon.html#shapely.Polygon" title="(in Shapely)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Polygon</span></code></a></p></li>
 </ul>
 </dd>
@@ -3449,8 +3404,9 @@ increase runtim.</p></li>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference internal" href="#jupedsim.AgentNumberError" title="jupedsim.AgentNumberError"><strong>AgentNumberError</strong></a> – if not all agents could be placed.</p></li>
-<li><p><a class="reference internal" href="#jupedsim.IncorrectParameterError" title="jupedsim.IncorrectParameterError"><strong>IncorrectParameterError</strong></a> – if polygon is not of type
+<li><p><a class="reference internal" href="#jupedsim.InvalidValueError" title="jupedsim.InvalidValueError"><strong>InvalidValueError</strong></a> – if not all agents could be
+placed.</p></li>
+<li><p><a class="reference internal" href="#jupedsim.InvalidTypeError" title="jupedsim.InvalidTypeError"><strong>InvalidTypeError</strong></a> – if polygon is not of type
 <a class="reference external" href="https://shapely.readthedocs.io/en/2.0.1/reference/shapely.Polygon.html#shapely.Polygon" title="(in Shapely)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Polygon</span></code></a></p></li>
 </ul>
 </dd>
@@ -3489,11 +3445,10 @@ random point without constraint violation, default is 10_000</p></li>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference internal" href="#jupedsim.AgentNumberError" title="jupedsim.AgentNumberError"><strong>AgentNumberError</strong></a> – if not all agents could be placed.</p></li>
-<li><p><a class="reference internal" href="#jupedsim.IncorrectParameterError" title="jupedsim.IncorrectParameterError"><strong>IncorrectParameterError</strong></a> – if polygon is not of type
+<li><p><a class="reference internal" href="#jupedsim.InvalidValueError" title="jupedsim.InvalidValueError"><strong>InvalidValueError</strong></a> – if not all agents could be
+placed, or if rings in circle_segment_radii overlapp</p></li>
+<li><p><a class="reference internal" href="#jupedsim.InvalidTypeError" title="jupedsim.InvalidTypeError"><strong>InvalidTypeError</strong></a> – if polygon is not of type
 <a class="reference external" href="https://shapely.readthedocs.io/en/2.0.1/reference/shapely.Polygon.html#shapely.Polygon" title="(in Shapely)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Polygon</span></code></a></p></li>
-<li><p><a class="reference internal" href="#jupedsim.OverlappingCirclesError" title="jupedsim.OverlappingCirclesError"><strong>OverlappingCirclesError</strong></a> – if rings in circle_segment_radii
-overlapp</p></li>
 </ul>
 </dd>
 </dl>
@@ -3530,11 +3485,10 @@ place a random point without constraint violation, default is 10_000</p></li>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference internal" href="#jupedsim.AgentNumberError" title="jupedsim.AgentNumberError"><strong>AgentNumberError</strong></a> – if not all agents could be placed.</p></li>
-<li><p><a class="reference internal" href="#jupedsim.IncorrectParameterError" title="jupedsim.IncorrectParameterError"><strong>IncorrectParameterError</strong></a> – if polygon is not of type
+<li><p><a class="reference internal" href="#jupedsim.InvalidValueError" title="jupedsim.InvalidValueError"><strong>InvalidValueError</strong></a> – if not all agents could be
+placed, or if rings in circle_segment_radii overlapp</p></li>
+<li><p><a class="reference internal" href="#jupedsim.InvalidTypeError" title="jupedsim.InvalidTypeError"><strong>InvalidTypeError</strong></a> – if polygon is not of type
 <a class="reference external" href="https://shapely.readthedocs.io/en/2.0.1/reference/shapely.Polygon.html#shapely.Polygon" title="(in Shapely)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Polygon</span></code></a></p></li>
-<li><p><a class="reference internal" href="#jupedsim.OverlappingCirclesError" title="jupedsim.OverlappingCirclesError"><strong>OverlappingCirclesError</strong></a> – if rings in circle_segment_radii
-overlapp</p></li>
 </ul>
 </dd>
 </dl>
@@ -3570,8 +3524,9 @@ increase runtim.</p></li>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference internal" href="#jupedsim.AgentNumberError" title="jupedsim.AgentNumberError"><strong>AgentNumberError</strong></a> – if not all agents could be placed.</p></li>
-<li><p><a class="reference internal" href="#jupedsim.IncorrectParameterError" title="jupedsim.IncorrectParameterError"><strong>IncorrectParameterError</strong></a> – if polygon is not of type
+<li><p><a class="reference internal" href="#jupedsim.InvalidValueError" title="jupedsim.InvalidValueError"><strong>InvalidValueError</strong></a> – if not all agents could be
+placed.</p></li>
+<li><p><a class="reference internal" href="#jupedsim.InvalidTypeError" title="jupedsim.InvalidTypeError"><strong>InvalidTypeError</strong></a> – if polygon is not of type
 <a class="reference external" href="https://shapely.readthedocs.io/en/2.0.1/reference/shapely.Polygon.html#shapely.Polygon" title="(in Shapely)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Polygon</span></code></a></p></li>
 </ul>
 </dd>
@@ -3728,26 +3683,10 @@ a target, and no transition can lead to it.</p>
 <li><a class="reference internal" href="#classes">Classes</a></li>
 <li><a class="reference internal" href="#functions">Functions</a></li>
 <li><a class="reference internal" href="#attributes">Attributes</a><ul>
-<li><a class="reference internal" href="#jupedsim.AgentNumberError"><code class="docutils literal notranslate"><span class="pre">AgentNumberError</span></code></a><ul>
-<li><a class="reference internal" href="#jupedsim.AgentNumberError.message"><code class="docutils literal notranslate"><span class="pre">AgentNumberError.message</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#jupedsim.IncorrectParameterError"><code class="docutils literal notranslate"><span class="pre">IncorrectParameterError</span></code></a><ul>
-<li><a class="reference internal" href="#jupedsim.IncorrectParameterError.message"><code class="docutils literal notranslate"><span class="pre">IncorrectParameterError.message</span></code></a></li>
-</ul>
-</li>
 <li><a class="reference internal" href="#jupedsim.InvalidTypeError"><code class="docutils literal notranslate"><span class="pre">InvalidTypeError</span></code></a></li>
 <li><a class="reference internal" href="#jupedsim.InvalidValueError"><code class="docutils literal notranslate"><span class="pre">InvalidValueError</span></code></a></li>
 <li><a class="reference internal" href="#jupedsim.JupedsimInternalError"><code class="docutils literal notranslate"><span class="pre">JupedsimInternalError</span></code></a></li>
-<li><a class="reference internal" href="#jupedsim.NegativeValueError"><code class="docutils literal notranslate"><span class="pre">NegativeValueError</span></code></a><ul>
-<li><a class="reference internal" href="#jupedsim.NegativeValueError.message"><code class="docutils literal notranslate"><span class="pre">NegativeValueError.message</span></code></a></li>
-</ul>
-</li>
 <li><a class="reference internal" href="#jupedsim.NotFoundError"><code class="docutils literal notranslate"><span class="pre">NotFoundError</span></code></a></li>
-<li><a class="reference internal" href="#jupedsim.OverlappingCirclesError"><code class="docutils literal notranslate"><span class="pre">OverlappingCirclesError</span></code></a><ul>
-<li><a class="reference internal" href="#jupedsim.OverlappingCirclesError.message"><code class="docutils literal notranslate"><span class="pre">OverlappingCirclesError.message</span></code></a></li>
-</ul>
-</li>
 <li><a class="reference internal" href="#jupedsim.SimulationError"><code class="docutils literal notranslate"><span class="pre">SimulationError</span></code></a></li>
 <li><a class="reference internal" href="#jupedsim.Agent"><code class="docutils literal notranslate"><span class="pre">Agent</span></code></a><ul>
 <li><a class="reference internal" href="#jupedsim.Agent.reroute"><code class="docutils literal notranslate"><span class="pre">Agent.reroute()</span></code></a></li>
