@@ -24,7 +24,6 @@
     <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/routing/route_branching.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -157,26 +156,433 @@
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
 <section class="tex2jax_ignore mathjax_ignore" id="strategies-for-route-branching">
 <h1>Strategies for route branching<a class="headerlink" href="#strategies-for-route-branching" title="Link to this heading">#</a></h1>
+<p>JuPedSim offers two ways to choose the next target for agents leaving the
+same source.</p>
+<ul class="simple">
+<li><p>A round-robin transition distributes choices in a fixed
+proportion.</p></li>
+<li><p>A least-targeted transition chooses based on how many agents are currently
+heading to each target.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The following examples use a waypoint as the source of each branching
+transition. You can also use <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.AGENT_LOCATION" title="jupedsim.AGENT_LOCATION"><code class="xref py py-data docutils literal notranslate"><span class="pre">AGENT_LOCATION</span></code></a> as the source
+to choose the first target when an agent enters a route.</p>
+</div>
 <section id="round-robin-transition">
 <h2>Round-robin transition<a class="headerlink" href="#round-robin-transition" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>Use a weighted transition to distribute agents among multiple targets.</p></li>
-<li><p>Show how weights determine the proportion of choices.</p></li>
-<li><p>Show how the transition works at route entry and after a waypoint.</p></li>
-</ul>
+<p>Use <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.RoundRobinTransition" title="jupedsim.RoundRobinTransition"><code class="xref py py-class docutils literal notranslate"><span class="pre">RoundRobinTransition</span></code></a> to distribute agents using
+smooth weighted round-robin. The ratio of the weights determines how
+often each target is chosen. For example, weights of 60 and 40 produce
+the same sequence as weights of 3 and 2.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Each route keeps a separate round-robin sequence for each source.
+If two routes use the same source and candidate targets, each route
+advances its own sequence.</p>
+</div>
+<p>In this example, six agents start near the bottom of a room with two
+exits and head to the same waypoint. The transition assigns each agent
+an exit in the order the agents reach the waypoint. With weights of 2
+for the east exit and 1 for the west exit, it chooses east, west, east,
+and then repeats. Four agents continue to the east exit and two to the
+west exit.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
+
+<span class="n">builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+<span class="n">room</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span><span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">geometry</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">new_simulation</span><span class="p">():</span>
+    <span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">)</span>
+    <span class="n">east_exit</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+        <span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">19</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mf">8.5</span><span class="p">),</span> <span class="n">room</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"east exit"</span>
+    <span class="p">)</span>
+    <span class="n">west_exit</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+        <span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">8.5</span><span class="p">),</span> <span class="n">room</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"west exit"</span>
+    <span class="p">)</span>
+    <span class="n">waypoint</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+        <span class="n">jps</span><span class="o">.</span><span class="n">Waypoint</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">),</span> <span class="n">room</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"waypoint"</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">simulation</span><span class="p">,</span> <span class="n">east_exit</span><span class="p">,</span> <span class="n">west_exit</span><span class="p">,</span> <span class="n">waypoint</span>
+
+
+<span class="n">positions</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">distribute_by_number</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">),</span>
+    <span class="n">number_of_agents</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">distance_to_agents</span><span class="o">=</span><span class="mf">0.75</span><span class="p">,</span>
+    <span class="n">distance_to_polygon</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span><span class="p">,</span> <span class="n">east_exit</span><span class="p">,</span> <span class="n">west_exit</span><span class="p">,</span> <span class="n">waypoint</span> <span class="o">=</span> <span class="n">new_simulation</span><span class="p">()</span>
+<span class="n">route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">waypoint</span><span class="p">),</span>
+        <span class="n">jps</span><span class="o">.</span><span class="n">RoundRobinTransition</span><span class="p">(</span><span class="n">waypoint</span><span class="p">,</span> <span class="p">{</span><span class="n">east_exit</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="n">west_exit</span><span class="p">:</span> <span class="mi">1</span><span class="p">}),</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">positions</span><span class="p">:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">room</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="o">*</span><span class="n">position</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">route</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We run the simulation and save each agent’s trajectory, target arrivals, and
+removals for plotting and terminal output. The loop samples positions every
+ten iterations and collects the records from each batch before the next call
+to <code class="docutils literal notranslate"><span class="pre">iterate()</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">run_and_record</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">max_iterations</span><span class="p">,</span> <span class="n">sample_every</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+    <span class="n">paths</span> <span class="o">=</span> <span class="p">{</span><span class="n">agent</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="p">[</span><span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">]</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agents</span><span class="p">()}</span>
+    <span class="n">arrivals</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">simulation</span><span class="o">.</span><span class="n">reached_targets</span><span class="p">())</span>
+    <span class="n">removals</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_iterations</span><span class="p">,</span> <span class="n">sample_every</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">sample_every</span><span class="p">,</span> <span class="n">max_iterations</span> <span class="o">-</span> <span class="n">step</span><span class="p">))</span>
+        <span class="n">removals</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">simulation</span><span class="o">.</span><span class="n">removed_agents</span><span class="p">())</span>
+        <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">reached_targets</span><span class="p">():</span>
+            <span class="n">arrivals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+            <span class="n">paths</span><span class="p">[</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">)</span>
+        <span class="n">ids</span><span class="p">,</span> <span class="n">positions</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_locations</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">agent_id</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">positions</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">paths</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)]</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">paths</span><span class="p">,</span> <span class="n">arrivals</span><span class="p">,</span> <span class="n">removals</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">io</span><span class="w"> </span><span class="kn">import</span> <span class="n">BytesIO</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">shapely.plotting</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span><span class="p">,</span> <span class="n">display</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.figure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Figure</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.notebook_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_geometry</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_route_setup</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">exit_colors</span><span class="p">):</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">plot_geometry</span><span class="p">(</span><span class="n">simulation</span><span class="o">.</span><span class="n">geometry</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">Figure</span><span class="p">()</span><span class="o">.</span><span class="n">subplots</span><span class="p">())</span>
+    <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">targets</span><span class="p">():</span>
+        <span class="n">color</span> <span class="o">=</span> <span class="n">exit_colors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"C0"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">area</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">target</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">areas</span><span class="p">:</span>
+            <span class="n">polygon</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">Polygon</span><span class="p">(</span><span class="n">area</span><span class="p">)</span>
+            <span class="n">shapely</span><span class="o">.</span><span class="n">plotting</span><span class="o">.</span><span class="n">plot_polygon</span><span class="p">(</span>
+                <span class="n">polygon</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">add_points</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.35</span>
+            <span class="p">)</span>
+            <span class="n">point</span> <span class="o">=</span> <span class="n">polygon</span><span class="o">.</span><span class="n">representative_point</span><span class="p">()</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ax</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_exit_paths</span><span class="p">(</span>
+    <span class="n">ax</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">agent_exits</span><span class="p">,</span> <span class="n">exit_colors</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">legend_location</span><span class="o">=</span><span class="s2">"upper center"</span><span class="p">,</span> <span class="n">legend_columns</span><span class="o">=</span><span class="mi">2</span>
+<span class="p">):</span>
+    <span class="n">radius</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModelState</span><span class="p">()</span><span class="o">.</span><span class="n">radius</span>
+    <span class="n">handles</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">agent_id</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">path</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+            <span class="n">Circle</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"C0"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"0.2"</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+            <span class="nb">str</span><span class="p">(</span><span class="n">agent_id</span><span class="p">),</span>
+            <span class="n">start</span><span class="p">,</span>
+            <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">6</span><span class="p">),</span>
+            <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span>
+            <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+            <span class="n">va</span><span class="o">=</span><span class="s2">"top"</span><span class="p">,</span>
+            <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">exit_name</span> <span class="o">=</span> <span class="n">agent_exits</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)</span>
+        <span class="p">(</span><span class="n">line</span><span class="p">,)</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+            <span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">path</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">exit_colors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">exit_name</span><span class="p">,</span> <span class="s2">"0.5"</span><span class="p">),</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.15</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.85</span>
+        <span class="p">)</span>
+        <span class="n">handles</span><span class="p">[</span><span class="n">exit_name</span> <span class="ow">or</span> <span class="s2">"Exit not reached"</span><span class="p">]</span> <span class="o">=</span> <span class="n">line</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"x / m"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"y / m"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">handles</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">handles</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span> <span class="n">loc</span><span class="o">=</span><span class="n">legend_location</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="n">legend_columns</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">display_plot</span><span class="p">(</span><span class="n">ax</span><span class="p">):</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">BytesIO</span><span class="p">()</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"png"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">Image</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">output</span><span class="o">.</span><span class="n">getvalue</span><span class="p">()))</span>
+
+
+<span class="n">exit_colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"east exit"</span><span class="p">:</span> <span class="s2">"C2"</span><span class="p">,</span> <span class="s2">"west exit"</span><span class="p">:</span> <span class="s2">"C3"</span><span class="p">}</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plot_route_setup</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">exit_colors</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
+    <span class="n">paths</span><span class="p">,</span> <span class="n">arrivals</span><span class="p">,</span> <span class="n">removals</span> <span class="o">=</span> <span class="n">run_and_record</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">max_iterations</span><span class="o">=</span><span class="mi">3000</span><span class="p">)</span>
+    <span class="n">agent_exits</span> <span class="o">=</span> <span class="p">{</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="p">:</span> <span class="n">record</span><span class="o">.</span><span class="n">exit</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">removals</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">plot_exit_paths</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">agent_exits</span><span class="p">,</span> <span class="n">exit_colors</span><span class="p">)</span>
+<span class="n">display_plot</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<figure class="align-default" id="id1">
+<img alt="Six agents labeled with their internal IDs start below a common waypoint. Four teal paths continue to the east exit and two orange paths to the west exit." src="../../_images/1f7b13842dbd96f732d7b970394a823dbebf0c82c97e6164c1dd7dda13e7ebfb.png" />
+<figcaption>
+<p><span class="caption-text">Round-robin assigns four agents to the east exit and two to the west exit as they reach the waypoint. The labels show the agents’ IDs at their starting positions.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+</div>
+<p>We read the saved records after the simulation to list the agents in the
+order they reached the waypoint. Each agent proceeds directly to its
+assigned exit, so the recorded exit shows which branch in the route it took.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">arrivals</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">target</span> <span class="o">==</span> <span class="n">waypoint</span> <span class="ow">and</span> <span class="n">record</span><span class="o">.</span><span class="n">agent_id</span> <span class="ow">in</span> <span class="n">agent_exits</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Agent </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="si">}</span><span class="s2"> reached the waypoint at </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s "</span>
+            <span class="sa">f</span><span class="s2">"and chose the </span><span class="si">{</span><span class="n">agent_exits</span><span class="p">[</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="p">]</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Agent 3 reached the waypoint at 0.93 s and chose the east exit.
+Agent 1 reached the waypoint at 0.97 s and chose the west exit.
+Agent 6 reached the waypoint at 1.20 s and chose the east exit.
+Agent 4 reached the waypoint at 1.40 s and chose the east exit.
+Agent 5 reached the waypoint at 2.41 s and chose the west exit.
+Agent 2 reached the waypoint at 3.10 s and chose the east exit.
+</pre></div>
+</div>
+</div>
+</div>
+<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#split-agents-between-exits-in-a-fixed-ratio"><span class="std std-ref">Split agents between exits in a fixed ratio</span></a>.</p>
 </section>
 <section id="least-targeted-transition">
 <h2>Least-targeted transition<a class="headerlink" href="#least-targeted-transition" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>Choose the candidate with the fewest agents currently heading toward it.</p></li>
-<li><p>Explain how agents on other routes count and how ties are resolved.</p></li>
-<li><p>Show how the choice changes when one exit already has agents heading toward it.</p></li>
-</ul>
+<p>A least-targeted transition distributes agents among candidate targets
+based on how many agents are already heading to each one. Agents may reach
+the connected targets at different times because of differences in travel
+distance, other pedestrian flows, or obstacles along the way.</p>
+<p>Pass an ordered list of candidates to <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.LeastTargetedTransition" title="jupedsim.LeastTargetedTransition"><code class="xref py py-class docutils literal notranslate"><span class="pre">LeastTargetedTransition</span></code></a>.
+Each time an agent reaches the source, the transition chooses the target
+with the fewest agents currently heading toward it. If several candidates
+have the lowest count, the transition chooses the first of them in the list.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A least-targeted transition counts all agents in the simulation that
+are currently heading to each candidate target. If several routes share
+a candidate target, agents heading to it on any of those routes count
+toward the same total.</p>
+</div>
+<p>In the following example, ten agents start on the left side of the room
+and head to a waypoint southwest of the north exit. The east exit is farther
+away, near the lower-right corner. Agents sent north can leave sooner.
+When they leave, the number of agents heading north drops, which can make
+the north exit the least-targeted choice again for later arrivals at the
+waypoint.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+<span class="n">least_targeted_room</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span>
+<span class="p">)</span>
+<span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span> <span class="n">geometry</span><span class="o">=</span><span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="p">)</span>
+<span class="n">east_exit</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+    <span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">19</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">least_targeted_room</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"east exit"</span>
+<span class="p">)</span>
+<span class="n">north_exit</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+    <span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mf">16.5</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">least_targeted_room</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"north exit"</span>
+<span class="p">)</span>
+<span class="n">waypoint</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+    <span class="n">jps</span><span class="o">.</span><span class="n">Waypoint</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="n">least_targeted_room</span><span class="p">)]),</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"waypoint"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">start_area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mf">6.3</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
+<span class="n">start_positions</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">distribute_by_number</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">start_area</span><span class="p">,</span>
+    <span class="n">number_of_agents</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">distance_to_agents</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span>
+    <span class="n">distance_to_polygon</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">branching_route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">waypoint</span><span class="p">),</span>
+        <span class="n">jps</span><span class="o">.</span><span class="n">LeastTargetedTransition</span><span class="p">(</span><span class="n">waypoint</span><span class="p">,</span> <span class="p">[</span><span class="n">east_exit</span><span class="p">,</span> <span class="n">north_exit</span><span class="p">]),</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+
+<span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">start_positions</span><span class="p">:</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">least_targeted_room</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="o">*</span><span class="n">position</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">branching_route</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">exit_colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"east exit"</span><span class="p">:</span> <span class="s2">"C2"</span><span class="p">,</span> <span class="s2">"north exit"</span><span class="p">:</span> <span class="s2">"C3"</span><span class="p">}</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plot_route_setup</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">exit_colors</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
+    <span class="n">paths</span><span class="p">,</span> <span class="n">arrivals</span><span class="p">,</span> <span class="n">removals</span> <span class="o">=</span> <span class="n">run_and_record</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">max_iterations</span><span class="o">=</span><span class="mi">3000</span><span class="p">)</span>
+    <span class="n">agent_exits</span> <span class="o">=</span> <span class="p">{</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="p">:</span> <span class="n">record</span><span class="o">.</span><span class="n">exit</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">removals</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">plot_exit_paths</span><span class="p">(</span>
+    <span class="n">ax</span><span class="p">,</span>
+    <span class="n">paths</span><span class="p">,</span>
+    <span class="n">agent_exits</span><span class="p">,</span>
+    <span class="n">exit_colors</span><span class="p">,</span>
+    <span class="n">legend_location</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span>
+    <span class="n">legend_columns</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">display_plot</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<figure class="align-default" id="id2">
+<img alt="Ten agents labeled with their internal IDs start on the left and head to a waypoint near the north exit. Six orange trajectories continue north, while four teal trajectories continue to the lower east exit." src="../../_images/2082c78e560db40cfc96dd8895b7edb11fc139bbb8cd15deb60ffa72409bb29d.png" />
+<figcaption>
+<p><span class="caption-text">Six agents leave through the nearer north exit and four through the farther east exit.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+</div>
+<p>Inspecting the arrivals and removals shows how the number of agents heading to
+the different targets changed. When the first agent leaves through the
+north exit, four agents are still heading east and two are heading north.
+The last three agents to reach the waypoint choose the north exit. The
+counts in parentheses show how many agents were heading to each exit just
+before each choice.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">targeting</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"east exit"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"north exit"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+<span class="n">next_removal</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">for</span> <span class="n">arrival</span> <span class="ow">in</span> <span class="n">arrivals</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">arrival</span><span class="o">.</span><span class="n">target</span> <span class="o">!=</span> <span class="n">waypoint</span> <span class="ow">or</span> <span class="n">arrival</span><span class="o">.</span><span class="n">agent_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">agent_exits</span><span class="p">:</span>
+        <span class="k">continue</span>
+
+    <span class="c1"># Subtract agents who have already left before counting the new assignment.</span>
+    <span class="k">while</span> <span class="n">next_removal</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">removals</span><span class="p">)</span> <span class="ow">and</span> <span class="n">removals</span><span class="p">[</span><span class="n">next_removal</span><span class="p">]</span><span class="o">.</span><span class="n">time</span> <span class="o">&lt;=</span> <span class="n">arrival</span><span class="o">.</span><span class="n">time</span><span class="p">:</span>
+        <span class="n">removed_agent_id</span> <span class="o">=</span> <span class="n">removals</span><span class="p">[</span><span class="n">next_removal</span><span class="p">]</span><span class="o">.</span><span class="n">agent_id</span>
+        <span class="n">targeting</span><span class="p">[</span><span class="n">agent_exits</span><span class="p">[</span><span class="n">removed_agent_id</span><span class="p">]]</span> <span class="o">-=</span> <span class="mi">1</span>
+        <span class="n">next_removal</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="n">exit_name</span> <span class="o">=</span> <span class="n">agent_exits</span><span class="p">[</span><span class="n">arrival</span><span class="o">.</span><span class="n">agent_id</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Agent </span><span class="si">{</span><span class="n">arrival</span><span class="o">.</span><span class="n">agent_id</span><span class="si">}</span><span class="s2"> reached the waypoint at </span><span class="si">{</span><span class="n">arrival</span><span class="o">.</span><span class="n">time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s "</span>
+        <span class="sa">f</span><span class="s2">"and chose the </span><span class="si">{</span><span class="n">exit_name</span><span class="si">}</span><span class="s2"> "</span>
+        <span class="sa">f</span><span class="s2">"(targeting: east </span><span class="si">{</span><span class="n">targeting</span><span class="p">[</span><span class="s1">'east exit'</span><span class="p">]</span><span class="si">}</span><span class="s2">, north </span><span class="si">{</span><span class="n">targeting</span><span class="p">[</span><span class="s1">'north exit'</span><span class="p">]</span><span class="si">}</span><span class="s2">)."</span>
+    <span class="p">)</span>
+    <span class="n">targeting</span><span class="p">[</span><span class="n">exit_name</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Agent 16 reached the waypoint at 5.14 s and chose the east exit (targeting: east 0, north 0).
+Agent 11 reached the waypoint at 5.55 s and chose the north exit (targeting: east 1, north 0).
+Agent 12 reached the waypoint at 6.36 s and chose the east exit (targeting: east 1, north 1).
+Agent 15 reached the waypoint at 6.38 s and chose the north exit (targeting: east 2, north 1).
+Agent 7 reached the waypoint at 6.80 s and chose the east exit (targeting: east 2, north 2).
+Agent 8 reached the waypoint at 7.02 s and chose the north exit (targeting: east 3, north 2).
+Agent 14 reached the waypoint at 7.13 s and chose the east exit (targeting: east 3, north 3).
+Agent 13 reached the waypoint at 8.01 s and chose the north exit (targeting: east 4, north 2).
+Agent 10 reached the waypoint at 8.31 s and chose the north exit (targeting: east 4, north 3).
+Agent 9 reached the waypoint at 9.17 s and chose the east exit (targeting: east 4, north 4).
+</pre></div>
+</div>
+</div>
+</div>
+<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#send-each-agent-to-the-exit-fewest-agents-head-for"><span class="std std-ref">Send each agent to the exit fewest agents head for</span></a>.</p>
 </section>
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-11</footer>
+<footer class="report-footer">Last updated 2026-12-14</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="targets_and_routes.html" rel="prev"><small>Previous</small>Targets and transitions</a><a class="book-pagenav-next" href="change_target.html" rel="next"><small>Next</small>Change an agent’s target during a simulation</a>
 </nav>

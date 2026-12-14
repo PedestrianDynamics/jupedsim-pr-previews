@@ -23,7 +23,6 @@
     <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="canonical" href="https://www.jupedsim.org/docs/stable/_modules/jupedsim/target.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -210,6 +209,13 @@
 <span class="sd">    Agents reaching an exit leave the simulation at the beginning of the next</span>
 <span class="sd">    iteration.</span>
 
+<span class="sd">    An exit area removes agents; it does not limit the flow. Agents that leave</span>
+<span class="sd">    no longer hold back the agents behind them. To model a door as a</span>
+<span class="sd">    bottleneck, make the opening part of the walkable area and place the exit</span>
+<span class="sd">    area some distance behind it. An exit area at the opening, or in an open</span>
+<span class="sd">    room where agents reach it from several sides, lets considerably more</span>
+<span class="sd">    agents through than a door of the same width.</span>
+
 <span class="sd">    Args:</span>
 <span class="sd">        areas: Pairs of an area and the region it lies in, as for</span>
 <span class="sd">            :class:`Waypoint`.</span>
@@ -273,7 +279,7 @@
 
 </pre></div>
 </div>
-<footer class="report-footer">Last updated 2026-12-11</footer>
+<footer class="report-footer">Last updated 2026-12-14</footer>
 </article>
 </div>
 </main><footer class="site-footer"><div class="site-footer-inner">

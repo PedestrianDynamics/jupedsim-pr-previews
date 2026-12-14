@@ -24,9 +24,6 @@
     <script defer="defer" src="../_static/switcher.js?v=bc5f7bca"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="canonical" href="https://www.jupedsim.org/docs/stable/understanding/time_step.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -301,14 +298,80 @@ From 0.05 s on, every run fails, which is numerical.</p>
 <ul class="simple">
 <li><p><strong>Collision-free speed model.</strong>
 For the model of Tordeux et al. (<a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModelTordeux2016" title="jupedsim.CollisionFreeSpeedModelTordeux2016"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModelTordeux2016</span></code></a>), agents stay apart in discrete time if
-<span class="math notranslate nohighlight">\(\Delta t \le \min\{T/2,\ \ell(\sqrt{2}-1)/(v_0\sqrt{2})\}\)</span>,
-with the time gap <span class="math notranslate nohighlight">\(T\)</span>, the agent’s diameter <span class="math notranslate nohighlight">\(\ell\)</span> and its desired speed <span class="math notranslate nohighlight">\(v_0\)</span> <a class="footnote-reference brackets" href="#cfsm" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.
-With its defaults (<span class="math notranslate nohighlight">\(T\)</span> = 1 s, <span class="math notranslate nohighlight">\(\ell\)</span> = 0.4 m, <span class="math notranslate nohighlight">\(v_0\)</span> = 1.2 m/s) this gives 0.098 s, and its agents overlapped each other in the sweep only at 0.1 s, just above that bound.
-For <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModel" title="jupedsim.CollisionFreeSpeedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code></a> it gives 0.058 s (<span class="math notranslate nohighlight">\(T\)</span> = 1.01 s, <span class="math notranslate nohighlight">\(\ell\)</span> = 0.24 m), as an indication only, since that model differs from the 2016 one; its agents did not overlap each other in the sweep, even above that bound.
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi class="capital-greek">Δ</mi>
+  <mi>t</mi>
+  <mo>≤</mo>
+  <mo>min</mo>
+  <mo>{</mo>
+  <mi>T</mi>
+  <mo lspace="0" rspace="0" stretchy="false">/</mo>
+  <mn>2</mn>
+  <mo>,</mo>
+  <mspace width="0.25em"></mspace>
+  <mi>ℓ</mi>
+  <mo stretchy="false">(</mo>
+  <msqrt>
+    <mn>2</mn>
+  </msqrt>
+  <mo>−</mo>
+  <mn>1</mn>
+  <mo stretchy="false">)</mo>
+  <mo lspace="0" rspace="0" stretchy="false">/</mo>
+  <mo stretchy="false">(</mo>
+  <msub>
+    <mi>v</mi>
+    <mn>0</mn>
+  </msub>
+  <msqrt>
+    <mn>2</mn>
+  </msqrt>
+  <mo stretchy="false">)</mo>
+  <mo>}</mo>
+</math>,
+with the time gap <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>T</mi>
+</math>, the agent’s diameter <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>ℓ</mi>
+</math> and its desired speed <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>v</mi>
+    <mn>0</mn>
+  </msub>
+</math> <a class="footnote-reference brackets" href="#cfsm" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.
+With its defaults (<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>T</mi>
+</math> = 1 s, <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>ℓ</mi>
+</math> = 0.4 m, <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>v</mi>
+    <mn>0</mn>
+  </msub>
+</math> = 1.2 m/s) this gives 0.098 s, and its agents overlapped each other in the sweep only at 0.1 s, just above that bound.
+For <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.CollisionFreeSpeedModel" title="jupedsim.CollisionFreeSpeedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code></a> it gives 0.058 s (<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>T</mi>
+</math> = 1.01 s, <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>ℓ</mi>
+</math> = 0.24 m), as an indication only, since that model differs from the 2016 one; its agents did not overlap each other in the sweep, even above that bound.
 The bound says nothing about walls: the 2016 variant overlapped walls well below it.</p></li>
 <li><p><strong>Social force model.</strong>
 When two agents touch, <code class="docutils literal notranslate"><span class="pre">body_force</span></code> acts as a spring on the agent’s <code class="docutils literal notranslate"><span class="pre">mass</span></code>.
-The velocity-first Euler step of a spring is stable only for <span class="math notranslate nohighlight">\(\Delta t &lt; 2\sqrt{m/k}\)</span>, about 0.05 s for the defaults (<span class="math notranslate nohighlight">\(m\)</span> = 80 kg, <span class="math notranslate nohighlight">\(k\)</span> = 120,000 kg/s²).
+The velocity-first Euler step of a spring is stable only for <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi class="capital-greek">Δ</mi>
+  <mi>t</mi>
+  <mo>&lt;</mo>
+  <mn>2</mn>
+  <msqrt>
+    <mi>m</mi>
+    <mo lspace="0" rspace="0" stretchy="false">/</mo>
+    <mi>k</mi>
+  </msqrt>
+</math>, about 0.05 s for the defaults (<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>m</mi>
+</math> = 80 kg, <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>k</mi>
+</math> = 120,000 kg/s²).
 This is an estimate for a single contact; in the sweep, runs failed only at 0.1 s.
 A larger <code class="docutils literal notranslate"><span class="pre">body_force</span></code> or a smaller <code class="docutils literal notranslate"><span class="pre">mass</span></code> lowers the limit.</p></li>
 <li><p><strong>Anticipation velocity model.</strong>
@@ -396,7 +459,7 @@ It reuses the sweep results stored in <code class="docutils literal notranslate"
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-11</footer>
+<footer class="report-footer">Last updated 2026-12-14</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="floor_field_pitfalls.html" rel="prev"><small>Previous</small>Floor fields: what to watch for</a><a class="book-pagenav-next" href="model_parameters.html" rel="next"><small>Next</small>Model parameters: what to watch for</a>
 </nav>

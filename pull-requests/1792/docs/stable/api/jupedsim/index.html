@@ -24,7 +24,6 @@
     <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="canonical" href="https://www.jupedsim.org/docs/stable/api/jupedsim/index.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -342,22 +341,19 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#jupedsim.is_tracing_enabled" title="jupedsim.is_tracing_enabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_tracing_enabled</span></code></a>() → bool</p></td>
 <td><p>Check if the profiler is enabled.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#jupedsim.make_portal_boundary_index" title="jupedsim.make_portal_boundary_index"><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_portal_boundary_index</span></code></a>(arg0) → BoundaryIndex</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#jupedsim.set_debug_callback" title="jupedsim.set_debug_callback"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_debug_callback</span></code></a>(fn) → None</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#jupedsim.set_debug_callback" title="jupedsim.set_debug_callback"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_debug_callback</span></code></a>(fn) → None</p></td>
 <td><p>Set receiver for debug messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#jupedsim.set_error_callback" title="jupedsim.set_error_callback"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_error_callback</span></code></a>(fn) → None</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#jupedsim.set_error_callback" title="jupedsim.set_error_callback"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_error_callback</span></code></a>(fn) → None</p></td>
 <td><p>Set receiver for error messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#jupedsim.set_info_callback" title="jupedsim.set_info_callback"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_info_callback</span></code></a>(fn) → None</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#jupedsim.set_info_callback" title="jupedsim.set_info_callback"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_info_callback</span></code></a>(fn) → None</p></td>
 <td><p>Set receiver for info messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#jupedsim.set_warning_callback" title="jupedsim.set_warning_callback"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_warning_callback</span></code></a>(fn) → None</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#jupedsim.set_warning_callback" title="jupedsim.set_warning_callback"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_warning_callback</span></code></a>(fn) → None</p></td>
 <td><p>Set receiver for warning messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#jupedsim.start_trace_event" title="jupedsim.start_trace_event"><code class="xref py py-obj docutils literal notranslate"><span class="pre">start_trace_event</span></code></a>(name) → None</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#jupedsim.start_trace_event" title="jupedsim.start_trace_event"><code class="xref py py-obj docutils literal notranslate"><span class="pre">start_trace_event</span></code></a>(name) → None</p></td>
 <td><p>Starts a named trace event.</p></td>
 </tr>
 </tbody>
@@ -1155,6 +1151,12 @@ is not of the type of <code class="docutils literal notranslate"><span class="pr
 <p>Describes an exit, to be added with <a class="reference internal" href="#jupedsim.Simulation.add_target" title="jupedsim.Simulation.add_target"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_target()</span></code></a>.</p>
 <p>Agents reaching an exit leave the simulation at the beginning of the next
 iteration.</p>
+<p>An exit area removes agents; it does not limit the flow. Agents that leave
+no longer hold back the agents behind them. To model a door as a
+bottleneck, make the opening part of the walkable area and place the exit
+area some distance behind it. An exit area at the opening, or in an open
+room where agents reach it from several sides, lets considerably more
+agents through than a door of the same width.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>areas</strong> – Pairs of an area and the region it lies in, as for
@@ -2538,7 +2540,10 @@ it uses the default.</p>
 <dd><p>Advance the simulation by the given number of iterations.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>count</strong> – Number of iterations to advance</p>
+<dd class="field-odd"><p><strong>count</strong> – Number of iterations to advance, at least 0.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#jupedsim.InvalidValueError" title="jupedsim.InvalidValueError"><strong>InvalidValueError</strong></a> – If count is negative.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -3594,11 +3599,6 @@ basic information about this library.</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="jupedsim.make_portal_boundary_index">
-<span class="sig-name descname"><span class="pre">make_portal_boundary_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arg0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#jupedsim.Geometry" title="jupedsim.Geometry"><span class="pre">Geometry</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">BoundaryIndex</span></span></span><a class="headerlink" href="#jupedsim.make_portal_boundary_index" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="jupedsim.set_debug_callback">
 <span class="sig-name descname"><span class="pre">set_debug_callback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">collections.abc.Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#jupedsim.set_debug_callback" title="Link to this definition">#</a></dt>
 <dd><p>Set receiver for debug messages.</p>
@@ -3668,7 +3668,7 @@ a target, and no transition can lead to it.</p>
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-11</footer>
+<footer class="report-footer">Last updated 2026-12-14</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../../notebooks/single-file.html" rel="prev"><small>Previous</small>Simulating Single-File Movement</a><a class="book-pagenav-next" href="validation_verification/index.html" rel="next"><small>Next</small><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a>
 </nav>
@@ -4026,7 +4026,6 @@ a target, and no transition can lead to it.</p>
 <li><a class="reference internal" href="#jupedsim.end_trace_event"><code class="docutils literal notranslate"><span class="pre">end_trace_event()</span></code></a></li>
 <li><a class="reference internal" href="#jupedsim.get_build_info"><code class="docutils literal notranslate"><span class="pre">get_build_info()</span></code></a></li>
 <li><a class="reference internal" href="#jupedsim.is_tracing_enabled"><code class="docutils literal notranslate"><span class="pre">is_tracing_enabled()</span></code></a></li>
-<li><a class="reference internal" href="#jupedsim.make_portal_boundary_index"><code class="docutils literal notranslate"><span class="pre">make_portal_boundary_index()</span></code></a></li>
 <li><a class="reference internal" href="#jupedsim.set_debug_callback"><code class="docutils literal notranslate"><span class="pre">set_debug_callback()</span></code></a></li>
 <li><a class="reference internal" href="#jupedsim.set_error_callback"><code class="docutils literal notranslate"><span class="pre">set_error_callback()</span></code></a></li>
 <li><a class="reference internal" href="#jupedsim.set_info_callback"><code class="docutils literal notranslate"><span class="pre">set_info_callback()</span></code></a></li>

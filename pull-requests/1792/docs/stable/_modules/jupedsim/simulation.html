@@ -23,7 +23,6 @@
     <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="canonical" href="https://www.jupedsim.org/docs/stable/_modules/jupedsim/simulation.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -264,8 +263,8 @@
 <span class="sd">                The geometry is not modified and may be shared, e.g. by several simulations</span>
 <span class="sd">                or with a :class:`~jupedsim.SurfaceMeshShortestPathRoutingEngine`.</span>
 
-<span class="sd">            dt: Iteration step size in seconds. It is recommended to leave this at its default</span>
-<span class="sd">                value.</span>
+<span class="sd">            dt: Iteration step size in seconds, finite and greater than 0. It is recommended</span>
+<span class="sd">                to leave this at its default value.</span>
 <span class="sd">            floorfield_options: Parameters of the floor fields used to route agents to their</span>
 <span class="sd">                target areas. Defaults to :class:`~jupedsim.FloorfieldOptions` with its default</span>
 <span class="sd">                values.</span>
@@ -273,6 +272,11 @@
 <span class="sd">                provides :class:`~jupedsim.Hdf5TrajectoryWriter`, which writes HDF5 files. If</span>
 <span class="sd">                you want other formats such as CSV you need to provide your own custom</span>
 <span class="sd">                implementation.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            InvalidTypeError: If model is not a built-in model or a</span>
+<span class="sd">                :class:`~jupedsim.CustomOperationalModel`.</span>
+<span class="sd">            InvalidValueError: If dt is not finite or not greater than 0.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">OperationalModel</span><span class="p">):</span>
             <span class="n">the_model</span> <span class="o">=</span> <span class="n">model</span>
@@ -756,8 +760,15 @@
 <span class="w">        </span><span class="sd">"""Advance the simulation by the given number of iterations.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            count: Number of iterations to advance</span>
+<span class="sd">            count: Number of iterations to advance, at least 0.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            InvalidValueError: If count is negative.</span>
 <span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">count</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">InvalidValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"count must be at least 0 iterations, got </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
         <span class="c1"># Before the writer and the records are touched: called from a model</span>
         <span class="c1"># callback, iterate is rejected and must leave them as they are.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">check_can_enter</span><span class="p">(</span><span class="s2">"iterate"</span><span class="p">)</span>
@@ -1144,7 +1155,7 @@
 
 </pre></div>
 </div>
-<footer class="report-footer">Last updated 2026-12-11</footer>
+<footer class="report-footer">Last updated 2026-12-14</footer>
 </article>
 </div>
 </main><footer class="site-footer"><div class="site-footer-inner">

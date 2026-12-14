@@ -24,9 +24,6 @@
     <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/agents/python_models.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -275,10 +272,34 @@ this iteration. The method returns the agent’s new state and its horizontal
 movement <code class="docutils literal notranslate"><span class="pre">(dx,</span> <span class="pre">dy)</span></code> in this iteration.</p>
 <p>Our first model only has the driving term of the social force model. It
 accelerates the agent towards its desired velocity, the desired speed
-<span class="math notranslate nohighlight">\(v_0\)</span> along the route direction <span class="math notranslate nohighlight">\(\mathbf{e}\)</span>, within the reaction time
-<span class="math notranslate nohighlight">\(\tau\)</span>:</p>
-<div class="math notranslate nohighlight">
-\[\mathbf{a} = \frac{v_0\,\mathbf{e} - \mathbf{v}}{\tau}\]</div>
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>v</mi>
+    <mn>0</mn>
+  </msub>
+</math> along the route direction <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>𝐞</mi>
+</math>, within the reaction time
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>τ</mi>
+</math>:</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>𝐚</mi>
+  <mo>=</mo>
+  <mfrac>
+    <mrow>
+      <msub>
+        <mi>v</mi>
+        <mn>0</mn>
+      </msub>
+      <mspace width="0.1667em"></mspace>
+      <mi>𝐞</mi>
+      <mo>−</mo>
+      <mi>𝐯</mi>
+    </mrow>
+    <mi>τ</mi>
+  </mfrac>
+</math></div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="nd">@dataclasses</span><span class="o">.</span><span class="n">dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -610,7 +631,7 @@ provides equations, parameters and known limitations.</p>
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-11</footer>
+<footer class="report-footer">Last updated 2026-12-14</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="models.html" rel="prev"><small>Previous</small>Pedestrian models</a><a class="book-pagenav-next" href="../routing/index.html" rel="next"><small>Next</small>Routing</a>
 </nav>
