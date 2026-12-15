@@ -27,7 +27,7 @@
     <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/routing/route_branching.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Change an agent’s target during a simulation" href="change_target.html" />
+    <link rel="next" title="Change an agent’s navigation during the simulation" href="change_navigation.html" />
     <link rel="prev" title="Targets and transitions" href="targets_and_routes.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
@@ -96,8 +96,8 @@
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Routing</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="targets_and_routes.html">Targets and transitions</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Strategies for route branching</a></li>
-<li class="toctree-l3"><a class="reference internal" href="change_target.html">Change an agent’s target during a simulation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pathfinding.html">Control pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="change_navigation.html">Change an agent’s navigation during the simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="advanced_navigation.html">Advanced navigation control</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../output.html">Output</a></li>
@@ -548,7 +548,9 @@ before each choice.</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Agent 16 reached the waypoint at 5.14 s and chose the east exit (targeting: east 0, north 0).
-Agent 11 reached the waypoint at 5.55 s and chose the north exit (targeting: east 1, north 0).
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Agent 11 reached the waypoint at 5.55 s and chose the north exit (targeting: east 1, north 0).
 Agent 12 reached the waypoint at 6.36 s and chose the east exit (targeting: east 1, north 1).
 Agent 15 reached the waypoint at 6.38 s and chose the north exit (targeting: east 2, north 1).
 Agent 7 reached the waypoint at 6.80 s and chose the east exit (targeting: east 2, north 2).
@@ -568,7 +570,7 @@ Agent 9 reached the waypoint at 9.17 s and chose the east exit (targeting: east 
 </div>
 <footer class="report-footer">Last updated 2026-12-15</footer>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="targets_and_routes.html" rel="prev"><small>Previous</small>Targets and transitions</a><a class="book-pagenav-next" href="change_target.html" rel="next"><small>Next</small>Change an agent’s target during a simulation</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="targets_and_routes.html" rel="prev"><small>Previous</small>Targets and transitions</a><a class="book-pagenav-next" href="change_navigation.html" rel="next"><small>Next</small>Change an agent’s navigation during the simulation</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
