@@ -254,13 +254,37 @@ The route through the waypoint adds a second transition to the exit.</p>
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span>
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">run_and_record_paths</span><span class="p">(</span>
+    <span class="n">simulation</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">max_iterations</span><span class="p">,</span> <span class="n">sample_every</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">include_arrival_positions</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">):</span>
+    <span class="n">paths</span> <span class="o">=</span> <span class="p">{</span><span class="n">agent</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="p">[</span><span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">]</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agents</span><span class="p">()}</span>
+
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_iterations</span><span class="p">,</span> <span class="n">sample_every</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">sample_every</span><span class="p">,</span> <span class="n">max_iterations</span> <span class="o">-</span> <span class="n">step</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">include_arrival_positions</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">reached_targets</span><span class="p">():</span>
+                <span class="n">paths</span><span class="p">[</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">)</span>
+        <span class="n">ids</span><span class="p">,</span> <span class="n">positions</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_locations</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">agent_id</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">positions</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">paths</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)]</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">paths</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">io</span><span class="w"> </span><span class="kn">import</span> <span class="n">BytesIO</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cycle</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span><span class="p">,</span> <span class="n">display</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.figure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Figure</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">jupedsim.internal.notebook_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_simulation</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">plot_agent_circles</span><span class="p">(</span><span class="n">simulation</span><span class="p">):</span>
-    <span class="n">ax</span> <span class="o">=</span> <span class="n">plot_simulation</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">plot_simulation</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">Figure</span><span class="p">()</span><span class="o">.</span><span class="n">subplots</span><span class="p">())</span>
     <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agents</span><span class="p">():</span>
         <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
             <span class="n">Circle</span><span class="p">(</span>
@@ -274,45 +298,45 @@ The route through the waypoint adds a second transition to the exit.</p>
     <span class="k">return</span> <span class="n">ax</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">run_and_plot</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">show_route_details</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_route_setup</span><span class="p">(</span><span class="n">simulation</span><span class="p">):</span>
     <span class="n">ax</span> <span class="o">=</span> <span class="n">plot_agent_circles</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
-    <span class="n">agents</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">simulation</span><span class="o">.</span><span class="n">agents</span><span class="p">())</span>
-    <span class="n">positions</span> <span class="o">=</span> <span class="p">{</span><span class="n">agent</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="p">[</span><span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">]</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">agents</span><span class="p">}</span>
-    <span class="n">path_labels</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">agents</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">show_route_details</span><span class="p">:</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
-                <span class="n">agent</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">positions</span><span class="p">[</span><span class="n">agent</span><span class="o">.</span><span class="n">id</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span>
-                <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span>
-            <span class="p">)</span>
-            <span class="n">path_labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">route</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">path_labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-    <span class="n">arrivals</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">while</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_count</span><span class="p">()</span> <span class="ow">and</span> <span class="n">simulation</span><span class="o">.</span><span class="n">elapsed_time</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">30</span><span class="p">:</span>
-        <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">reached_targets</span><span class="p">():</span>
-            <span class="n">arrivals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
-            <span class="n">positions</span><span class="p">[</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agents</span><span class="p">():</span>
-            <span class="n">positions</span><span class="p">[</span><span class="n">agent</span><span class="o">.</span><span class="n">id</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">)</span>
+    <span class="n">route_labels</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agents</span><span class="p">():</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+            <span class="n">agent</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">,</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span>
+            <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">route_labels</span><span class="p">[</span><span class="n">agent</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">route</span><span class="o">.</span><span class="n">name</span>
+    <span class="k">return</span> <span class="n">ax</span><span class="p">,</span> <span class="n">route_labels</span>
 
-    <span class="n">styles</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">path_labels</span><span class="p">),</span> <span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">"--"</span><span class="p">)))</span>
-    <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">positions</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">path_labels</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">path</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C2"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="n">styles</span><span class="p">[</span><span class="n">label</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_agent_paths</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">route_labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">route_labels</span> <span class="o">=</span> <span class="n">route_labels</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">styles</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">route_labels</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="n">cycle</span><span class="p">((</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">"--"</span><span class="p">))))</span>
+    <span class="k">for</span> <span class="n">agent_id</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">route_labels</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+            <span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">path</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C2"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="n">styles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span>
+        <span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"x / m"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"y / m"</span><span class="p">)</span>
-    <span class="n">handles</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_legend_handles_labels</span><span class="p">()</span>
-    <span class="n">entries</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">handles</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
-        <span class="n">entries</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">entries</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span>
-        <span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span> <span class="k">if</span> <span class="n">show_route_details</span> <span class="k">else</span> <span class="s2">"lower center"</span><span class="p">,</span>
-        <span class="n">ncols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-    <span class="p">)</span>
-    <span class="k">return</span> <span class="n">arrivals</span>
+    <span class="k">if</span> <span class="n">route_labels</span><span class="p">:</span>
+        <span class="n">handles</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_legend_handles_labels</span><span class="p">()</span>
+        <span class="n">entries</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">handles</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">entries</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">entries</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">display_plot</span><span class="p">(</span><span class="n">ax</span><span class="p">):</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">BytesIO</span><span class="p">()</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="s2">"figure"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">Image</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">output</span><span class="o">.</span><span class="n">getvalue</span><span class="p">()))</span>
+
+
+<span class="n">ax</span><span class="p">,</span> <span class="n">route_labels</span> <span class="o">=</span> <span class="n">plot_route_setup</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
-    <span class="n">run_and_plot</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">show_route_details</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">paths</span> <span class="o">=</span> <span class="n">run_and_record_paths</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">max_iterations</span><span class="o">=</span><span class="mi">3000</span><span class="p">)</span>
+
+<span class="n">plot_agent_paths</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">route_labels</span><span class="o">=</span><span class="n">route_labels</span><span class="p">)</span>
+<span class="n">display_plot</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -386,8 +410,12 @@ and head to different first targets.</p>
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
-    <span class="n">run_and_plot</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">show_route_details</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">ax</span><span class="p">,</span> <span class="n">route_labels</span> <span class="o">=</span> <span class="n">plot_route_setup</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
+    <span class="n">paths</span> <span class="o">=</span> <span class="n">run_and_record_paths</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">max_iterations</span><span class="o">=</span><span class="mi">3000</span><span class="p">)</span>
+
+<span class="n">plot_agent_paths</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">route_labels</span><span class="o">=</span><span class="n">route_labels</span><span class="p">)</span>
+<span class="n">display_plot</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -426,11 +454,23 @@ Each route defines its own outgoing transition from the target.</p>
 <p>In this example, both agents head to the same waypoint from different
 starting positions. After reaching it, Agent A continues to the west exit
 and Agent B to the east exit, following different routes.</p>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">west_exit_area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
 <span class="n">simulation</span> <span class="o">=</span> <span class="n">new_simulation</span><span class="p">()</span>
-<span class="n">shared</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">shared</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
     <span class="n">jps</span><span class="o">.</span><span class="n">Waypoint</span><span class="p">([(</span><span class="n">waypoint_area</span><span class="p">,</span> <span class="n">room</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"shared waypoint"</span>
 <span class="p">)</span>
 <span class="n">west_exit</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">west_exit_area</span><span class="p">,</span> <span class="n">room</span><span class="p">)]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"west exit"</span><span class="p">)</span>
@@ -457,8 +497,12 @@ and Agent B to the east exit, following different routes.</p>
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
-    <span class="n">run_and_plot</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">show_route_details</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">ax</span><span class="p">,</span> <span class="n">route_labels</span> <span class="o">=</span> <span class="n">plot_route_setup</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
+    <span class="n">paths</span> <span class="o">=</span> <span class="n">run_and_record_paths</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">max_iterations</span><span class="o">=</span><span class="mi">3000</span><span class="p">)</span>
+
+<span class="n">plot_agent_paths</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">route_labels</span><span class="o">=</span><span class="n">route_labels</span><span class="p">)</span>
+<span class="n">display_plot</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -521,7 +565,7 @@ transition from D back to A starts the next lap. The example stops after
     <span class="p">]</span>
 <span class="p">)</span>
 <span class="n">agent</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">loop_room</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">loop</span><span class="p">)</span>
-<span class="n">steps</span> <span class="o">=</span> <span class="mi">4000</span>  <span class="c1"># 40 s at the default time step</span>
+<span class="n">max_iterations</span> <span class="o">=</span> <span class="mi">4000</span>  <span class="c1"># 40 s at the default time step</span>
 </pre></div>
 </div>
 </div>
@@ -533,16 +577,31 @@ transition from D back to A starts the next lap. The example stops after
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">plot_agent_circles</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
-    <span class="n">ax</span> <span class="o">=</span> <span class="n">plot_agent_circles</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
-    <span class="n">path</span> <span class="o">=</span> <span class="p">[</span><span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">]</span>
-    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
-        <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">steps</span> <span class="o">-</span> <span class="n">step</span><span class="p">))</span>
-        <span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span><span class="p">)</span>
-
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">path</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C2"</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"x / m"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"y / m"</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">path</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="mf">1.25</span><span class="p">,</span> <span class="s2">"Start"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">)</span>
+    <span class="n">paths</span> <span class="o">=</span> <span class="n">run_and_record_paths</span><span class="p">(</span>
+        <span class="n">simulation</span><span class="p">,</span> <span class="n">max_iterations</span><span class="o">=</span><span class="n">max_iterations</span><span class="p">,</span> <span class="n">include_arrival_positions</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">plot_agent_paths</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">paths</span><span class="p">[</span><span class="n">agent</span><span class="o">.</span><span class="n">id</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="mf">1.25</span><span class="p">,</span> <span class="s2">"Start"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">)</span>
 <span class="n">arrows</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">((</span><span class="mi">5</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)),</span>
     <span class="p">((</span><span class="mf">10.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">),</span> <span class="p">(</span><span class="mf">10.5</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">)),</span>
@@ -551,6 +610,7 @@ transition from D back to A starts the next lap. The example stops after
 <span class="p">]</span>
 <span class="k">for</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="ow">in</span> <span class="n">arrows</span><span class="p">:</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="n">end</span><span class="p">,</span> <span class="n">xytext</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">arrowprops</span><span class="o">=</span><span class="p">{</span><span class="s2">"arrowstyle"</span><span class="p">:</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"C2"</span><span class="p">})</span>
+<span class="n">display_plot</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -612,23 +672,14 @@ east exit. You can pass both <code class="docutils literal notranslate"><span cl
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_agent_paths</span><span class="p">(</span><span class="n">simulation</span><span class="p">):</span>
-    <span class="n">ax</span> <span class="o">=</span> <span class="n">plot_agent_circles</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
-    <span class="n">ids</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_locations</span><span class="p">()</span>
-    <span class="n">paths</span> <span class="o">=</span> <span class="p">{</span><span class="n">agent_id</span><span class="p">:</span> <span class="p">[</span><span class="n">position</span><span class="p">[:</span><span class="mi">2</span><span class="p">]]</span> <span class="k">for</span> <span class="n">agent_id</span><span class="p">,</span> <span class="n">position</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">xyz</span><span class="p">)}</span>
-    <span class="k">while</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_count</span><span class="p">()</span> <span class="ow">and</span> <span class="n">simulation</span><span class="o">.</span><span class="n">elapsed_time</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">30</span><span class="p">:</span>
-        <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">()</span>
-        <span class="n">ids</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_locations</span><span class="p">()</span>
-        <span class="k">for</span> <span class="n">agent_id</span><span class="p">,</span> <span class="n">position</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">xyz</span><span class="p">):</span>
-            <span class="n">paths</span><span class="p">[</span><span class="n">agent_id</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">position</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>
-
-    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">path</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C2"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"x / m"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"y / m"</span><span class="p">)</span>
-
-
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">plot_agent_circles</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
-    <span class="n">plot_agent_paths</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
+    <span class="n">paths</span> <span class="o">=</span> <span class="n">run_and_record_paths</span><span class="p">(</span>
+        <span class="n">simulation</span><span class="p">,</span> <span class="n">max_iterations</span><span class="o">=</span><span class="mi">3000</span><span class="p">,</span> <span class="n">sample_every</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">include_arrival_positions</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+
+<span class="n">plot_agent_paths</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+<span class="n">display_plot</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -684,8 +735,14 @@ Reaching either area triggers the same fixed transition to the east exit.</p>
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
-    <span class="n">plot_agent_paths</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">plot_agent_circles</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
+    <span class="n">paths</span> <span class="o">=</span> <span class="n">run_and_record_paths</span><span class="p">(</span>
+        <span class="n">simulation</span><span class="p">,</span> <span class="n">max_iterations</span><span class="o">=</span><span class="mi">3000</span><span class="p">,</span> <span class="n">sample_every</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">include_arrival_positions</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+
+<span class="n">plot_agent_paths</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+<span class="n">display_plot</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -734,14 +791,34 @@ lies above it.</p>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">agents_by_area</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"upper"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"lower"</span><span class="p">:</span> <span class="p">[]}</span>
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">run_and_record_targets</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">max_iterations</span><span class="p">,</span> <span class="n">record_removals</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="n">arrivals</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">simulation</span><span class="o">.</span><span class="n">reached_targets</span><span class="p">())</span>
+    <span class="n">removals</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_iterations</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">max_iterations</span> <span class="o">-</span> <span class="n">step</span><span class="p">))</span>
+        <span class="n">arrivals</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">simulation</span><span class="o">.</span><span class="n">reached_targets</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">record_removals</span><span class="p">:</span>
+            <span class="n">removals</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">simulation</span><span class="o">.</span><span class="n">removed_agents</span><span class="p">())</span>
+
+    <span class="k">return</span> <span class="n">arrivals</span><span class="p">,</span> <span class="n">removals</span>
+
+
 <span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
-    <span class="k">while</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_count</span><span class="p">()</span> <span class="ow">and</span> <span class="n">simulation</span><span class="o">.</span><span class="n">elapsed_time</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">30</span><span class="p">:</span>
-        <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">reached_targets</span><span class="p">():</span>
-            <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">target</span> <span class="o">==</span> <span class="n">waypoint</span><span class="p">:</span>
-                <span class="n">area</span> <span class="o">=</span> <span class="s2">"lower"</span> <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;</span> <span class="mi">5</span> <span class="k">else</span> <span class="s2">"upper"</span>
-                <span class="n">agents_by_area</span><span class="p">[</span><span class="n">area</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="p">)</span>
+    <span class="n">arrivals</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">run_and_record_targets</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">max_iterations</span><span class="o">=</span><span class="mi">3000</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">agents_by_area</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"upper"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"lower"</span><span class="p">:</span> <span class="p">[]}</span>
+<span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">arrivals</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">target</span> <span class="o">==</span> <span class="n">waypoint</span><span class="p">:</span>
+        <span class="n">area</span> <span class="o">=</span> <span class="s2">"lower"</span> <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;</span> <span class="mi">5</span> <span class="k">else</span> <span class="s2">"upper"</span>
+        <span class="n">agents_by_area</span><span class="p">[</span><span class="n">area</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">area</span><span class="p">,</span> <span class="n">agent_ids</span> <span class="ow">in</span> <span class="n">agents_by_area</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="n">ids</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)</span> <span class="k">for</span> <span class="n">agent_id</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">agent_ids</span><span class="p">))</span>
@@ -812,20 +889,30 @@ of the iteration after it has reached the exit.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">agent_names</span> <span class="o">=</span> <span class="p">{</span><span class="n">agent</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="n">agent</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="p">(</span><span class="n">agent_a</span><span class="p">,</span> <span class="n">agent_b</span><span class="p">)}</span>
+<span class="n">target_names</span> <span class="o">=</span> <span class="p">{</span><span class="n">target</span><span class="p">:</span> <span class="n">target</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">targets</span><span class="p">()}</span>
+<span class="c1"># Reuse the helper from "Identify which area an agent reached".</span>
 <span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
-    <span class="k">while</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_count</span><span class="p">()</span> <span class="ow">and</span> <span class="n">simulation</span><span class="o">.</span><span class="n">elapsed_time</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">30</span><span class="p">:</span>
-        <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">reached_targets</span><span class="p">():</span>
-            <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span>
-            <span class="nb">print</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"t = </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s: </span><span class="si">{</span><span class="n">agent_names</span><span class="p">[</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="p">]</span><span class="si">}</span><span class="s2"> "</span>
-                <span class="sa">f</span><span class="s2">"reached </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">target</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> at (</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">y</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">)"</span>
-            <span class="p">)</span>
-        <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">removed_agents</span><span class="p">():</span>
-            <span class="nb">print</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"t = </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s: </span><span class="si">{</span><span class="n">agent_names</span><span class="p">[</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="p">]</span><span class="si">}</span><span class="s2"> "</span>
-                <span class="sa">f</span><span class="s2">"left through </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">exit</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
-            <span class="p">)</span>
+    <span class="n">arrivals</span><span class="p">,</span> <span class="n">removals</span> <span class="o">=</span> <span class="n">run_and_record_targets</span><span class="p">(</span>
+        <span class="n">simulation</span><span class="p">,</span> <span class="n">max_iterations</span><span class="o">=</span><span class="mi">3000</span><span class="p">,</span> <span class="n">record_removals</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">arrivals</span> <span class="o">+</span> <span class="n">removals</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">record</span><span class="p">:</span> <span class="n">record</span><span class="o">.</span><span class="n">time</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">jps</span><span class="o">.</span><span class="n">TargetReachedRecord</span><span class="p">):</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"t = </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s: </span><span class="si">{</span><span class="n">agent_names</span><span class="p">[</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="p">]</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"reached </span><span class="si">{</span><span class="n">target_names</span><span class="p">[</span><span class="n">record</span><span class="o">.</span><span class="n">target</span><span class="p">]</span><span class="si">}</span><span class="s2"> at (</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">y</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"t = </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s: </span><span class="si">{</span><span class="n">agent_names</span><span class="p">[</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="p">]</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"left through </span><span class="si">{</span><span class="n">target_names</span><span class="p">[</span><span class="n">record</span><span class="o">.</span><span class="n">exit</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -847,7 +934,7 @@ iteration starts where the previous one ended.</p>
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-14</footer>
+<footer class="report-footer">Last updated 2026-12-15</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="index.html" rel="prev"><small>Previous</small>Routing</a><a class="book-pagenav-next" href="route_branching.html" rel="next"><small>Next</small>Strategies for route branching</a>
 </nav>

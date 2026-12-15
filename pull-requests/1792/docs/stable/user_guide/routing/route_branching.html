@@ -488,28 +488,12 @@ waypoint.</p>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">exit_colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"east exit"</span><span class="p">:</span> <span class="s2">"C2"</span><span class="p">,</span> <span class="s2">"north exit"</span><span class="p">:</span> <span class="s2">"C3"</span><span class="p">}</span>
 <span class="n">ax</span> <span class="o">=</span> <span class="n">plot_route_setup</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">exit_colors</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</details>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
+
+<span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
     <span class="n">paths</span><span class="p">,</span> <span class="n">arrivals</span><span class="p">,</span> <span class="n">removals</span> <span class="o">=</span> <span class="n">run_and_record</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">max_iterations</span><span class="o">=</span><span class="mi">3000</span><span class="p">)</span>
     <span class="n">agent_exits</span> <span class="o">=</span> <span class="p">{</span><span class="n">record</span><span class="o">.</span><span class="n">agent_id</span><span class="p">:</span> <span class="n">record</span><span class="o">.</span><span class="n">exit</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">removals</span><span class="p">}</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell tag_hide-input docutils container">
-<details class="admonition hide above-input">
-<summary aria-label="Toggle hidden content">
-<p class="collapsed admonition-title">Show code cell source</p>
-<p class="expanded admonition-title">Hide code cell source</p>
-</summary>
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">plot_exit_paths</span><span class="p">(</span>
+
+<span class="n">plot_exit_paths</span><span class="p">(</span>
     <span class="n">ax</span><span class="p">,</span>
     <span class="n">paths</span><span class="p">,</span>
     <span class="n">agent_exits</span><span class="p">,</span>
@@ -582,7 +566,7 @@ Agent 9 reached the waypoint at 9.17 s and chose the east exit (targeting: east 
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-14</footer>
+<footer class="report-footer">Last updated 2026-12-15</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="targets_and_routes.html" rel="prev"><small>Previous</small>Targets and transitions</a><a class="book-pagenav-next" href="change_target.html" rel="next"><small>Next</small>Change an agent’s target during a simulation</a>
 </nav>
