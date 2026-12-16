@@ -88,7 +88,7 @@
 <section class="tex2jax_ignore mathjax_ignore" id="floor-fields-in-jupedsim-2-0">
 <h1>Floor fields in JuPedSim 2.0<a class="headerlink" href="#floor-fields-in-jupedsim-2-0" title="Link to this heading">#</a></h1>
 <p>In JuPedSim 2.0, agents use floor fields to reach their targets. A floor field assigns an estimated travel time to each grid cell, based on a prescribed speed field. Agents follow decreasing travel times towards their destination, around obstacles and through connected regions and stairs. Their actual movement is determined by the operational model.</p>
-<p>In this article, we will cover how to look at the fields, and how to change them, for example to reroute agents
+<p>In this article, we will cover how to look at the fields, and how to change them, for example to guide agents
 around congestion. It ends with what we chose not to do (yet) and what comes next.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -206,8 +206,8 @@ trajectory, and the loader reads them back in the same form as <code class="docu
 run are included. They are stored as 32-bit floats.</p>
 </section>
 </section>
-<section id="rerouting-around-congestion-speed-fields">
-<h2>Rerouting around congestion: speed fields<a class="headerlink" href="#rerouting-around-congestion-speed-fields" title="Link to this heading">#</a></h2>
+<section id="navigating-around-congestion-speed-fields">
+<h2>Navigating around congestion: speed fields<a class="headerlink" href="#navigating-around-congestion-speed-fields" title="Link to this heading">#</a></h2>
 <p>Travel times are computed from a <em>speed field</em>, which assigns a walking speed to each grid cell. The default speed is 1 m/s away from walls and decreases near them, without accounting for other agents. To include congestion, you can periodically estimate local density from agent positions, convert it into a speed using a fundamental diagram, and update the speed field. This increases the estimated travel time through crowded areas, allowing agents to take a longer route to a less congested exit. The speed field affects route choice; the operational model still determines how fast agents move.</p>
 <p>Here 96 agents start in the north half of a room whose exit has two areas, one in
 the north-east and one in the south-east corner. Every 2 s the density around every
@@ -361,7 +361,7 @@ Please also report behaviour that differs from this description.</p>
 <li><a class="reference internal" href="#saving-them-with-the-trajectory">Saving them with the trajectory</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#rerouting-around-congestion-speed-fields">Rerouting around congestion: speed fields</a></li>
+<li><a class="reference internal" href="#navigating-around-congestion-speed-fields">Navigating around congestion: speed fields</a></li>
 <li><a class="reference internal" href="#implementation-details">Implementation details</a></li>
 <li><a class="reference internal" href="#known-limitations">Known limitations</a></li>
 <li><a class="reference internal" href="#what-comes-next">What comes next</a></li>

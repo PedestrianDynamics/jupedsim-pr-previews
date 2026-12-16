@@ -96,7 +96,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/routing/index.html">Routing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/targets_and_routes.html">Targets and transitions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/route_branching.html">Strategies for route branching</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/change_navigation.html">Change an agent’s navigation during the simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/update_navigation.html">Update an agent’s navigation during the simulation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/advanced_navigation.html">Advanced navigation control</a></li>
 </ul>
 </li>
@@ -230,8 +230,8 @@ This exit has a door on the west and a door on the east side of the room:</p>
 <p>The two agents on the left leave through the west door, the two on the right through the east door.</p>
 <p>Full script: <a class="reference download internal" download="" href="../_downloads/0935796b8486957aa1cc27a6a76e491e/nearest_area.py"><code class="xref download docutils literal notranslate"><span class="pre">nearest_area.py</span></code></a></p>
 </section>
-<section id="change-an-agent-s-route-during-the-run">
-<h2>Change an agent’s route during the run<a class="headerlink" href="#change-an-agent-s-route-during-the-run" title="Link to this heading">#</a></h2>
+<section id="update-an-agent-s-route-during-the-run">
+<h2>Update an agent’s route during the run<a class="headerlink" href="#update-an-agent-s-route-during-the-run" title="Link to this heading">#</a></h2>
 <p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Agent.update_navigation" title="jupedsim.Agent.update_navigation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Agent.update_navigation()</span></code></a> puts an agent on another route while the simulation runs.
 Here all agents start towards the east exit, and after 3 s they are sent to the west exit instead:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span>  <span class="c1"># 3 s towards the east exit</span>
@@ -432,7 +432,7 @@ Here it leads around the obstacle in 4 points and 19.5 m.</p>
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-15</footer>
+<footer class="report-footer">Last updated 2026-12-16</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="agents.html" rel="prev"><small>Previous</small>Agents</a><a class="book-pagenav-next" href="models.html" rel="next"><small>Next</small>Movement models</a>
 </nav>
@@ -446,7 +446,7 @@ Here it leads around the obstacle in 4 points and 19.5 m.</p>
 <li><a class="reference internal" href="#split-agents-between-exits-in-a-fixed-ratio">Split agents between exits in a fixed ratio</a></li>
 <li><a class="reference internal" href="#send-each-agent-to-the-exit-fewest-agents-head-for">Send each agent to the exit fewest agents head for</a></li>
 <li><a class="reference internal" href="#let-agents-take-the-nearest-of-several-doors">Let agents take the nearest of several doors</a></li>
-<li><a class="reference internal" href="#change-an-agent-s-route-during-the-run">Change an agent’s route during the run</a></li>
+<li><a class="reference internal" href="#update-an-agent-s-route-during-the-run">Update an agent’s route during the run</a></li>
 <li><a class="reference internal" href="#start-an-agent-in-the-middle-of-a-route">Start an agent in the middle of a route</a></li>
 <li><a class="reference internal" href="#steer-an-agent-to-a-location-without-a-route">Steer an agent to a location without a route</a></li>
 <li><a class="reference internal" href="#make-agents-walk-around-a-slow-area">Make agents walk around a slow area</a></li>

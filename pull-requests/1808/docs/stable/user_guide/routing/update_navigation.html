@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link href="../../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
-    <title>Change an agent’s navigation during the simulation &#8212; JuPedSim  documentation</title>
+    <title>Update an agent’s navigation during the simulation &#8212; JuPedSim  documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -24,7 +24,7 @@
     <script defer="defer" src="../../_static/switcher.js?v=bc5f7bca"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/routing/change_navigation.html" />
+    <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/routing/update_navigation.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Advanced navigation control" href="advanced_navigation.html" />
@@ -73,7 +73,7 @@
 <li><a class="bracket-label" href="/pull-requests/1808/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
 </ul>
 </nav>
-<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1808/docs/versions.json" data-match="v2.0.0" data-page="user_guide/routing/change_navigation.html" hidden></select>
+<select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1808/docs/versions.json" data-match="v2.0.0" data-page="user_guide/routing/update_navigation.html" hidden></select>
 <nav class="book-tree" aria-label="Documentation">
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting started</a></li>
@@ -96,7 +96,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Routing</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="targets_and_routes.html">Targets and transitions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="route_branching.html">Strategies for route branching</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Change an agent’s navigation during the simulation</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Update an agent’s navigation during the simulation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="advanced_navigation.html">Advanced navigation control</a></li>
 </ul>
 </li>
@@ -147,21 +147,21 @@
 </nav>
 </aside>
 <div class="book-page">
-<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Change an agent’s navigation during the simulation">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Update an agent’s navigation during the simulation">
 <header class="report-header">
 <p class="report-kicker">Docs</p>
-<h1 class="report-title">Change an agent’s navigation during the simulation</h1>
+<h1 class="report-title">Update an agent’s navigation during the simulation</h1>
 </header>
 <div class="report-body" data-pagefind-body>
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
-<section class="tex2jax_ignore mathjax_ignore" id="change-an-agent-s-navigation-during-the-simulation">
-<h1>Change an agent’s navigation during the simulation<a class="headerlink" href="#change-an-agent-s-navigation-during-the-simulation" title="Link to this heading">#</a></h1>
-<p>During a simulation, you can change the route an agent follows, steer it
+<section class="tex2jax_ignore mathjax_ignore" id="update-an-agent-s-navigation-during-the-simulation">
+<h1>Update an agent’s navigation during the simulation<a class="headerlink" href="#update-an-agent-s-navigation-during-the-simulation" title="Link to this heading">#</a></h1>
+<p>During a simulation, you can update the route an agent follows, steer it
 to a location, or update the speed field that guides it toward its
 current route target. See <a class="reference internal" href="index.html"><span class="doc">Routing</span></a> for how routes, floor fields, and
 direct steering work together.</p>
-<section id="change-an-agent-s-route-or-current-target">
-<h2>Change an agent’s route or current target<a class="headerlink" href="#change-an-agent-s-route-or-current-target" title="Link to this heading">#</a></h2>
+<section id="update-an-agent-s-route-or-current-target">
+<h2>Update an agent’s route or current target<a class="headerlink" href="#update-an-agent-s-route-or-current-target" title="Link to this heading">#</a></h2>
 <p>Use <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Agent.update_navigation" title="jupedsim.Agent.update_navigation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update_navigation()</span></code></a> to change where an agent is heading
 between calls to <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.iterate" title="jupedsim.Simulation.iterate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">iterate()</span></code></a>. The agent’s
 <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Agent.current_target" title="jupedsim.Agent.current_target"><code class="xref py py-attr docutils literal notranslate"><span class="pre">current_target</span></code></a> updates immediately. The simulation
@@ -331,7 +331,7 @@ Agent 2 left through the west exit.
 </div>
 </div>
 </div>
-<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#change-an-agent-s-route-during-the-run"><span class="std std-ref">Change an agent’s route during the run</span></a>.</p>
+<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#update-an-agent-s-route-during-the-run"><span class="std std-ref">Update an agent’s route during the run</span></a>.</p>
 </section>
 <section id="choose-the-next-target-on-a-route">
 <h3>Choose the next target on a route<a class="headerlink" href="#choose-the-next-target-on-a-route" title="Link to this heading">#</a></h3>
@@ -693,7 +693,7 @@ single target, and updating speeds for congestion.</p>
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-15</footer>
+<footer class="report-footer">Last updated 2026-12-16</footer>
 </article>
 <nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="route_branching.html" rel="prev"><small>Previous</small>Strategies for route branching</a><a class="book-pagenav-next" href="advanced_navigation.html" rel="next"><small>Next</small>Advanced navigation control</a>
 </nav>
@@ -702,8 +702,8 @@ single target, and updating speeds for congestion.</p>
 <p class="book-toc-title">On this page</p>
 <nav id="TableOfContents">
 <ul>
-<li><a class="reference internal" href="#">Change an agent’s navigation during the simulation</a><ul>
-<li><a class="reference internal" href="#change-an-agent-s-route-or-current-target">Change an agent’s route or current target</a><ul>
+<li><a class="reference internal" href="#">Update an agent’s navigation during the simulation</a><ul>
+<li><a class="reference internal" href="#update-an-agent-s-route-or-current-target">Update an agent’s route or current target</a><ul>
 <li><a class="reference internal" href="#switch-to-another-route">Switch to another route</a></li>
 <li><a class="reference internal" href="#choose-the-next-target-on-a-route">Choose the next target on a route</a></li>
 </ul>
