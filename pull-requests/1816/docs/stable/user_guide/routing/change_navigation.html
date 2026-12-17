@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../../_static/jupedsim-favicon.svg" type="image/svg+xml">
-    <title>Change an agent’s navigation during the simulation &#8212; JuPedSim  documentation</title>
+    <title>Change an Agent’s Navigation during the Simulation &#8212; JuPedSim Documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -27,8 +27,8 @@
     <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/routing/change_navigation.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Advanced navigation control" href="advanced_navigation.html" />
-    <link rel="prev" title="Strategies for route branching" href="route_branching.html" />
+    <link rel="next" title="Advanced Navigation Control" href="advanced_navigation.html" />
+    <link rel="prev" title="Strategies for Route Branching" href="route_branching.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
   </head><body>
@@ -76,28 +76,28 @@
 <select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1816/docs/versions.json" data-match="v2.0.0" data-page="user_guide/routing/change_navigation.html" hidden></select>
 <nav class="book-tree" aria-label="Documentation">
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting started</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User guide</a><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../simulation.html">Simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/index.html">Geometry</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../geometry/regions.html">Regions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../geometry/connecting_regions.html">Connecting regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/connecting_regions.html">Connecting Regions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../geometry/locations.html">Locations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../geometry/from_files.html">Floor plans from files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/from_files.html">Floor Plans from Files</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../agents/index.html">Agents</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../agents/adding_agents.html">Adding agents</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../agents/changing_agents.html">Changing and removing agents</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../agents/models.html">Pedestrian models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../agents/python_models.html">Python models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../agents/index.html">Agents and Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../agents/adding_agents.html">Adding Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../agents/changing_agents.html">Changing and Removing Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../agents/models.html">Pedestrian Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../agents/python_models.html">Write Your Own Models</a></li>
 </ul>
 </li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Routing</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="targets_and_routes.html">Targets and transitions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="route_branching.html">Strategies for route branching</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Change an agent’s navigation during the simulation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="advanced_navigation.html">Advanced navigation control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="targets_and_routes.html">Targets and Transitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="route_branching.html">Strategies for Route Branching</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Change an Agent’s Navigation during the Simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="advanced_navigation.html">Advanced Navigation Control</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../output.html">Output</a></li>
@@ -105,10 +105,10 @@
 <li class="toctree-l3"><a class="reference internal" href="../../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common problems</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor fields</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time step</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common Problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor Fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time Step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model Parameters</a></li>
 </ul>
 </li>
 </ul>
@@ -118,7 +118,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/geometry.html">Geometry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/agents.html">Agents</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/routing.html">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/models.html">Movement Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/output.html">Output</a></li>
 </ul>
 </li>
@@ -126,15 +126,15 @@
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html">Movement around Corners</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/route.html">How to Work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane Formation in Bi-Directional Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice Can Impact Evacuation Times</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/single-file.html">Simulating Single-File Movement</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API Reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
 </ul>
 </li>
@@ -147,27 +147,27 @@
 </nav>
 </aside>
 <div class="book-page">
-<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Change an agent’s navigation during the simulation">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Change an Agent’s Navigation during the Simulation">
 <header class="report-header">
 <p class="report-kicker">Docs</p>
-<h1 class="report-title">Change an agent’s navigation during the simulation</h1>
+<h1 class="report-title">Change an Agent’s Navigation during the Simulation</h1>
 </header>
 <div class="report-body" data-pagefind-body>
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
 <section class="tex2jax_ignore mathjax_ignore" id="change-an-agent-s-navigation-during-the-simulation">
-<h1>Change an agent’s navigation during the simulation<a class="headerlink" href="#change-an-agent-s-navigation-during-the-simulation" title="Link to this heading">#</a></h1>
+<h1>Change an Agent’s Navigation during the Simulation<a class="headerlink" href="#change-an-agent-s-navigation-during-the-simulation" title="Link to this heading">#</a></h1>
 <p>During a simulation, you can change the route an agent follows, steer it
 to a location, or update the speed field that guides it toward its
 current route target. See <a class="reference internal" href="index.html"><span class="doc">Routing</span></a> for how routes, floor fields, and
 direct steering work together.</p>
 <section id="change-an-agent-s-route-or-current-target">
-<h2>Change an agent’s route or current target<a class="headerlink" href="#change-an-agent-s-route-or-current-target" title="Link to this heading">#</a></h2>
+<h2>Change an Agent’s Route or Current Target<a class="headerlink" href="#change-an-agent-s-route-or-current-target" title="Link to this heading">#</a></h2>
 <p>Use <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Agent.reroute" title="jupedsim.Agent.reroute"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reroute()</span></code></a> to change where an agent is heading
 between calls to <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.iterate" title="jupedsim.Simulation.iterate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">iterate()</span></code></a>. The agent’s
 <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Agent.current_target" title="jupedsim.Agent.current_target"><code class="xref py py-attr docutils literal notranslate"><span class="pre">current_target</span></code></a> updates immediately. The simulation
 uses the new target in the next iteration.</p>
 <section id="switch-to-another-route">
-<h3>Switch to another route<a class="headerlink" href="#switch-to-another-route" title="Link to this heading">#</a></h3>
+<h3>Switch to Another Route<a class="headerlink" href="#switch-to-another-route" title="Link to this heading">#</a></h3>
 <p>Pass <code class="docutils literal notranslate"><span class="pre">route=</span></code> to switch to a registered route. Its transition from
 <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.AGENT_LOCATION" title="jupedsim.AGENT_LOCATION"><code class="xref py py-data docutils literal notranslate"><span class="pre">AGENT_LOCATION</span></code></a> chooses the first target.</p>
 <p>In this example, three agents initially head toward the east exit. After
@@ -331,10 +331,10 @@ Agent 2 left through the west exit.
 </div>
 </div>
 </div>
-<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#change-an-agent-s-route-during-the-run"><span class="std std-ref">Change an agent’s route during the run</span></a>.</p>
+<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#change-an-agent-s-route-during-the-run"><span class="std std-ref">Change an Agent’s Route during the Run</span></a>.</p>
 </section>
 <section id="choose-the-next-target-on-a-route">
-<h3>Choose the next target on a route<a class="headerlink" href="#choose-the-next-target-on-a-route" title="Link to this heading">#</a></h3>
+<h3>Choose the Next Target on a Route<a class="headerlink" href="#choose-the-next-target-on-a-route" title="Link to this heading">#</a></h3>
 <p>When switching routes, pass <code class="docutils literal notranslate"><span class="pre">route=</span></code> and <code class="docutils literal notranslate"><span class="pre">first_target=</span></code> to join the new
 route at a specific target. Pass <code class="docutils literal notranslate"><span class="pre">first_target=</span></code> on its own to jump to
 another target on the current route. In either case, the target must
@@ -464,7 +464,7 @@ and can no longer be rerouted.</p>
 </section>
 </section>
 <section id="steer-an-agent-to-a-location">
-<h2>Steer an agent to a location<a class="headerlink" href="#steer-an-agent-to-a-location" title="Link to this heading">#</a></h2>
+<h2>Steer an Agent to a Location<a class="headerlink" href="#steer-an-agent-to-a-location" title="Link to this heading">#</a></h2>
 <p>Pass <code class="docutils literal notranslate"><span class="pre">steer_to=</span></code> with a <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Location" title="jupedsim.Location"><code class="xref py py-class docutils literal notranslate"><span class="pre">Location</span></code></a> to send an agent to a
 specific point on the walkable surface. You can set it in
 <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.add_agent" title="jupedsim.Simulation.add_agent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_agent()</span></code></a> or change it with
@@ -573,10 +573,10 @@ Agent 5 resumed its route and left through the east exit.
 <p>An agent steered to a location stays in the simulation after arrival.
 Use <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.mark_agent_for_removal" title="jupedsim.Simulation.mark_agent_for_removal"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mark_agent_for_removal()</span></code></a> to remove it at the
 start of the next iteration, or assign a route that leads to the next target.</p>
-<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#steer-an-agent-to-a-location-without-a-route"><span class="std std-ref">Steer an agent to a location without a route</span></a>.</p>
+<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#steer-an-agent-to-a-location-without-a-route"><span class="std std-ref">Steer an Agent to a Location without a Route</span></a>.</p>
 </section>
 <section id="changing-wayfinding">
-<span id="change-wayfinding-with-a-speed-field"></span><h2>Change wayfinding with a speed field<a class="headerlink" href="#changing-wayfinding" title="Link to this heading">#</a></h2>
+<span id="change-wayfinding-with-a-speed-field"></span><h2>Change Wayfinding with a Speed Field<a class="headerlink" href="#changing-wayfinding" title="Link to this heading">#</a></h2>
 <p>For agents following a route, the speed field sets the assumed walking
 speeds used to calculate the floor field. Reducing the assumed speed in an
 area makes travel through it take longer in the floor field. Agents may
@@ -686,30 +686,30 @@ Estimated travel time after the update: 14.8 s
 </div>
 </div>
 </div>
-<p>See <a class="reference internal" href="advanced_navigation.html"><span class="doc">Advanced navigation control</span></a> for inspecting floor fields, setting speeds for a
+<p>See <a class="reference internal" href="advanced_navigation.html"><span class="doc">Advanced Navigation Control</span></a> for inspecting floor fields, setting speeds for a
 single target, and updating speeds for congestion.</p>
-<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#make-agents-walk-around-a-slow-area"><span class="std std-ref">Make agents walk around a slow area</span></a>.</p>
+<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#make-agents-walk-around-a-slow-area"><span class="std std-ref">Make Agents Walk around a Slow Area</span></a>.</p>
 </section>
 </section>
 
 </div>
 <footer class="report-footer">Last updated 2026-12-17</footer>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="route_branching.html" rel="prev"><small>Previous</small>Strategies for route branching</a><a class="book-pagenav-next" href="advanced_navigation.html" rel="next"><small>Next</small>Advanced navigation control</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="route_branching.html" rel="prev"><small>Previous</small>Strategies for Route Branching</a><a class="book-pagenav-next" href="advanced_navigation.html" rel="next"><small>Next</small>Advanced Navigation Control</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
 <p class="book-toc-title">On this page</p>
 <nav id="TableOfContents">
 <ul>
-<li><a class="reference internal" href="#">Change an agent’s navigation during the simulation</a><ul>
-<li><a class="reference internal" href="#change-an-agent-s-route-or-current-target">Change an agent’s route or current target</a><ul>
-<li><a class="reference internal" href="#switch-to-another-route">Switch to another route</a></li>
-<li><a class="reference internal" href="#choose-the-next-target-on-a-route">Choose the next target on a route</a></li>
+<li><a class="reference internal" href="#">Change an Agent’s Navigation during the Simulation</a><ul>
+<li><a class="reference internal" href="#change-an-agent-s-route-or-current-target">Change an Agent’s Route or Current Target</a><ul>
+<li><a class="reference internal" href="#switch-to-another-route">Switch to Another Route</a></li>
+<li><a class="reference internal" href="#choose-the-next-target-on-a-route">Choose the Next Target on a Route</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#steer-an-agent-to-a-location">Steer an agent to a location</a></li>
-<li><a class="reference internal" href="#changing-wayfinding">Change wayfinding with a speed field</a></li>
+<li><a class="reference internal" href="#steer-an-agent-to-a-location">Steer an Agent to a Location</a></li>
+<li><a class="reference internal" href="#changing-wayfinding">Change Wayfinding with a Speed Field</a></li>
 </ul>
 </li>
 </ul>

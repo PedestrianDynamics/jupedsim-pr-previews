@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../../_static/jupedsim-favicon.svg" type="image/svg+xml">
-    <title>Strategies for route branching &#8212; JuPedSim  documentation</title>
+    <title>Strategies for Route Branching &#8212; JuPedSim Documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -27,8 +27,8 @@
     <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/routing/route_branching.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Change an agent’s navigation during the simulation" href="change_navigation.html" />
-    <link rel="prev" title="Targets and transitions" href="targets_and_routes.html" />
+    <link rel="next" title="Change an Agent’s Navigation during the Simulation" href="change_navigation.html" />
+    <link rel="prev" title="Targets and Transitions" href="targets_and_routes.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
   </head><body>
@@ -76,28 +76,28 @@
 <select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1816/docs/versions.json" data-match="v2.0.0" data-page="user_guide/routing/route_branching.html" hidden></select>
 <nav class="book-tree" aria-label="Documentation">
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting started</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User guide</a><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../simulation.html">Simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/index.html">Geometry</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../geometry/regions.html">Regions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../geometry/connecting_regions.html">Connecting regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/connecting_regions.html">Connecting Regions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../geometry/locations.html">Locations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../geometry/from_files.html">Floor plans from files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/from_files.html">Floor Plans from Files</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../agents/index.html">Agents</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../agents/adding_agents.html">Adding agents</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../agents/changing_agents.html">Changing and removing agents</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../agents/models.html">Pedestrian models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../agents/python_models.html">Python models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../agents/index.html">Agents and Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../agents/adding_agents.html">Adding Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../agents/changing_agents.html">Changing and Removing Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../agents/models.html">Pedestrian Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../agents/python_models.html">Write Your Own Models</a></li>
 </ul>
 </li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Routing</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="targets_and_routes.html">Targets and transitions</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Strategies for route branching</a></li>
-<li class="toctree-l3"><a class="reference internal" href="change_navigation.html">Change an agent’s navigation during the simulation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="advanced_navigation.html">Advanced navigation control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="targets_and_routes.html">Targets and Transitions</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Strategies for Route Branching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="change_navigation.html">Change an Agent’s Navigation during the Simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="advanced_navigation.html">Advanced Navigation Control</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../output.html">Output</a></li>
@@ -105,10 +105,10 @@
 <li class="toctree-l3"><a class="reference internal" href="../../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common problems</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor fields</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time step</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common Problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor Fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time Step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model Parameters</a></li>
 </ul>
 </li>
 </ul>
@@ -118,7 +118,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/geometry.html">Geometry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/agents.html">Agents</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/routing.html">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/models.html">Movement Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/output.html">Output</a></li>
 </ul>
 </li>
@@ -126,15 +126,15 @@
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html">Movement around Corners</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/route.html">How to Work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane Formation in Bi-Directional Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice Can Impact Evacuation Times</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/single-file.html">Simulating Single-File Movement</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API Reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
 </ul>
 </li>
@@ -147,16 +147,16 @@
 </nav>
 </aside>
 <div class="book-page">
-<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Strategies for route branching">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Strategies for Route Branching">
 <header class="report-header">
 <p class="report-kicker">Docs</p>
-<h1 class="report-title">Strategies for route branching</h1>
+<h1 class="report-title">Strategies for Route Branching</h1>
 </header>
 <div class="report-body" data-pagefind-body>
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
 <section class="tex2jax_ignore mathjax_ignore" id="strategies-for-route-branching">
-<h1>Strategies for route branching<a class="headerlink" href="#strategies-for-route-branching" title="Link to this heading">#</a></h1>
-<p>JuPedSim offers two ways to choose the next target for agents leaving the
+<h1>Strategies for Route Branching<a class="headerlink" href="#strategies-for-route-branching" title="Link to this heading">#</a></h1>
+<p><em>JuPedSim</em> offers two ways to choose the next target for agents leaving the
 same source.</p>
 <ul class="simple">
 <li><p>A round-robin transition distributes choices in a fixed
@@ -171,7 +171,7 @@ transition. You can also use <a class="reference internal" href="../../api/juped
 to choose the first target when an agent enters a route.</p>
 </div>
 <section id="round-robin-transition">
-<h2>Round-robin transition<a class="headerlink" href="#round-robin-transition" title="Link to this heading">#</a></h2>
+<h2>Round-Robin Transition<a class="headerlink" href="#round-robin-transition" title="Link to this heading">#</a></h2>
 <p>Use <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.RoundRobinTransition" title="jupedsim.RoundRobinTransition"><code class="xref py py-class docutils literal notranslate"><span class="pre">RoundRobinTransition</span></code></a> to distribute agents using
 smooth weighted round-robin. The ratio of the weights determines how
 often each target is chosen. For example, weights of 60 and 40 produce
@@ -401,10 +401,10 @@ Agent 2 reached the waypoint at 3.10 s and chose the east exit.
 </div>
 </div>
 </div>
-<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#split-agents-between-exits-in-a-fixed-ratio"><span class="std std-ref">Split agents between exits in a fixed ratio</span></a>.</p>
+<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#split-agents-between-exits-in-a-fixed-ratio"><span class="std std-ref">Split Agents between Exits in a Fixed Ratio</span></a>.</p>
 </section>
 <section id="least-targeted-transition">
-<h2>Least-targeted transition<a class="headerlink" href="#least-targeted-transition" title="Link to this heading">#</a></h2>
+<h2>Least-Targeted Transition<a class="headerlink" href="#least-targeted-transition" title="Link to this heading">#</a></h2>
 <p>A least-targeted transition distributes agents among candidate targets
 based on how many agents are already heading to each one. Agents may reach
 the connected targets at different times because of differences in travel
@@ -561,23 +561,23 @@ Agent 9 reached the waypoint at 9.17 s and chose the east exit (targeting: east 
 </div>
 </div>
 </div>
-<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#send-each-agent-to-the-exit-fewest-agents-head-for"><span class="std std-ref">Send each agent to the exit fewest agents head for</span></a>.</p>
+<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#send-each-agent-to-the-exit-fewest-agents-head-for"><span class="std std-ref">Send Each Agent to the Exit Fewest Agents Head For</span></a>.</p>
 </section>
 </section>
 
 </div>
 <footer class="report-footer">Last updated 2026-12-17</footer>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="targets_and_routes.html" rel="prev"><small>Previous</small>Targets and transitions</a><a class="book-pagenav-next" href="change_navigation.html" rel="next"><small>Next</small>Change an agent’s navigation during the simulation</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="targets_and_routes.html" rel="prev"><small>Previous</small>Targets and Transitions</a><a class="book-pagenav-next" href="change_navigation.html" rel="next"><small>Next</small>Change an Agent’s Navigation during the Simulation</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
 <p class="book-toc-title">On this page</p>
 <nav id="TableOfContents">
 <ul>
-<li><a class="reference internal" href="#">Strategies for route branching</a><ul>
-<li><a class="reference internal" href="#round-robin-transition">Round-robin transition</a></li>
-<li><a class="reference internal" href="#least-targeted-transition">Least-targeted transition</a></li>
+<li><a class="reference internal" href="#">Strategies for Route Branching</a><ul>
+<li><a class="reference internal" href="#round-robin-transition">Round-Robin Transition</a></li>
+<li><a class="reference internal" href="#least-targeted-transition">Least-Targeted Transition</a></li>
 </ul>
 </li>
 </ul>

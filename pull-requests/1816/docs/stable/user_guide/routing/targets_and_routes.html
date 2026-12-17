@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../../_static/jupedsim-favicon.svg" type="image/svg+xml">
-    <title>Targets and transitions &#8212; JuPedSim  documentation</title>
+    <title>Targets and Transitions &#8212; JuPedSim Documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -27,7 +27,7 @@
     <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/routing/targets_and_routes.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Strategies for route branching" href="route_branching.html" />
+    <link rel="next" title="Strategies for Route Branching" href="route_branching.html" />
     <link rel="prev" title="Routing" href="index.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
@@ -76,28 +76,28 @@
 <select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1816/docs/versions.json" data-match="v2.0.0" data-page="user_guide/routing/targets_and_routes.html" hidden></select>
 <nav class="book-tree" aria-label="Documentation">
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting started</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User guide</a><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../simulation.html">Simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/index.html">Geometry</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../geometry/regions.html">Regions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../geometry/connecting_regions.html">Connecting regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/connecting_regions.html">Connecting Regions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../geometry/locations.html">Locations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../geometry/from_files.html">Floor plans from files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/from_files.html">Floor Plans from Files</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../agents/index.html">Agents</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../agents/adding_agents.html">Adding agents</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../agents/changing_agents.html">Changing and removing agents</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../agents/models.html">Pedestrian models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../agents/python_models.html">Python models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../agents/index.html">Agents and Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../agents/adding_agents.html">Adding Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../agents/changing_agents.html">Changing and Removing Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../agents/models.html">Pedestrian Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../agents/python_models.html">Write Your Own Models</a></li>
 </ul>
 </li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Routing</a><ul class="current">
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Targets and transitions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="route_branching.html">Strategies for route branching</a></li>
-<li class="toctree-l3"><a class="reference internal" href="change_navigation.html">Change an agent’s navigation during the simulation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="advanced_navigation.html">Advanced navigation control</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Targets and Transitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="route_branching.html">Strategies for Route Branching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="change_navigation.html">Change an Agent’s Navigation during the Simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="advanced_navigation.html">Advanced Navigation Control</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../output.html">Output</a></li>
@@ -105,10 +105,10 @@
 <li class="toctree-l3"><a class="reference internal" href="../../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common problems</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor fields</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time step</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common Problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor Fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time Step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model Parameters</a></li>
 </ul>
 </li>
 </ul>
@@ -118,7 +118,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/geometry.html">Geometry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/agents.html">Agents</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/routing.html">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/models.html">Movement Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/output.html">Output</a></li>
 </ul>
 </li>
@@ -126,15 +126,15 @@
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html">Movement around Corners</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/route.html">How to Work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane Formation in Bi-Directional Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice Can Impact Evacuation Times</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/single-file.html">Simulating Single-File Movement</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API Reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
 </ul>
 </li>
@@ -147,20 +147,20 @@
 </nav>
 </aside>
 <div class="book-page">
-<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Targets and transitions">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Targets and Transitions">
 <header class="report-header">
 <p class="report-kicker">Docs</p>
-<h1 class="report-title">Targets and transitions</h1>
+<h1 class="report-title">Targets and Transitions</h1>
 </header>
 <div class="report-body" data-pagefind-body>
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
 <section class="tex2jax_ignore mathjax_ignore" id="targets-and-transitions">
-<h1>Targets and transitions<a class="headerlink" href="#targets-and-transitions" title="Link to this heading">#</a></h1>
+<h1>Targets and Transitions<a class="headerlink" href="#targets-and-transitions" title="Link to this heading">#</a></h1>
 <p>A route tells an agent which targets to visit. This page shows how to
 create targets, connect them with fixed transitions, and inspect which
 targets have been reached during a simulation.</p>
 <section id="create-and-assign-a-route">
-<h2>Create and assign a route<a class="headerlink" href="#create-and-assign-a-route" title="Link to this heading">#</a></h2>
+<h2>Create and Assign a Route<a class="headerlink" href="#create-and-assign-a-route" title="Link to this heading">#</a></h2>
 <p>The following example uses a 20 m × 10 m room. We add two agents that follow
 different routes. Agent A moves directly to the exit. Agent B takes a
 detour via a waypoint and then moves to the exit.</p>
@@ -209,7 +209,7 @@ use them when defining transitions.</p>
 </div>
 </div>
 </div>
-<p>A target area must overlap with its region. JuPedSim uses the part inside the
+<p>A target area must overlap with its region. <em>JuPedSim</em> uses the part inside the
 walkable area.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
@@ -352,7 +352,7 @@ The route through the waypoint adds a second transition to the exit.</p>
 </div>
 </section>
 <section id="set-an-agent-s-first-target">
-<h2>Set an agent’s first target<a class="headerlink" href="#set-an-agent-s-first-target" title="Link to this heading">#</a></h2>
+<h2>Set an Agent’s First Target<a class="headerlink" href="#set-an-agent-s-first-target" title="Link to this heading">#</a></h2>
 <p>Agents can follow the same route and enter it at different targets.
 We adapt the previous example so that both agents share one route.
 Specify <code class="docutils literal notranslate"><span class="pre">first_target=</span></code> in <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.add_agent" title="jupedsim.Simulation.add_agent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_agent()</span></code></a> to set
@@ -429,10 +429,10 @@ and head to different first targets.</p>
 </figure>
 </div>
 </div>
-<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#start-an-agent-in-the-middle-of-a-route"><span class="std std-ref">Start an agent in the middle of a route</span></a>.</p>
+<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#start-an-agent-in-the-middle-of-a-route"><span class="std std-ref">Start an Agent in the Middle of a Route</span></a>.</p>
 </section>
 <section id="create-transitions">
-<h2>Create transitions<a class="headerlink" href="#create-transitions" title="Link to this heading">#</a></h2>
+<h2>Create Transitions<a class="headerlink" href="#create-transitions" title="Link to this heading">#</a></h2>
 <p>A <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.FixedTransition" title="jupedsim.FixedTransition"><code class="xref py py-class docutils literal notranslate"><span class="pre">FixedTransition</span></code></a> has a source and a target.
 It sends every agent reaching its source to the same next target. A source
 can be a target that is being left or <code class="docutils literal notranslate"><span class="pre">AGENT_LOCATION</span></code>. Use <code class="docutils literal notranslate"><span class="pre">AGENT_LOCATION</span></code>
@@ -442,13 +442,13 @@ agent enters the route.</p>
 <li><p>Each route has exactly one transition from <code class="docutils literal notranslate"><span class="pre">AGENT_LOCATION</span></code>.</p></li>
 <li><p>A waypoint can have at most one outgoing transition <strong>per route</strong>. A
 round-robin or least-targeted transition can choose among several
-targets. See <a class="reference internal" href="route_branching.html"><span class="doc">Strategies for route branching</span></a> for examples.</p></li>
+targets. See <a class="reference internal" href="route_branching.html"><span class="doc">Strategies for Route Branching</span></a> for examples.</p></li>
 <li><p>A waypoint without an outgoing transition ends the route, and the
 agent stays in the simulation. An exit ends the route and removes the
 agent at the start of the next iteration.</p></li>
 </ul>
 <section id="reuse-a-target-in-transitions">
-<h3>Reuse a target in transitions<a class="headerlink" href="#reuse-a-target-in-transitions" title="Link to this heading">#</a></h3>
+<h3>Reuse a Target in Transitions<a class="headerlink" href="#reuse-a-target-in-transitions" title="Link to this heading">#</a></h3>
 <p>Targets can be reused in several routes in the same simulation.
 Each route defines its own outgoing transition from the target.</p>
 <p>In this example, both agents head to the same waypoint from different
@@ -518,7 +518,7 @@ and Agent B to the east exit, following different routes.</p>
 </div>
 </section>
 <section id="create-a-loop">
-<h3>Create a loop<a class="headerlink" href="#create-a-loop" title="Link to this heading">#</a></h3>
+<h3>Create a Loop<a class="headerlink" href="#create-a-loop" title="Link to this heading">#</a></h3>
 <p>A route can return an agent to a waypoint it has already visited. In this
 example, one agent follows a narrow corridor through four waypoints. The
 transition from D back to A starts the next lap. The example stops after
@@ -633,7 +633,7 @@ Otherwise, the agents will keep following the loop.</p>
 </section>
 </section>
 <section id="create-multi-area-targets">
-<h2>Create multi-area targets<a class="headerlink" href="#create-multi-area-targets" title="Link to this heading">#</a></h2>
+<h2>Create Multi-Area Targets<a class="headerlink" href="#create-multi-area-targets" title="Link to this heading">#</a></h2>
 <p>Both waypoints and exits can contain several areas. Areas can be grouped
 into one target when they are interchangeable for the route. Wayfinding
 determines which area the agent reaches. The agent reaches the target as
@@ -641,7 +641,7 @@ soon as it reaches any of its areas. The floor field guides each agent
 toward the area with the lowest estimated travel time from its current
 location.</p>
 <section id="use-multi-area-exit-target">
-<h3>Use multi-area exit target<a class="headerlink" href="#use-multi-area-exit-target" title="Link to this heading">#</a></h3>
+<h3>Use Multi-Area Exit Target<a class="headerlink" href="#use-multi-area-exit-target" title="Link to this heading">#</a></h3>
 <p>In the following example, agents can leave the room through the west or
 east exit. You can pass both <code class="docutils literal notranslate"><span class="pre">(area,</span> <span class="pre">region)</span></code> pairs to one
 <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Exit" title="jupedsim.Exit"><code class="xref py py-class docutils literal notranslate"><span class="pre">Exit</span></code></a> and assign the same route to all 30 agents.</p>
@@ -693,10 +693,10 @@ east exit. You can pass both <code class="docutils literal notranslate"><span cl
 </figure>
 </div>
 </div>
-<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#let-agents-take-the-nearest-of-several-doors"><span class="std std-ref">Let agents take the nearest of several doors</span></a>.</p>
+<p>Recipe: <a class="reference internal" href="../../cookbook/routing.html#let-agents-take-the-nearest-of-several-doors"><span class="std std-ref">Let Agents Take the Nearest of Several Doors</span></a>.</p>
 </section>
 <section id="use-multi-area-waypoint-target">
-<h3>Use multi-area waypoint target<a class="headerlink" href="#use-multi-area-waypoint-target" title="Link to this heading">#</a></h3>
+<h3>Use Multi-Area Waypoint Target<a class="headerlink" href="#use-multi-area-waypoint-target" title="Link to this heading">#</a></h3>
 <p>In this example, we place two areas halfway across the room, one near the
 top and one near the bottom. Add both to one <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Waypoint" title="jupedsim.Waypoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">Waypoint</span></code></a>.
 Reaching either area triggers the same fixed transition to the east exit.</p>
@@ -758,7 +758,7 @@ Reaching either area triggers the same fixed transition to the east exit.</p>
 </div>
 </section>
 <section id="identify-which-area-an-agent-reached">
-<h3>Identify which area an agent reached<a class="headerlink" href="#identify-which-area-an-agent-reached" title="Link to this heading">#</a></h3>
+<h3>Identify Which Area an Agent Reached<a class="headerlink" href="#identify-which-area-an-agent-reached" title="Link to this heading">#</a></h3>
 <p>In the waypoint example above, both areas produce arrival records for the
 same target. Use the location reported by
 <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.reached_targets" title="jupedsim.Simulation.reached_targets"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reached_targets()</span></code></a> to tell the areas apart. In
@@ -836,7 +836,7 @@ Agents 54, 56, 58, 60, 62, 66, 67 reached the lower area.
 </section>
 </section>
 <section id="query-targets-and-routes-during-a-simulation">
-<h2>Query targets and routes during a simulation<a class="headerlink" href="#query-targets-and-routes-during-a-simulation" title="Link to this heading">#</a></h2>
+<h2>Query Targets and Routes during a Simulation<a class="headerlink" href="#query-targets-and-routes-during-a-simulation" title="Link to this heading">#</a></h2>
 <p>You can use <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Agent.route" title="jupedsim.Agent.route"><code class="xref py py-attr docutils literal notranslate"><span class="pre">route</span></code></a> and <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Agent.current_target" title="jupedsim.Agent.current_target"><code class="xref py py-attr docutils literal notranslate"><span class="pre">current_target</span></code></a>
 to check an agent’s route and where it is heading. Look up a registered
 target by name or ID with <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation.target" title="jupedsim.Simulation.target"><code class="xref py py-meth docutils literal notranslate"><span class="pre">target()</span></code></a>, or list all
@@ -890,7 +890,7 @@ of the iteration after it has reached the exit.</p>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">agent_names</span> <span class="o">=</span> <span class="p">{</span><span class="n">agent</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="n">agent</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="p">(</span><span class="n">agent_a</span><span class="p">,</span> <span class="n">agent_b</span><span class="p">)}</span>
 <span class="n">target_names</span> <span class="o">=</span> <span class="p">{</span><span class="n">target</span><span class="p">:</span> <span class="n">target</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">simulation</span><span class="o">.</span><span class="n">targets</span><span class="p">()}</span>
-<span class="c1"># Reuse the helper from "Identify which area an agent reached".</span>
+<span class="c1"># Reuse the helper from "Identify Which Area an Agent Reached".</span>
 <span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
     <span class="n">arrivals</span><span class="p">,</span> <span class="n">removals</span> <span class="o">=</span> <span class="n">run_and_record_targets</span><span class="p">(</span>
         <span class="n">simulation</span><span class="p">,</span> <span class="n">max_iterations</span><span class="o">=</span><span class="mi">3000</span><span class="p">,</span> <span class="n">record_removals</span><span class="o">=</span><span class="kc">True</span>
@@ -936,28 +936,28 @@ iteration starts where the previous one ended.</p>
 </div>
 <footer class="report-footer">Last updated 2026-12-17</footer>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="index.html" rel="prev"><small>Previous</small>Routing</a><a class="book-pagenav-next" href="route_branching.html" rel="next"><small>Next</small>Strategies for route branching</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="index.html" rel="prev"><small>Previous</small>Routing</a><a class="book-pagenav-next" href="route_branching.html" rel="next"><small>Next</small>Strategies for Route Branching</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
 <p class="book-toc-title">On this page</p>
 <nav id="TableOfContents">
 <ul>
-<li><a class="reference internal" href="#">Targets and transitions</a><ul>
-<li><a class="reference internal" href="#create-and-assign-a-route">Create and assign a route</a></li>
-<li><a class="reference internal" href="#set-an-agent-s-first-target">Set an agent’s first target</a></li>
-<li><a class="reference internal" href="#create-transitions">Create transitions</a><ul>
-<li><a class="reference internal" href="#reuse-a-target-in-transitions">Reuse a target in transitions</a></li>
-<li><a class="reference internal" href="#create-a-loop">Create a loop</a></li>
+<li><a class="reference internal" href="#">Targets and Transitions</a><ul>
+<li><a class="reference internal" href="#create-and-assign-a-route">Create and Assign a Route</a></li>
+<li><a class="reference internal" href="#set-an-agent-s-first-target">Set an Agent’s First Target</a></li>
+<li><a class="reference internal" href="#create-transitions">Create Transitions</a><ul>
+<li><a class="reference internal" href="#reuse-a-target-in-transitions">Reuse a Target in Transitions</a></li>
+<li><a class="reference internal" href="#create-a-loop">Create a Loop</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#create-multi-area-targets">Create multi-area targets</a><ul>
-<li><a class="reference internal" href="#use-multi-area-exit-target">Use multi-area exit target</a></li>
-<li><a class="reference internal" href="#use-multi-area-waypoint-target">Use multi-area waypoint target</a></li>
-<li><a class="reference internal" href="#identify-which-area-an-agent-reached">Identify which area an agent reached</a></li>
+<li><a class="reference internal" href="#create-multi-area-targets">Create Multi-Area Targets</a><ul>
+<li><a class="reference internal" href="#use-multi-area-exit-target">Use Multi-Area Exit Target</a></li>
+<li><a class="reference internal" href="#use-multi-area-waypoint-target">Use Multi-Area Waypoint Target</a></li>
+<li><a class="reference internal" href="#identify-which-area-an-agent-reached">Identify Which Area an Agent Reached</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#query-targets-and-routes-during-a-simulation">Query targets and routes during a simulation</a></li>
+<li><a class="reference internal" href="#query-targets-and-routes-during-a-simulation">Query Targets and Routes during a Simulation</a></li>
 </ul>
 </li>
 </ul>

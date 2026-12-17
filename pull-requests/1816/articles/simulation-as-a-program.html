@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../_static/jupedsim-favicon.svg" type="image/svg+xml">
-    <title>Simulation as a program, not as a set of buttons &#8212; JuPedSim  documentation</title>
+    <title>Simulation as a Program, Not as a Set of Buttons &#8212; JuPedSim Documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -26,8 +26,8 @@
     <link rel="canonical" href="https://www.jupedsim.org/articles/simulation-as-a-program.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="A new jupedsim.org" href="new-website.html" />
-    <link rel="prev" title="Floor fields in JuPedSim 2.0" href="floor-fields.html" />
+    <link rel="next" title="A New jupedsim.org" href="new-website.html" />
+    <link rel="prev" title="Floor Fields in JuPedSim 2.0" href="floor-fields.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
 <link rel="alternate" type="application/rss+xml" href="/pull-requests/1816/notes/feed.xml" title="JuPedSim">
@@ -75,10 +75,10 @@
 </nav>
 </aside>
 <div class="book-page">
-<article class="report" data-pagefind-filter="section:Article" data-pagefind-meta="title:Simulation as a program, not as a set of buttons">
+<article class="report" data-pagefind-filter="section:Article" data-pagefind-meta="title:Simulation as a Program, Not as a Set of Buttons">
 <header class="report-header">
 <p class="report-kicker">Article</p>
-<h1 class="report-title">Simulation as a program, not as a set of buttons</h1>
+<h1 class="report-title">Simulation as a Program, Not as a Set of Buttons</h1>
 <p class="report-subtitle">Why JuPedSim is a Python library and not a graphical interface, what coding agents change, and why the expert still has to read the code.</p>
 <p class="report-meta"><span class="meta-item">JuPedSim team</span><span class="meta-item"><time datetime="2026-12-04" data-pagefind-meta="date[datetime]">2026-12-04</time></span><span class="meta-item">944 words</span><span class="meta-item">5 min read</span>
 </p>
@@ -86,7 +86,7 @@
 <div class="report-body" data-pagefind-body>
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
 <section class="tex2jax_ignore mathjax_ignore" id="simulation-as-a-program-not-as-a-set-of-buttons">
-<h1>Simulation as a program, not as a set of buttons<a class="headerlink" href="#simulation-as-a-program-not-as-a-set-of-buttons" title="Link to this heading">#</a></h1>
+<h1>Simulation as a Program, Not as a Set of Buttons<a class="headerlink" href="#simulation-as-a-program-not-as-a-set-of-buttons" title="Link to this heading">#</a></h1>
 <p>Much of the software used to simulate evacuations follows the same pattern.
 In a normal day at the office, the user defines the geometry, sets the population and runs the simulation through a graphical interface.
 For recurring questions, this works well.
@@ -97,7 +97,7 @@ Suppose an exit closes 30 seconds after the alarm.</p>
 Another engineer might want them to continue until they can see that the door is closed.
 Both assumptions are easy to state. Whether the user can study them depends on what the software (or rather its GUI) lets them change.</p>
 <section id="programmatic-access">
-<h2>Programmatic access<a class="headerlink" href="#programmatic-access" title="Link to this heading">#</a></h2>
+<h2>Programmatic Access<a class="headerlink" href="#programmatic-access" title="Link to this heading">#</a></h2>
 <p>In our view, the largest flexibility comes from full programmatic access.
 A script can express any scenario that the underlying
 model supports, and it can be versioned, reviewed and run again.
@@ -123,7 +123,7 @@ it.
 They do not have to learn an interface first, only to find later that it cannot express what they had in mind.</p>
 </section>
 <section id="a-recorded-session">
-<h2>A recorded session<a class="headerlink" href="#a-recorded-session" title="Link to this heading">#</a></h2>
+<h2>A Recorded Session<a class="headerlink" href="#a-recorded-session" title="Link to this heading">#</a></h2>
 <p>JuPedSim lets researchers express a study in Python, whether they write the script themselves or ask a coding agent to draft it.
 We recorded a session in which we asked an agent to investigate a concert-hall foyer with 1,500 visitors and three exits.
 What would happen if one exit closed while people were still heading towards it?
@@ -139,7 +139,7 @@ The agent varied the width in the script, repeated the runs with different rando
 <p style="font-size:0.85rem;">The video is played from YouTube (youtube-nocookie.com) only after you press play. You can also <a href="https://youtu.be/2Dw8jNz9D8c">watch it on YouTube</a>.</p>
 </section>
 <section id="the-expert-reads-the-code">
-<h2>The expert reads the code<a class="headerlink" href="#the-expert-reads-the-code" title="Link to this heading">#</a></h2>
+<h2>The Expert Reads the Code<a class="headerlink" href="#the-expert-reads-the-code" title="Link to this heading">#</a></h2>
 <p>However, an agent does not replace the expert.
 The scripts encode modelling choices (the operational model, its parameters, the route choice, the initial distribution of the agents), and these choices determine the result.
 Therefore, the expert has to read the code, in the same way as a reviewer reads a report.
@@ -152,7 +152,7 @@ The agent also stated that it would not sign off on the candidate width before t
 These objections are justified. However, one session does not show that an agent checks its own results reliably, and an expert has to be able to judge such objections.</p>
 </section>
 <section id="what-remains-open">
-<h2>What remains open<a class="headerlink" href="#what-remains-open" title="Link to this heading">#</a></h2>
+<h2>What Remains Open<a class="headerlink" href="#what-remains-open" title="Link to this heading">#</a></h2>
 <p>First, a simulation result is only as reliable as the model behind it, and the validation of JuPedSim against experimental data
 is still work in progress (and probably will always be).</p>
 <p>Second, practitioners and authorities should clarify how existing documentation and review requirements apply to agent-written simulation scripts in safety assessments, e.g. what has to be documented and reviewed.</p>
@@ -161,18 +161,18 @@ is still work in progress (and probably will always be).</p>
 
 </div>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="floor-fields.html" rel="prev"><small>Previous</small>Floor fields in JuPedSim 2.0</a><a class="book-pagenav-next" href="new-website.html" rel="next"><small>Next</small>A new jupedsim.org</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="floor-fields.html" rel="prev"><small>Previous</small>Floor Fields in JuPedSim 2.0</a><a class="book-pagenav-next" href="new-website.html" rel="next"><small>Next</small>A New jupedsim.org</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
 <p class="book-toc-title">On this page</p>
 <nav id="TableOfContents">
 <ul>
-<li><a class="reference internal" href="#">Simulation as a program, not as a set of buttons</a><ul>
-<li><a class="reference internal" href="#programmatic-access">Programmatic access</a></li>
-<li><a class="reference internal" href="#a-recorded-session">A recorded session</a></li>
-<li><a class="reference internal" href="#the-expert-reads-the-code">The expert reads the code</a></li>
-<li><a class="reference internal" href="#what-remains-open">What remains open</a></li>
+<li><a class="reference internal" href="#">Simulation as a Program, Not as a Set of Buttons</a><ul>
+<li><a class="reference internal" href="#programmatic-access">Programmatic Access</a></li>
+<li><a class="reference internal" href="#a-recorded-session">A Recorded Session</a></li>
+<li><a class="reference internal" href="#the-expert-reads-the-code">The Expert Reads the Code</a></li>
+<li><a class="reference internal" href="#what-remains-open">What Remains Open</a></li>
 </ul>
 </li>
 </ul>

@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../_static/jupedsim-favicon.svg" type="image/svg+xml">
-    <title>Migrating from JuPedSim 1.x to 2.0 &#8212; JuPedSim  documentation</title>
+    <title>Migrating from JuPedSim 1.x to 2.0 &#8212; JuPedSim Documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -26,7 +26,7 @@
     <link rel="canonical" href="https://www.jupedsim.org/articles/migrating-to-2-0.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="How the CollisionFreeSpeedModel defaults were calibrated" href="collision-free-speed-model-defaults.html" />
+    <link rel="next" title="How the CollisionFreeSpeedModel Defaults Were Calibrated" href="collision-free-speed-model-defaults.html" />
     <link rel="prev" title="Articles" href="index.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
@@ -80,37 +80,27 @@
 <p class="report-kicker">Article</p>
 <h1 class="report-title">Migrating from JuPedSim 1.x to 2.0</h1>
 <p class="report-subtitle">How to port a JuPedSim 1.x script to 2.0: geometry, routes, agents, models and output, with the old and the new code side by side.</p>
-<p class="report-meta"><span class="meta-item">JuPedSim team</span><span class="meta-item"><time datetime="2026-12-17" data-pagefind-meta="date[datetime]">2026-12-17</time></span><span class="meta-item">1954 words</span><span class="meta-item">10 min read</span>
+<p class="report-meta"><span class="meta-item">JuPedSim team</span><span class="meta-item"><time datetime="2026-12-17" data-pagefind-meta="date[datetime]">2026-12-17</time></span><span class="meta-item">2047 words</span><span class="meta-item">10 min read</span>
 </p>
 </header>
 <div class="report-body" data-pagefind-body>
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
 <section class="tex2jax_ignore mathjax_ignore" id="migrating-from-jupedsim-1-x-to-2-0">
 <h1>Migrating from JuPedSim 1.x to 2.0<a class="headerlink" href="#migrating-from-jupedsim-1-x-to-2-0" title="Link to this heading">#</a></h1>
-<p>JuPedSim 2.0 is not backward compatible: every 1.x script has to be adapted.
-Most changes are mechanical, and this guide goes through them in the order in
-which they appear in a script. It describes the step from 1.4; if you use an
-older version, update to 1.4.3 first and fix its deprecation warnings.</p>
+<p>Migration from version 1.x to 2.0 can be accomplished by mostly mechanical changes.
+This guide goes through the required changes in the order in which they would usually
+appear in a script.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <p>A ported script does not reproduce the numbers of 1.x. Agents find their way
 differently, and the models and their defaults changed. Compare your results
-again before you rely on them, see <a class="reference internal" href="#what-changes-in-your-results">What changes in your results</a>.</p>
+again before you rely on them, see <a class="reference internal" href="#what-changes-in-your-results">What Changes in Your Results</a>.</p>
 </div>
-<section id="before-you-start">
-<h2>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>JuPedSim 2.0 needs Python 3.12 or newer.</p></li>
-<li><p>Projects you do not want to port yet can stay on 1.x with
-<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;jupedsim&lt;2&quot;</span></code>. The
-<a href="/pull-requests/1816/docs/v1x/">1.x documentation</a> remains available.</p></li>
-<li><p>Keep an environment with 1.x and a set of reference results, so that you can
-compare both versions.</p></li>
-</ul>
-</section>
-<section id="one-script-before-and-after">
-<h2>One script, before and after<a class="headerlink" href="#one-script-before-and-after" title="Link to this heading">#</a></h2>
-<p>Twenty agents walk around a wall, through a waypoint, to an exit. In 1.4:</p>
+<section id="migration-example">
+<span id="id1"></span><h2>Migration Example<a class="headerlink" href="#migration-example" title="Link to this heading">#</a></h2>
+<p>This section shows how to convert a simple example simulation from version 1.4 to 2.0.
+In this scenario twenty agents walk around a wall, through a waypoint and then head to an exit.</p>
+<p>This is the 1.4 version:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
@@ -214,6 +204,13 @@ compare both versions.</p></li>
 targets, routes and agents instead of numeric ids, and they expect handles. And
 a position is a <strong>location</strong>: a point in a region, such as <code class="docutils literal notranslate"><span class="pre">room.at(2,</span> <span class="pre">3)</span></code>,
 because a point <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> is ambiguous in a building with several floors.</p>
+<p>The documentation explains both concepts in detail:</p>
+<ul class="simple">
+<li><p>Handles: <a href="/pull-requests/1816/docs/stable/user_guide/geometry/regions.html#region-handles">regions</a>,
+<a href="/pull-requests/1816/docs/stable/user_guide/routing/targets_and_routes.html">targets and routes</a>,
+<a href="/pull-requests/1816/docs/stable/user_guide/agents/changing_agents.html#agent-handles">agents</a></p></li>
+<li><p><a href="/pull-requests/1816/docs/stable/user_guide/geometry/locations.html">Locations</a></p></li>
+</ul>
 </section>
 <section id="geometry">
 <h2>Geometry<a class="headerlink" href="#geometry" title="Link to this heading">#</a></h2>
@@ -246,20 +243,24 @@ result has to be a single polygon:</p>
 <span class="n">area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">union_all</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The builder also checks more than 1.x did. The most common reason for a
-rejected floor plan is that walls come closer than 2.5 cm to each other, often
-in finely sampled curves.
-<a href="/pull-requests/1816/docs/stable/user_guide/geometry/from_files.html">Floor plans from files</a>
-shows how to clean up such polygons.</p>
+<p>The builder also checks more than 1.x did. The constraints are listed in the
+documentation: the
+<a href="/pull-requests/1816/docs/stable/user_guide/geometry/regions.html#rules-for-a-region">rules for a region</a>, the
+<a href="/pull-requests/1816/docs/stable/user_guide/geometry/connecting_regions.html#rules-for-a-connector">rules for a connector</a>
+and
+<a href="/pull-requests/1816/docs/stable/user_guide/geometry/connecting_regions.html#geometry-validation">geometry validation</a>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">simulation.get_geometry()</span></code> is now the property <code class="docutils literal notranslate"><span class="pre">simulation.geometry</span></code>. Its
 <code class="docutils literal notranslate"><span class="pre">boundary()</span></code>, <code class="docutils literal notranslate"><span class="pre">holes()</span></code> and <code class="docutils literal notranslate"><span class="pre">as_wkt()</span></code> are replaced by the polygon of each
 region: <code class="docutils literal notranslate"><span class="pre">shapely.from_wkt(region.polygon().as_wkt())</span></code>.</p>
+<div class="tip admonition">
+<p class="admonition-title">New in 2.0: Buildings with Several Floors</p>
 <p>If you simulated floors separately or placed them side by side in one plane,
 you can now connect them with stairs, see
-<a class="reference internal" href="multi-storey-building.html"><span class="std std-doc">A multi-storey building in JuPedSim 2.0</span></a>.</p>
+<a class="reference internal" href="multi-storey-building.html"><span class="std std-doc">A Multi-Storey Building in JuPedSim 2.0</span></a>.</p>
+</div>
 </section>
-<section id="from-journeys-to-routes">
-<h2>From journeys to routes<a class="headerlink" href="#from-journeys-to-routes" title="Link to this heading">#</a></h2>
+<section id="journeys-are-now-routes">
+<h2>Journeys Are Now Routes<a class="headerlink" href="#journeys-are-now-routes" title="Link to this heading">#</a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>1.x</p></th>
@@ -295,7 +296,7 @@ you can now connect them with stairs, see
 <td><p><code class="docutils literal notranslate"><span class="pre">agent.reroute(steer_to=location)</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_queue_stage</span></code>, <code class="docutils literal notranslate"><span class="pre">add_waiting_set_stage</span></code></p></td>
-<td><p>removed, see <a class="reference internal" href="#queues-and-waiting-sets">Queues and waiting sets</a></p></td>
+<td><p>removed, see <a class="reference internal" href="#queues-and-waiting-sets">Queues and Waiting Sets</a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_stage(stage_id).count_targeting()</span></code></p></td>
 <td><p>count agents by <code class="docutils literal notranslate"><span class="pre">current_target</span></code></p></td>
@@ -332,9 +333,11 @@ the order as evenly as possible.</p></li>
 </pre></div>
 </div>
 <section id="queues-and-waiting-sets">
-<span id="id1"></span><h3>Queues and waiting sets<a class="headerlink" href="#queues-and-waiting-sets" title="Link to this heading">#</a></h3>
-<p>Both stages were removed. Waiting is now part of your script: agents walk to a
-waypoint that ends their route, your code steers them to their places, and
+<span id="id2"></span><h3>Queues and Waiting Sets<a class="headerlink" href="#queues-and-waiting-sets" title="Link to this heading">#</a></h3>
+<p>Both stage types, Queues and WaitingSets, have been removed without an equivalent replacement due to conceptual shortcomings.
+This means if your script was using those stages you will need to implement this logic in user code now.</p>
+<p>The following example shows how to replace the logic in your code:
+Agents walk to a waypoint that ends their route, your code steers them to their waiting point, and
 later gives them a new route. <code class="docutils literal notranslate"><span class="pre">reached_targets()</span></code> tells you who has arrived.</p>
 <p>This replaces a queue stage. <code class="docutils literal notranslate"><span class="pre">pop</span></code> has the same meaning as in 1.x:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">waiting_area</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
@@ -448,7 +451,7 @@ model</strong>. The name now belongs to the former <code class="docutils literal
 <li><p><strong>New defaults</strong> for <code class="docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code>. Every parameter except the
 desired speed changed, e.g. the radius from 0.2 m to 0.119 m. The reasons
 are given in
-<a class="reference internal" href="collision-free-speed-model-defaults.html"><span class="std std-doc">How the defaults were calibrated</span></a>.
+<a class="reference internal" href="collision-free-speed-model-defaults.html"><span class="std std-doc">How the Defaults Were Calibrated</span></a>.
 To run with the parameters of 1.4, set them explicitly:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">state</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModelState</span><span class="p">(</span>
     <span class="n">radius</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
@@ -478,16 +481,15 @@ simulations, create it inside the loop.</p></li>
 <h2>Output<a class="headerlink" href="#output" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">SqliteTrajectoryWriter</span></code> keeps its name and still records every fourth
 iteration by default, but the layout of the file is new. The option
-<code class="docutils literal notranslate"><span class="pre">commit_every_nth_write</span></code> no longer exists, and the <code class="docutils literal notranslate"><span class="pre">Hdf5TrajectoryWriter</span></code> was
-removed.</p>
+<code class="docutils literal notranslate"><span class="pre">commit_every_nth_write</span></code> no longer exists.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <p>Close the simulation at the end, best with a <code class="docutils literal notranslate"><span class="pre">with</span></code> block. The writer works in
 blocks, and the last one is only written on closing.</p>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">Recording</span></code> is replaced by <code class="docutils literal notranslate"><span class="pre">SqliteTrajectoryLoader</span></code>. PedPy’s
+<p><code class="docutils literal notranslate"><span class="pre">Recording</span></code> is replaced by <code class="docutils literal notranslate"><span class="pre">SqliteTrajectoryLoader</span></code>. <a class="reference external" href="https://pedpy.readthedocs.io">PedPy</a>’s
 <code class="docutils literal notranslate"><span class="pre">load_trajectory_from_jupedsim_sqlite</span></code> reads files written by 1.x only. Pass
-the data of a region to PedPy yourself:</p>
+the data of a region to <a class="reference external" href="https://pedpy.readthedocs.io">PedPy</a> yourself:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pedpy</span>
 
@@ -501,14 +503,14 @@ the data of a region to PedPy yourself:</p>
 </pre></div>
 </div>
 <p>JuPedSim 2.0 cannot read files written by 1.x, so keep a 1.x environment if you
-need <code class="docutils literal notranslate"><span class="pre">Recording</span></code> for old results. PedPy continues to read them. The
+need <code class="docutils literal notranslate"><span class="pre">Recording</span></code> for old results. <a class="reference external" href="https://pedpy.readthedocs.io">PedPy</a> continues to read them. The
 <code class="docutils literal notranslate"><span class="pre">jupedsim-visualizer</span></code> is no longer part of the package.</p>
 <p>If you wrote your own <code class="docutils literal notranslate"><span class="pre">TrajectoryWriter</span></code>, move the cleanup into its new
 <code class="docutils literal notranslate"><span class="pre">close()</span></code> method, which the simulation calls for you. <code class="docutils literal notranslate"><span class="pre">TrajectoryWriter.Exception</span></code>
 is now <code class="docutils literal notranslate"><span class="pre">TrajectoryWriter.Error</span></code>.</p>
 </section>
 <section id="errors-and-other-changes">
-<h2>Errors and other changes<a class="headerlink" href="#errors-and-other-changes" title="Link to this heading">#</a></h2>
+<h2>Errors and Other Changes<a class="headerlink" href="#errors-and-other-changes" title="Link to this heading">#</a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>1.x</p></th>
@@ -534,38 +536,26 @@ is now <code class="docutils literal notranslate"><span class="pre">TrajectoryWr
 <code class="docutils literal notranslate"><span class="pre">add_agent</span></code> or <code class="docutils literal notranslate"><span class="pre">iterate</span></code> no longer catches anything.</p>
 <p><code class="docutils literal notranslate"><span class="pre">RoutingEngine</span></code> is now <code class="docutils literal notranslate"><span class="pre">SurfaceMeshShortestPathRoutingEngine</span></code>. Its
 <code class="docutils literal notranslate"><span class="pre">get_shortest_path</span></code> replaces <code class="docutils literal notranslate"><span class="pre">compute_waypoints</span></code>, and <code class="docutils literal notranslate"><span class="pre">is_valid_location</span></code>
-replaces <code class="docutils literal notranslate"><span class="pre">is_routable</span></code>. Points have three coordinates <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">z)</span></code>.</p>
+replaces <code class="docutils literal notranslate"><span class="pre">is_routable</span></code>.</p>
 <section id="changing-the-geometry-during-a-run">
-<h3>Changing the geometry during a run<a class="headerlink" href="#changing-the-geometry-during-a-run" title="Link to this heading">#</a></h3>
+<h3>Changing the Geometry During a Run<a class="headerlink" href="#changing-the-geometry-during-a-run" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">switch_geometry</span></code> was removed without a direct replacement: the geometry is
-fixed once the simulation is created. Depending on what you used it for:</p>
-<ul class="simple">
-<li><p><strong>An exit closes:</strong> send the agents elsewhere with
-<code class="docutils literal notranslate"><span class="pre">agent.reroute(route=other_route)</span></code>.</p></li>
-<li><p><strong>A passage should be avoided:</strong> lower the speed in that area with
-<code class="docutils literal notranslate"><span class="pre">set_default_speed_field</span></code>, see
-<a class="reference internal" href="floor-fields.html"><span class="std std-doc">Floor fields in JuPedSim 2.0</span></a>. Agents then prefer other
-ways, but the passage is not physically blocked.</p></li>
-<li><p><strong>Walls really change:</strong> create a second simulation with the new geometry
-and add the agents again at their last positions. <code class="docutils literal notranslate"><span class="pre">agent.state</span></code> is tied to
-its simulation, so create a new state object with the same parameter values.</p></li>
-</ul>
+fixed once the simulation is created. If your simulation relied on <code class="docutils literal notranslate"><span class="pre">switch_geometry</span></code> you will need to work with different simulation instances each with a distinct geometry.</p>
 </section>
 </section>
 <section id="what-changes-in-your-results">
-<span id="id2"></span><h2>What changes in your results<a class="headerlink" href="#what-changes-in-your-results" title="Link to this heading">#</a></h2>
-<p>Expect different trajectories and evacuation times, even with the old
+<span id="id3"></span><h2>What Changes in Your Results<a class="headerlink" href="#what-changes-in-your-results" title="Link to this heading">#</a></h2>
+<p>Expect different trajectories and travel times, even with the old
 parameters:</p>
 <ul class="simple">
 <li><p><strong>Wayfinding.</strong> Agents follow a floor field, i.e. the way with the shortest
 travel time, where 1.x used shortest paths on a triangulation. They keep
-some distance from walls and use the width of doors and exits. Only
+some distance from walls and move along the shortest travel time towards the target instead of its centroid. Only
 steered agents still follow the shortest path.</p></li>
 <li><p><strong>Narrow passages.</strong> The floor field is computed on a grid with 0.2 m cells.
 A passage narrower than about 0.4 m, or 0.6 m if it is slanted, can be
-closed for agents on a route. Reduce <code class="docutils literal notranslate"><span class="pre">cell_size</span></code> in <code class="docutils literal notranslate"><span class="pre">FloorfieldOptions</span></code> if
-your geometry has such passages, and see
-<a href="/pull-requests/1816/docs/stable/understanding/floor_field_pitfalls.html">Floor fields: what to watch for</a>.</p></li>
+closed for agents on a route. See
+<a href="/pull-requests/1816/docs/stable/understanding/floor_field_pitfalls.html">Floor Fields: What to Watch For</a>.</p></li>
 <li><p><strong>Walls.</strong> In all models, only walls ahead of or beside an agent act on it,
 no longer those behind.</p></li>
 <li><p><strong>Social force model.</strong> In 1.x, the friction at walls had the wrong sign and
@@ -578,7 +568,7 @@ items above. Then switch to the new defaults, unless you calibrated your own
 parameters. In that case, repeat the calibration with 2.0.</p>
 </section>
 <section id="where-to-go-next">
-<h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">#</a></h2>
+<h2>Where to Go Next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>The <a href="/pull-requests/1816/docs/stable/cookbook/">cookbook</a> has one complete script per
 task, the <a href="/pull-requests/1816/docs/stable/user_guide/">user guide</a> explains the
@@ -588,11 +578,90 @@ concepts.</p></li>
 <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/discussions">discussions</a>.</p></li>
 </ul>
 </section>
+<section id="fully-converted-example">
+<h2>Fully Converted Example<a class="headerlink" href="#fully-converted-example" title="Link to this heading">#</a></h2>
+<p>This is the script from the <a class="reference internal" href="#migration-example">Migration Example</a> again, with
+the 1.4 code commented out above the 2.0 code that replaces it:</p>
+<div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
+
+<span class="n">area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+
+<span class="c1"># simulation = jps.Simulation(</span>
+<span class="c1">#     model=jps.CollisionFreeSpeedModelV2(),</span>
+<span class="c1">#     geometry=area,</span>
+<span class="c1">#     trajectory_writer=jps.SqliteTrajectoryWriter(</span>
+<span class="c1">#         output_file=pathlib.Path("out.sqlite")</span>
+<span class="c1">#     ),</span>
+<span class="c1"># )</span>
+<span class="n">geo_builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
+<span class="n">room</span> <span class="o">=</span> <span class="n">geo_builder</span><span class="o">.</span><span class="n">add_region</span><span class="p">(</span><span class="n">polygon</span><span class="o">=</span><span class="n">area</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+
+<span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span>
+    <span class="n">geometry</span><span class="o">=</span><span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">(),</span>
+    <span class="n">trajectory_writer</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">SqliteTrajectoryWriter</span><span class="p">(</span>
+        <span class="n">output_file</span><span class="o">=</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">"out.sqlite"</span><span class="p">)</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+
+<span class="c1"># waypoint_id = simulation.add_waypoint_stage((9.5, 8.5), 1.0)</span>
+<span class="n">waypoint</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
+    <span class="n">jps</span><span class="o">.</span><span class="n">Waypoint</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">room</span><span class="p">)])</span>
+<span class="p">)</span>
+
+<span class="c1"># exit_id = simulation.add_exit_stage(shapely.box(19, 4, 20, 6))</span>
+<span class="n">exit_</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">19</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">room</span><span class="p">)]))</span>
+
+<span class="c1"># journey = jps.JourneyDescription([waypoint_id, exit_id])</span>
+<span class="c1"># journey.set_transition_for_stage(</span>
+<span class="c1">#     waypoint_id, jps.Transition.create_fixed_transition(exit_id)</span>
+<span class="c1"># )</span>
+<span class="c1"># journey_id = simulation.add_journey(journey)</span>
+<span class="n">route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="n">waypoint</span><span class="p">),</span>
+        <span class="n">jps</span><span class="o">.</span><span class="n">FixedTransition</span><span class="p">(</span><span class="n">waypoint</span><span class="p">,</span> <span class="n">exit_</span><span class="p">),</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">positions</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">distribute_by_number</span><span class="p">(</span>
+    <span class="n">polygon</span><span class="o">=</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+    <span class="n">number_of_agents</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">distance_to_agents</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">distance_to_polygon</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">positions</span><span class="p">:</span>
+    <span class="c1"># simulation.add_agent(</span>
+    <span class="c1">#     jps.CollisionFreeSpeedModelV2AgentParameters(</span>
+    <span class="c1">#         position=position,</span>
+    <span class="c1">#         journey_id=journey_id,</span>
+    <span class="c1">#         stage_id=waypoint_id,</span>
+    <span class="c1">#         desired_speed=1.3,</span>
+    <span class="c1">#     )</span>
+    <span class="c1"># )</span>
+    <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span>
+        <span class="n">room</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="o">*</span><span class="n">position</span><span class="p">),</span>
+        <span class="n">route</span><span class="o">=</span><span class="n">route</span><span class="p">,</span>
+        <span class="n">state</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModelState</span><span class="p">(</span><span class="n">desired_speed</span><span class="o">=</span><span class="mf">1.3</span><span class="p">),</span>
+    <span class="p">)</span>
+
+<span class="c1"># while simulation.agent_count() &gt; 0:</span>
+<span class="c1">#     simulation.iterate()</span>
+<span class="k">with</span> <span class="n">simulation</span><span class="p">:</span>
+    <span class="k">while</span> <span class="n">simulation</span><span class="o">.</span><span class="n">agent_count</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
 </section>
 
 </div>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="index.html" rel="prev"><small>Previous</small>Articles</a><a class="book-pagenav-next" href="collision-free-speed-model-defaults.html" rel="next"><small>Next</small>How the CollisionFreeSpeedModel defaults were calibrated</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="index.html" rel="prev"><small>Previous</small>Articles</a><a class="book-pagenav-next" href="collision-free-speed-model-defaults.html" rel="next"><small>Next</small>How the CollisionFreeSpeedModel Defaults Were Calibrated</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
@@ -600,22 +669,22 @@ concepts.</p></li>
 <nav id="TableOfContents">
 <ul>
 <li><a class="reference internal" href="#">Migrating from JuPedSim 1.x to 2.0</a><ul>
-<li><a class="reference internal" href="#before-you-start">Before you start</a></li>
-<li><a class="reference internal" href="#one-script-before-and-after">One script, before and after</a></li>
+<li><a class="reference internal" href="#migration-example">Migration Example</a></li>
 <li><a class="reference internal" href="#geometry">Geometry</a></li>
-<li><a class="reference internal" href="#from-journeys-to-routes">From journeys to routes</a><ul>
-<li><a class="reference internal" href="#queues-and-waiting-sets">Queues and waiting sets</a></li>
+<li><a class="reference internal" href="#journeys-are-now-routes">Journeys Are Now Routes</a><ul>
+<li><a class="reference internal" href="#queues-and-waiting-sets">Queues and Waiting Sets</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#agents">Agents</a></li>
 <li><a class="reference internal" href="#models-2-0">Models</a></li>
 <li><a class="reference internal" href="#output">Output</a></li>
-<li><a class="reference internal" href="#errors-and-other-changes">Errors and other changes</a><ul>
-<li><a class="reference internal" href="#changing-the-geometry-during-a-run">Changing the geometry during a run</a></li>
+<li><a class="reference internal" href="#errors-and-other-changes">Errors and Other Changes</a><ul>
+<li><a class="reference internal" href="#changing-the-geometry-during-a-run">Changing the Geometry During a Run</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#what-changes-in-your-results">What changes in your results</a></li>
-<li><a class="reference internal" href="#where-to-go-next">Where to go next</a></li>
+<li><a class="reference internal" href="#what-changes-in-your-results">What Changes in Your Results</a></li>
+<li><a class="reference internal" href="#where-to-go-next">Where to Go Next</a></li>
+<li><a class="reference internal" href="#fully-converted-example">Fully Converted Example</a></li>
 </ul>
 </li>
 </ul>

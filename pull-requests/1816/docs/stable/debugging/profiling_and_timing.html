@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../_static/jupedsim-favicon.svg" type="image/svg+xml">
-    <title>Profiling and Timing &#8212; JuPedSim  documentation</title>
+    <title>Profiling and Timing &#8212; JuPedSim Documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -27,7 +27,7 @@
     <link rel="canonical" href="https://www.jupedsim.org/docs/stable/debugging/profiling_and_timing.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Common problems" href="../understanding/index.html" />
+    <link rel="next" title="Common Problems" href="../understanding/index.html" />
     <link rel="prev" title="Tools for Debugging" href="index.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
@@ -76,28 +76,28 @@
 <select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1816/docs/versions.json" data-match="v2.0.0" data-page="debugging/profiling_and_timing.html" hidden></select>
 <nav class="book-tree" aria-label="Documentation">
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../notebooks/getting_started.html">Getting started</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../user_guide/index.html">User guide</a><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../user_guide/index.html">User Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/simulation.html">Simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/geometry/index.html">Geometry</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/regions.html">Regions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/connecting_regions.html">Connecting regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/connecting_regions.html">Connecting Regions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/locations.html">Locations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/from_files.html">Floor plans from files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/from_files.html">Floor Plans from Files</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../user_guide/agents/index.html">Agents</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/adding_agents.html">Adding agents</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/changing_agents.html">Changing and removing agents</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/models.html">Pedestrian models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/python_models.html">Python models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/agents/index.html">Agents and Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/adding_agents.html">Adding Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/changing_agents.html">Changing and Removing Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/models.html">Pedestrian Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/python_models.html">Write Your Own Models</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/routing/index.html">Routing</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/targets_and_routes.html">Targets and transitions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/route_branching.html">Strategies for route branching</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/change_navigation.html">Change an agent’s navigation during the simulation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/advanced_navigation.html">Advanced navigation control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/targets_and_routes.html">Targets and Transitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/route_branching.html">Strategies for Route Branching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/change_navigation.html">Change an Agent’s Navigation during the Simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/advanced_navigation.html">Advanced Navigation Control</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/output.html">Output</a></li>
@@ -105,10 +105,10 @@
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Profiling and Timing</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../understanding/index.html">Common problems</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../understanding/floor_field_pitfalls.html">Floor fields</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../understanding/time_step.html">Time step</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../understanding/model_parameters.html">Model parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../understanding/index.html">Common Problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../understanding/floor_field_pitfalls.html">Floor Fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../understanding/time_step.html">Time Step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../understanding/model_parameters.html">Model Parameters</a></li>
 </ul>
 </li>
 </ul>
@@ -118,7 +118,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/geometry.html">Geometry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/agents.html">Agents</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/routing.html">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/models.html">Movement Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/output.html">Output</a></li>
 </ul>
 </li>
@@ -126,15 +126,15 @@
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html">Movement around Corners</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/route.html">How to Work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane Formation in Bi-Directional Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html">How Route Choice Can Impact Evacuation Times</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/single-file.html">Simulating Single-File Movement</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API Reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
 </ul>
 </li>
@@ -169,7 +169,7 @@ knowledge is required to use them.</p>
 <section id="timings">
 <h2>Timings<a class="headerlink" href="#timings" title="Link to this heading">#</a></h2>
 <section id="how-it-works">
-<h3>How it works<a class="headerlink" href="#how-it-works" title="Link to this heading">#</a></h3>
+<h3>How It Works<a class="headerlink" href="#how-it-works" title="Link to this heading">#</a></h3>
 <p>Every <code class="xref py py-class docutils literal notranslate"><span class="pre">Simulation</span></code> instance owns a
 <code class="xref py py-class docutils literal notranslate"><span class="pre">Timer</span></code>.  The timer is backed by the C++
 <code class="docutils literal notranslate"><span class="pre">Timer</span></code> class which uses <code class="docutils literal notranslate"><span class="pre">std::chrono::high_resolution_clock</span></code>.  Elapsed
@@ -177,7 +177,7 @@ time is accumulated in <strong>microseconds</strong> across all <code class="doc
 the same name, so multiple intervals are summed together.</p>
 </section>
 <section id="timer-log-levels">
-<h3>Timer log levels<a class="headerlink" href="#timer-log-levels" title="Link to this heading">#</a></h3>
+<h3>Timer Log Levels<a class="headerlink" href="#timer-log-levels" title="Link to this heading">#</a></h3>
 <p>Each timer probe carries a <em>probe log level</em>.  The simulation’s <em>timer log
 level</em> acts as a filter: only probes with a level <strong>≤</strong> the simulation’s
 log level are recorded.</p>
@@ -212,7 +212,7 @@ log level are recorded.</p>
 <p>The default is <code class="docutils literal notranslate"><span class="pre">1</span></code> (General).</p>
 </section>
 <section id="built-in-timer-keys">
-<h3>Built-in timer keys<a class="headerlink" href="#built-in-timer-keys" title="Link to this heading">#</a></h3>
+<h3>Built-in Timer Keys<a class="headerlink" href="#built-in-timer-keys" title="Link to this heading">#</a></h3>
 <p>The simulation records these timers if their level is at most the timer log level:</p>
 <table class="docutils align-default">
 <thead>
@@ -274,10 +274,10 @@ log level are recorded.</p>
 </table>
 </section>
 <section id="python-timer-api">
-<h3>Python timer API<a class="headerlink" href="#python-timer-api" title="Link to this heading">#</a></h3>
+<h3>Python Timer API<a class="headerlink" href="#python-timer-api" title="Link to this heading">#</a></h3>
 <p>The timer is accessed via <code class="xref py py-attr docutils literal notranslate"><span class="pre">simulation.timer</span></code>.</p>
 <section id="measuring-a-code-block">
-<h4>Measuring a code block<a class="headerlink" href="#measuring-a-code-block" title="Link to this heading">#</a></h4>
+<h4>Measuring a Code Block<a class="headerlink" href="#measuring-a-code-block" title="Link to this heading">#</a></h4>
 <p>Use <code class="xref py py-meth docutils literal notranslate"><span class="pre">push_timer()</span></code> and
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">pop_timer()</span></code> to bracket any region:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">sim</span><span class="o">.</span><span class="n">timer</span><span class="o">.</span><span class="n">push_timer</span><span class="p">(</span><span class="s2">"my_preprocessing"</span><span class="p">)</span>
@@ -292,7 +292,7 @@ log level are recorded.</p>
 and the durations accumulate.</p>
 </section>
 <section id="decorator-usage">
-<h4>Decorator usage<a class="headerlink" href="#decorator-usage" title="Link to this heading">#</a></h4>
+<h4>Decorator Usage<a class="headerlink" href="#decorator-usage" title="Link to this heading">#</a></h4>
 <p>Decorate a function so that every call is automatically timed:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="nd">@sim</span><span class="o">.</span><span class="n">timer</span><span class="o">.</span><span class="n">timer_event</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">spawn_agents</span><span class="p">():</span>
@@ -310,7 +310,7 @@ and the durations accumulate.</p>
 </div>
 </section>
 <section id="context-manager-usage">
-<h4>Context-manager usage<a class="headerlink" href="#context-manager-usage" title="Link to this heading">#</a></h4>
+<h4>Context-Manager Usage<a class="headerlink" href="#context-manager-usage" title="Link to this heading">#</a></h4>
 <p>Wrap any inline block without defining a function:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">sim</span><span class="o">.</span><span class="n">timer</span><span class="o">.</span><span class="n">timer_event</span><span class="p">(</span><span class="s2">"route-computation"</span><span class="p">):</span>
     <span class="k">for</span> <span class="n">agent_id</span> <span class="ow">in</span> <span class="n">agent_ids</span><span class="p">:</span>
@@ -319,7 +319,7 @@ and the durations accumulate.</p>
 </div>
 </section>
 <section id="per-iteration-timing">
-<h4>Per-iteration timing<a class="headerlink" href="#per-iteration-timing" title="Link to this heading">#</a></h4>
+<h4>Per-Iteration Timing<a class="headerlink" href="#per-iteration-timing" title="Link to this heading">#</a></h4>
 <p><code class="xref py py-attr docutils literal notranslate"><span class="pre">sim.timer.iteration_duration_us</span></code> returns the
 time spent in the <strong>last</strong> call to <code class="docutils literal notranslate"><span class="pre">iterate()</span></code>, making it easy to display
 live throughput:</p>
@@ -334,7 +334,7 @@ analogous per-iteration time for the Operational Decision System subsystem
 only.</p>
 </section>
 <section id="reading-all-accumulated-durations">
-<h4>Reading all accumulated durations<a class="headerlink" href="#reading-all-accumulated-durations" title="Link to this heading">#</a></h4>
+<h4>Reading All Accumulated Durations<a class="headerlink" href="#reading-all-accumulated-durations" title="Link to this heading">#</a></h4>
 <p>Call <code class="xref py py-meth docutils literal notranslate"><span class="pre">elapsed_time_us()</span></code> with a key to
 get a single value, or retrieve all keys at once from the underlying C++
 object:</p>
@@ -350,7 +350,7 @@ object:</p>
 </div>
 </section>
 <section id="formatted-timing-report">
-<h4>Formatted timing report<a class="headerlink" href="#formatted-timing-report" title="Link to this heading">#</a></h4>
+<h4>Formatted Timing Report<a class="headerlink" href="#formatted-timing-report" title="Link to this heading">#</a></h4>
 <p>Converting the timer to a string prints a human-readable table.
 Entries below 0.01 % of total time are suppressed:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">sim</span><span class="o">.</span><span class="n">timer</span><span class="p">)</span>
@@ -368,7 +368,7 @@ Entries below 0.01 % of total time are suppressed:</p>
 </div>
 </section>
 <section id="saving-timing-results-to-csv">
-<h4>Saving timing results to CSV<a class="headerlink" href="#saving-timing-results-to-csv" title="Link to this heading">#</a></h4>
+<h4>Saving Timing Results to CSV<a class="headerlink" href="#saving-timing-results-to-csv" title="Link to this heading">#</a></h4>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="n">keys</span> <span class="o">=</span> <span class="p">[</span>
@@ -388,7 +388,7 @@ Entries below 0.01 % of total time are suppressed:</p>
 <section id="tracing">
 <h2>Tracing<a class="headerlink" href="#tracing" title="Link to this heading">#</a></h2>
 <section id="id2">
-<h3>How it works<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<h3>How It Works<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <p>The Profiler records a timeline of named events using
 <a class="reference external" href="https://perfetto.dev">Perfetto</a>.  When enabled, events from both the C++
 core and from Python code are written continuously to a temporary
@@ -404,13 +404,13 @@ benchmarks.</p>
 </div>
 </section>
 <section id="python-profiler-api">
-<h3>Python profiler API<a class="headerlink" href="#python-profiler-api" title="Link to this heading">#</a></h3>
+<h3>Python Profiler API<a class="headerlink" href="#python-profiler-api" title="Link to this heading">#</a></h3>
 <p>All profiler functions are available directly from <code class="docutils literal notranslate"><span class="pre">jupedsim</span></code>:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
 </pre></div>
 </div>
 <section id="enabling-and-disabling">
-<h4>Enabling and disabling<a class="headerlink" href="#enabling-and-disabling" title="Link to this heading">#</a></h4>
+<h4>Enabling and Disabling<a class="headerlink" href="#enabling-and-disabling" title="Link to this heading">#</a></h4>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">jps</span><span class="o">.</span><span class="n">enable_tracing</span><span class="p">()</span>
 
 <span class="c1"># ... run your simulation ...</span>
@@ -420,7 +420,7 @@ benchmarks.</p>
 </div>
 </section>
 <section id="saving-the-trace">
-<h4>Saving the trace<a class="headerlink" href="#saving-the-trace" title="Link to this heading">#</a></h4>
+<h4>Saving the Trace<a class="headerlink" href="#saving-the-trace" title="Link to this heading">#</a></h4>
 <p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.dump_traces" title="jupedsim.dump_traces"><code class="xref py py-func docutils literal notranslate"><span class="pre">dump_traces()</span></code></a> stops the session, saves the trace, and resets
 the profiler so a new session can be started:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">jps</span><span class="o">.</span><span class="n">enable_tracing</span><span class="p">()</span>
@@ -435,14 +435,14 @@ the profiler so a new session can be started:</p>
 to view the full timeline.</p>
 </section>
 <section id="checking-whether-tracing-is-active">
-<h4>Checking whether tracing is active<a class="headerlink" href="#checking-whether-tracing-is-active" title="Link to this heading">#</a></h4>
+<h4>Checking Whether Tracing Is Active<a class="headerlink" href="#checking-whether-tracing-is-active" title="Link to this heading">#</a></h4>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">jps</span><span class="o">.</span><span class="n">is_tracing_enabled</span><span class="p">():</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"tracing is on"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="manual-event-spans">
-<h4>Manual event spans<a class="headerlink" href="#manual-event-spans" title="Link to this heading">#</a></h4>
+<h4>Manual Event Spans<a class="headerlink" href="#manual-event-spans" title="Link to this heading">#</a></h4>
 <p>Bracket any code region with explicit begin/end calls:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">jps</span><span class="o">.</span><span class="n">start_trace_event</span><span class="p">(</span><span class="s2">"agent-spawning"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">positions</span><span class="p">:</span>
@@ -454,7 +454,7 @@ to view the full timeline.</p>
 opened event on the calling thread.</p>
 </section>
 <section id="id4">
-<h4>Decorator usage<a class="headerlink" href="#id4" title="Link to this heading">#</a></h4>
+<h4>Decorator Usage<a class="headerlink" href="#id4" title="Link to this heading">#</a></h4>
 <p>Decorate a function to wrap every call in a trace event:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="nd">@jps</span><span class="o">.</span><span class="n">trace_event</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">spawn_agents</span><span class="p">():</span>
@@ -472,7 +472,7 @@ opened event on the calling thread.</p>
 </div>
 </section>
 <section id="id5">
-<h4>Context-manager usage<a class="headerlink" href="#id5" title="Link to this heading">#</a></h4>
+<h4>Context-Manager Usage<a class="headerlink" href="#id5" title="Link to this heading">#</a></h4>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">jps</span><span class="o">.</span><span class="n">trace_event</span><span class="p">(</span><span class="s2">"route-computation"</span><span class="p">):</span>
     <span class="k">for</span> <span class="n">agent_id</span> <span class="ow">in</span> <span class="n">agent_ids</span><span class="p">:</span>
         <span class="n">routing</span><span class="o">.</span><span class="n">compute_waypoints</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
@@ -480,7 +480,7 @@ opened event on the calling thread.</p>
 </div>
 </section>
 <section id="saving-mid-run-on-interrupt">
-<h4>Saving mid-run on interrupt<a class="headerlink" href="#saving-mid-run-on-interrupt" title="Link to this heading">#</a></h4>
+<h4>Saving Mid-Run on Interrupt<a class="headerlink" href="#saving-mid-run-on-interrupt" title="Link to this heading">#</a></h4>
 <p>Use a <code class="docutils literal notranslate"><span class="pre">try</span> <span class="pre">/</span> <span class="pre">except</span></code> around the simulation loop so traces are always
 preserved even when the user presses <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">C</kbd>:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -552,7 +552,7 @@ the profiler gives you a visual timeline with the same event boundaries.</p>
 </div>
 <footer class="report-footer">Last updated 2026-12-17</footer>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="index.html" rel="prev"><small>Previous</small>Tools for Debugging</a><a class="book-pagenav-next" href="../understanding/index.html" rel="next"><small>Next</small>Common problems</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="index.html" rel="prev"><small>Previous</small>Tools for Debugging</a><a class="book-pagenav-next" href="../understanding/index.html" rel="next"><small>Next</small>Common Problems</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
@@ -561,31 +561,31 @@ the profiler gives you a visual timeline with the same event boundaries.</p>
 <ul>
 <li><a class="reference internal" href="#">Profiling and Timing</a><ul>
 <li><a class="reference internal" href="#timings">Timings</a><ul>
-<li><a class="reference internal" href="#how-it-works">How it works</a></li>
-<li><a class="reference internal" href="#timer-log-levels">Timer log levels</a></li>
-<li><a class="reference internal" href="#built-in-timer-keys">Built-in timer keys</a></li>
-<li><a class="reference internal" href="#python-timer-api">Python timer API</a><ul>
-<li><a class="reference internal" href="#measuring-a-code-block">Measuring a code block</a></li>
-<li><a class="reference internal" href="#decorator-usage">Decorator usage</a></li>
-<li><a class="reference internal" href="#context-manager-usage">Context-manager usage</a></li>
-<li><a class="reference internal" href="#per-iteration-timing">Per-iteration timing</a></li>
-<li><a class="reference internal" href="#reading-all-accumulated-durations">Reading all accumulated durations</a></li>
-<li><a class="reference internal" href="#formatted-timing-report">Formatted timing report</a></li>
-<li><a class="reference internal" href="#saving-timing-results-to-csv">Saving timing results to CSV</a></li>
+<li><a class="reference internal" href="#how-it-works">How It Works</a></li>
+<li><a class="reference internal" href="#timer-log-levels">Timer Log Levels</a></li>
+<li><a class="reference internal" href="#built-in-timer-keys">Built-in Timer Keys</a></li>
+<li><a class="reference internal" href="#python-timer-api">Python Timer API</a><ul>
+<li><a class="reference internal" href="#measuring-a-code-block">Measuring a Code Block</a></li>
+<li><a class="reference internal" href="#decorator-usage">Decorator Usage</a></li>
+<li><a class="reference internal" href="#context-manager-usage">Context-Manager Usage</a></li>
+<li><a class="reference internal" href="#per-iteration-timing">Per-Iteration Timing</a></li>
+<li><a class="reference internal" href="#reading-all-accumulated-durations">Reading All Accumulated Durations</a></li>
+<li><a class="reference internal" href="#formatted-timing-report">Formatted Timing Report</a></li>
+<li><a class="reference internal" href="#saving-timing-results-to-csv">Saving Timing Results to CSV</a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#tracing">Tracing</a><ul>
-<li><a class="reference internal" href="#id2">How it works</a></li>
-<li><a class="reference internal" href="#python-profiler-api">Python profiler API</a><ul>
-<li><a class="reference internal" href="#enabling-and-disabling">Enabling and disabling</a></li>
-<li><a class="reference internal" href="#saving-the-trace">Saving the trace</a></li>
-<li><a class="reference internal" href="#checking-whether-tracing-is-active">Checking whether tracing is active</a></li>
-<li><a class="reference internal" href="#manual-event-spans">Manual event spans</a></li>
-<li><a class="reference internal" href="#id4">Decorator usage</a></li>
-<li><a class="reference internal" href="#id5">Context-manager usage</a></li>
-<li><a class="reference internal" href="#saving-mid-run-on-interrupt">Saving mid-run on interrupt</a></li>
+<li><a class="reference internal" href="#id2">How It Works</a></li>
+<li><a class="reference internal" href="#python-profiler-api">Python Profiler API</a><ul>
+<li><a class="reference internal" href="#enabling-and-disabling">Enabling and Disabling</a></li>
+<li><a class="reference internal" href="#saving-the-trace">Saving the Trace</a></li>
+<li><a class="reference internal" href="#checking-whether-tracing-is-active">Checking Whether Tracing Is Active</a></li>
+<li><a class="reference internal" href="#manual-event-spans">Manual Event Spans</a></li>
+<li><a class="reference internal" href="#id4">Decorator Usage</a></li>
+<li><a class="reference internal" href="#id5">Context-Manager Usage</a></li>
+<li><a class="reference internal" href="#saving-mid-run-on-interrupt">Saving Mid-Run on Interrupt</a></li>
 </ul>
 </li>
 </ul>

@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../_static/jupedsim-favicon.svg" type="image/svg+xml">
-    <title>How the CollisionFreeSpeedModel defaults were calibrated &#8212; JuPedSim  documentation</title>
+    <title>How the CollisionFreeSpeedModel Defaults Were Calibrated &#8212; JuPedSim Documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -26,7 +26,7 @@
     <link rel="canonical" href="https://www.jupedsim.org/articles/collision-free-speed-model-defaults.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="A multi-storey building in JuPedSim 2.0" href="multi-storey-building.html" />
+    <link rel="next" title="A Multi-Storey Building in JuPedSim 2.0" href="multi-storey-building.html" />
     <link rel="prev" title="Migrating from JuPedSim 1.x to 2.0" href="migrating-to-2-0.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
@@ -75,10 +75,10 @@
 </nav>
 </aside>
 <div class="book-page">
-<article class="report" data-pagefind-filter="section:Article" data-pagefind-meta="title:How the CollisionFreeSpeedModel defaults were calibrated">
+<article class="report" data-pagefind-filter="section:Article" data-pagefind-meta="title:How the CollisionFreeSpeedModel Defaults Were Calibrated">
 <header class="report-header">
 <p class="report-kicker">Article</p>
-<h1 class="report-title">How the CollisionFreeSpeedModel defaults were calibrated</h1>
+<h1 class="report-title">How the CollisionFreeSpeedModel Defaults Were Calibrated</h1>
 <p class="report-subtitle">Where the default parameters of the CollisionFreeSpeedModel come from, what they reproduce and where they do not, and what that means for your simulations.</p>
 <p class="report-meta"><span class="meta-item">Mohcine Chraibi</span><span class="meta-item"><time datetime="2026-11-18" data-pagefind-meta="date[datetime]">2026-11-18</time></span><span class="meta-item">2129 words</span><span class="meta-item">11 min read</span>
 </p>
@@ -86,7 +86,7 @@
 <div class="report-body" data-pagefind-body>
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
 <section class="tex2jax_ignore mathjax_ignore" id="how-the-collisionfreespeedmodel-defaults-were-calibrated">
-<h1>How the CollisionFreeSpeedModel defaults were calibrated<a class="headerlink" href="#how-the-collisionfreespeedmodel-defaults-were-calibrated" title="Link to this heading">#</a></h1>
+<h1>How the CollisionFreeSpeedModel Defaults Were Calibrated<a class="headerlink" href="#how-the-collisionfreespeedmodel-defaults-were-calibrated" title="Link to this heading">#</a></h1>
 <p>A default parameter set is what you get when you set nothing. In this article, we
 explain where the defaults of the <code class="docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code> in JuPedSim 2.0 come
 from, what they reproduce, and where they do not. The full calibration, with all
@@ -99,7 +99,7 @@ second time after a change of the routing made the first set clog. This is
 described below.</p>
 </div>
 <section id="the-defaults">
-<h2>The defaults<a class="headerlink" href="#the-defaults" title="Link to this heading">#</a></h2>
+<h2>The Defaults<a class="headerlink" href="#the-defaults" title="Link to this heading">#</a></h2>
 <p>Until JuPedSim 1.4, the parameters of the collision-free speed model (there
 <code class="docutils literal notranslate"><span class="pre">CollisionFreeSpeedModelV2</span></code>) were chosen by hand. In 2.0, they come from a calibration against two open experiments, and
 the model has one more parameter, the vision factor described below. The
@@ -160,7 +160,7 @@ JuPedSim 2.0 by the set on the right.</p>
 you pass replaces the default for that agent.</p>
 </section>
 <section id="the-model">
-<h2>The model<a class="headerlink" href="#the-model" title="Link to this heading">#</a></h2>
+<h2>The Model<a class="headerlink" href="#the-model" title="Link to this heading">#</a></h2>
 <p>In each time step, agent <math xmlns="http://www.w3.org/1998/Math/MathML">
   <mi>i</mi>
 </math> first chooses a direction <math xmlns="http://www.w3.org/1998/Math/MathML">
@@ -626,7 +626,7 @@ al. (2016) with per-agent parameters, except for the weight <math xmlns="http://
 JuPedSim 2.0.</p>
 </section>
 <section id="the-vision-factor">
-<h2>The vision factor<a class="headerlink" href="#the-vision-factor" title="Link to this heading">#</a></h2>
+<h2>The Vision Factor<a class="headerlink" href="#the-vision-factor" title="Link to this heading">#</a></h2>
 <p>In the published model, every neighbor within range repels the agent, i.e.
 <math xmlns="http://www.w3.org/1998/Math/MathML">
   <msub>
@@ -720,7 +720,7 @@ angle <math xmlns="http://www.w3.org/1998/Math/MathML">
 </figure>
 </section>
 <section id="stuck-agents">
-<h2>Stuck agents<a class="headerlink" href="#stuck-agents" title="Link to this heading">#</a></h2>
+<h2>Stuck Agents<a class="headerlink" href="#stuck-agents" title="Link to this heading">#</a></h2>
 <p>The vision factor makes a lock less likely, but it cannot undo one. Two
 agents in contact, each in the other’s corridor, both have <math xmlns="http://www.w3.org/1998/Math/MathML">
   <msub>
@@ -737,7 +737,7 @@ radii from 0.115 m on. The 2.0 defaults avoid this through their forces, but
 JuPedSim 2.0 has no mechanism that frees agents once they are locked.</p>
 </section>
 <section id="how-the-values-were-found">
-<h2>How the values were found<a class="headerlink" href="#how-the-values-were-found" title="Link to this heading">#</a></h2>
+<h2>How the Values Were Found<a class="headerlink" href="#how-the-values-were-found" title="Link to this heading">#</a></h2>
 <p>We calibrated the model with <a class="reference external" href="https://dakota.sandia.gov">Dakota</a> against two
 experiments from the Pedestrian Dynamics Data Archive (see the references):</p>
 <ul class="simple">
@@ -817,7 +817,7 @@ radius of 0.155 m stalled in none.</p>
 </table>
 </section>
 <section id="what-the-defaults-reproduce">
-<h2>What the defaults reproduce<a class="headerlink" href="#what-the-defaults-reproduce" title="Link to this heading">#</a></h2>
+<h2>What the Defaults Reproduce<a class="headerlink" href="#what-the-defaults-reproduce" title="Link to this heading">#</a></h2>
 <p>The following results come from data that were not used in the calibration.</p>
 <p><strong>Wide bottleneck.</strong> At the Hermes widths 3.0 and 4.4 m, the flow is 6 and
 13 % too low, and the speed 22 to 25 % too low, as at the calibrated widths.</p>
@@ -844,7 +844,7 @@ the defaults.</span><a class="headerlink" href="#id2" title="Link to this image"
 </figure>
 </section>
 <section id="what-this-means-for-your-simulations">
-<h2>What this means for your simulations<a class="headerlink" href="#what-this-means-for-your-simulations" title="Link to this heading">#</a></h2>
+<h2>What This Means for Your Simulations<a class="headerlink" href="#what-this-means-for-your-simulations" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>The defaults are a compromise.</strong> No parameter set we found matches both
 experiments within the tolerances. The defaults clog in none of our tests
@@ -892,7 +892,7 @@ value for normal walking. Set it per agent if you know the population.</p></li>
 </ul>
 </section>
 <section id="further-reading">
-<h2>Further reading<a class="headerlink" href="#further-reading" title="Link to this heading">#</a></h2>
+<h2>Further Reading<a class="headerlink" href="#further-reading" title="Link to this heading">#</a></h2>
 <p>The calibration is described step by step in three notes on
 pedestriandynamics.org:</p>
 <ol class="arabic simple">
@@ -931,22 +931,22 @@ experiment, Wuppertal 2018,
 
 </div>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="migrating-to-2-0.html" rel="prev"><small>Previous</small>Migrating from JuPedSim 1.x to 2.0</a><a class="book-pagenav-next" href="multi-storey-building.html" rel="next"><small>Next</small>A multi-storey building in JuPedSim 2.0</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="migrating-to-2-0.html" rel="prev"><small>Previous</small>Migrating from JuPedSim 1.x to 2.0</a><a class="book-pagenav-next" href="multi-storey-building.html" rel="next"><small>Next</small>A Multi-Storey Building in JuPedSim 2.0</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
 <p class="book-toc-title">On this page</p>
 <nav id="TableOfContents">
 <ul>
-<li><a class="reference internal" href="#">How the CollisionFreeSpeedModel defaults were calibrated</a><ul>
-<li><a class="reference internal" href="#the-defaults">The defaults</a></li>
-<li><a class="reference internal" href="#the-model">The model</a></li>
-<li><a class="reference internal" href="#the-vision-factor">The vision factor</a></li>
-<li><a class="reference internal" href="#stuck-agents">Stuck agents</a></li>
-<li><a class="reference internal" href="#how-the-values-were-found">How the values were found</a></li>
-<li><a class="reference internal" href="#what-the-defaults-reproduce">What the defaults reproduce</a></li>
-<li><a class="reference internal" href="#what-this-means-for-your-simulations">What this means for your simulations</a></li>
-<li><a class="reference internal" href="#further-reading">Further reading</a></li>
+<li><a class="reference internal" href="#">How the CollisionFreeSpeedModel Defaults Were Calibrated</a><ul>
+<li><a class="reference internal" href="#the-defaults">The Defaults</a></li>
+<li><a class="reference internal" href="#the-model">The Model</a></li>
+<li><a class="reference internal" href="#the-vision-factor">The Vision Factor</a></li>
+<li><a class="reference internal" href="#stuck-agents">Stuck Agents</a></li>
+<li><a class="reference internal" href="#how-the-values-were-found">How the Values Were Found</a></li>
+<li><a class="reference internal" href="#what-the-defaults-reproduce">What the Defaults Reproduce</a></li>
+<li><a class="reference internal" href="#what-this-means-for-your-simulations">What This Means for Your Simulations</a></li>
+<li><a class="reference internal" href="#further-reading">Further Reading</a></li>
 <li><a class="reference internal" href="#references">References</a></li>
 </ul>
 </li>
