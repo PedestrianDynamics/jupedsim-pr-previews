@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link href="../_static/logo.png" sizes="482x536" rel="icon" type="image/png">
+    <link rel="icon" href="../_static/jupedsim-favicon.svg" type="image/svg+xml">
     <title>Getting started &#8212; JuPedSim  documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
@@ -12,9 +12,9 @@
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/tokens.css?v=2abdcacb" />
-    <link rel="stylesheet" type="text/css" href="../_static/content.css?v=c071c94f" />
-    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=3d8bd01d" />
-    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=883a7469" />
+    <link rel="stylesheet" type="text/css" href="../_static/content.css?v=f72f0f1e" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=33aa4c3e" />
+    <link rel="stylesheet" type="text/css" href="../_static/components.css?v=11098594" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments-dark.css?v=37dd6961" />
     <script src="../_static/documentation_options.js?v=7f41d439"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
@@ -28,7 +28,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="User guide" href="../user_guide/index.html" />
-    <link rel="prev" title="JuPedSim" href="../index.html" />
+    <link rel="prev" title="Documentation" href="../index.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
   </head><body>
@@ -79,21 +79,67 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Getting started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_guide/index.html">User guide</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/simulation.html">Simulation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../user_guide/geometry.html">Geometry</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../user_guide/agents.html">Agents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../user_guide/routing.html">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../user_guide/observe_and_react.html">Observe and react during a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/geometry/index.html">Geometry</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/regions.html">Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/connecting_regions.html">Connecting regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/locations.html">Locations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/from_files.html">Floor plans from files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/agents/index.html">Agents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/adding_agents.html">Adding agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/changing_agents.html">Changing and removing agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/models.html">Pedestrian models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/python_models.html">Python models</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/routing/index.html">Routing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/targets_and_routes.html">Targets and transitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/route_branching.html">Strategies for route branching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/change_navigation.html">Change an agent’s navigation during the simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/advanced_navigation.html">Advanced navigation control</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/output.html">Output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cookbook/index.html">Cookbook</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html">Examples</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../understanding/index.html">Common problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../understanding/index.html">Common problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../understanding/floor_field_pitfalls.html">Floor fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../understanding/time_step.html">Time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../understanding/model_parameters.html">Model parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/index.html">Cookbook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/basics.html">Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/agents.html">Agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/routing.html">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/output.html">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="corner.html">Movement around Corners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="double-bottleneck.html">Movement through Bottlenecks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="journey.html">How to work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="motivation.html">Modelling Motivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="single-file.html">Simulating Single-File Movement</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
 </ul>
 </li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../citation/citation.html">Cite JuPedSim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer</a></li>
 </ul>
@@ -265,7 +311,7 @@ Here, we will use the built-in <a class="reference internal" href="../api/jupeds
 <p>After we defined the simulation we need to add a goal, which the agents should target.
 As we already defined the exit polygon above, we can add it to the simulation as a target.
 After adding the exit to the simulation, we need to create a route that leads to that exit.
-Routes are used to manage more complex routing situation, an explanation of the underlying routing concept can be found <a class="reference internal" href="../user_guide/routing.html"><span class="doc std std-doc">here</span></a>.</p>
+Routes are used to manage more complex routing situation, an explanation of the underlying routing concept can be found <a class="reference internal" href="../user_guide/routing/index.html"><span class="doc std std-doc">here</span></a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">exit_</span> <span class="o">=</span> <span class="n">simulation_cfsm</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">Exit</span><span class="p">([(</span><span class="n">exit_polygon</span><span class="p">,</span> <span class="n">region</span><span class="p">)]))</span>
@@ -529,42 +575,42 @@ input[type=range].anim-slider {
 </style>
 
 <div class="animation">
-  <img id="_anim_imgfd01e9304a16409cbebfd09e4f36b422">
+  <img id="_anim_imgc7485006baa4443a811e0a710279fdf8">
   <div class="anim-controls">
-    <input id="_anim_sliderfd01e9304a16409cbebfd09e4f36b422" type="range" class="anim-slider"
+    <input id="_anim_sliderc7485006baa4443a811e0a710279fdf8" type="range" class="anim-slider"
            name="points" min="0" max="1" step="1" value="0"
-           oninput="animfd01e9304a16409cbebfd09e4f36b422.set_frame(parseInt(this.value));">
+           oninput="animc7485006baa4443a811e0a710279fdf8.set_frame(parseInt(this.value));">
     <div class="anim-buttons">
-      <button title="Decrease speed" aria-label="Decrease speed" onclick="animfd01e9304a16409cbebfd09e4f36b422.slower()">
+      <button title="Decrease speed" aria-label="Decrease speed" onclick="animc7485006baa4443a811e0a710279fdf8.slower()">
           <i class="fa fa-minus"></i></button>
-      <button title="First frame" aria-label="First frame" onclick="animfd01e9304a16409cbebfd09e4f36b422.first_frame()">
+      <button title="First frame" aria-label="First frame" onclick="animc7485006baa4443a811e0a710279fdf8.first_frame()">
         <i class="fa fa-fast-backward"></i></button>
-      <button title="Previous frame" aria-label="Previous frame" onclick="animfd01e9304a16409cbebfd09e4f36b422.previous_frame()">
+      <button title="Previous frame" aria-label="Previous frame" onclick="animc7485006baa4443a811e0a710279fdf8.previous_frame()">
           <i class="fa fa-step-backward"></i></button>
-      <button title="Play backwards" aria-label="Play backwards" onclick="animfd01e9304a16409cbebfd09e4f36b422.reverse_animation()">
+      <button title="Play backwards" aria-label="Play backwards" onclick="animc7485006baa4443a811e0a710279fdf8.reverse_animation()">
           <i class="fa fa-play fa-flip-horizontal"></i></button>
-      <button title="Pause" aria-label="Pause" onclick="animfd01e9304a16409cbebfd09e4f36b422.pause_animation()">
+      <button title="Pause" aria-label="Pause" onclick="animc7485006baa4443a811e0a710279fdf8.pause_animation()">
           <i class="fa fa-pause"></i></button>
-      <button title="Play" aria-label="Play" onclick="animfd01e9304a16409cbebfd09e4f36b422.play_animation()">
+      <button title="Play" aria-label="Play" onclick="animc7485006baa4443a811e0a710279fdf8.play_animation()">
           <i class="fa fa-play"></i></button>
-      <button title="Next frame" aria-label="Next frame" onclick="animfd01e9304a16409cbebfd09e4f36b422.next_frame()">
+      <button title="Next frame" aria-label="Next frame" onclick="animc7485006baa4443a811e0a710279fdf8.next_frame()">
           <i class="fa fa-step-forward"></i></button>
-      <button title="Last frame" aria-label="Last frame" onclick="animfd01e9304a16409cbebfd09e4f36b422.last_frame()">
+      <button title="Last frame" aria-label="Last frame" onclick="animc7485006baa4443a811e0a710279fdf8.last_frame()">
           <i class="fa fa-fast-forward"></i></button>
-      <button title="Increase speed" aria-label="Increase speed" onclick="animfd01e9304a16409cbebfd09e4f36b422.faster()">
+      <button title="Increase speed" aria-label="Increase speed" onclick="animc7485006baa4443a811e0a710279fdf8.faster()">
           <i class="fa fa-plus"></i></button>
     </div>
-    <form title="Repetition mode" aria-label="Repetition mode" action="#n" name="_anim_loop_selectfd01e9304a16409cbebfd09e4f36b422"
+    <form title="Repetition mode" aria-label="Repetition mode" action="#n" name="_anim_loop_selectc7485006baa4443a811e0a710279fdf8"
           class="anim-state">
-      <input type="radio" name="state" value="once" id="_anim_radio1_fd01e9304a16409cbebfd09e4f36b422"
+      <input type="radio" name="state" value="once" id="_anim_radio1_c7485006baa4443a811e0a710279fdf8"
              >
-      <label for="_anim_radio1_fd01e9304a16409cbebfd09e4f36b422">Once</label>
-      <input type="radio" name="state" value="loop" id="_anim_radio2_fd01e9304a16409cbebfd09e4f36b422"
+      <label for="_anim_radio1_c7485006baa4443a811e0a710279fdf8">Once</label>
+      <input type="radio" name="state" value="loop" id="_anim_radio2_c7485006baa4443a811e0a710279fdf8"
              checked>
-      <label for="_anim_radio2_fd01e9304a16409cbebfd09e4f36b422">Loop</label>
-      <input type="radio" name="state" value="reflect" id="_anim_radio3_fd01e9304a16409cbebfd09e4f36b422"
+      <label for="_anim_radio2_c7485006baa4443a811e0a710279fdf8">Loop</label>
+      <input type="radio" name="state" value="reflect" id="_anim_radio3_c7485006baa4443a811e0a710279fdf8"
              >
-      <label for="_anim_radio3_fd01e9304a16409cbebfd09e4f36b422">Reflect</label>
+      <label for="_anim_radio3_c7485006baa4443a811e0a710279fdf8">Reflect</label>
     </form>
   </div>
 </div>
@@ -574,9 +620,9 @@ input[type=range].anim-slider {
   /* Instantiate the Animation class. */
   /* The IDs given should match those used in the template above. */
   (function() {
-    var img_id = "_anim_imgfd01e9304a16409cbebfd09e4f36b422";
-    var slider_id = "_anim_sliderfd01e9304a16409cbebfd09e4f36b422";
-    var loop_select_id = "_anim_loop_selectfd01e9304a16409cbebfd09e4f36b422";
+    var img_id = "_anim_imgc7485006baa4443a811e0a710279fdf8";
+    var slider_id = "_anim_sliderc7485006baa4443a811e0a710279fdf8";
+    var loop_select_id = "_anim_loop_selectc7485006baa4443a811e0a710279fdf8";
     var frames = new Array(35);
     
   frames[0] = "data:image/png;base64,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"
@@ -619,7 +665,7 @@ input[type=range].anim-slider {
     /* set a timeout to make sure all the above elements are created before
        the object is initialized. */
     setTimeout(function() {
-        animfd01e9304a16409cbebfd09e4f36b422 = new Animation(frames, img_id, slider_id, 2000.0,
+        animc7485006baa4443a811e0a710279fdf8 = new Animation(frames, img_id, slider_id, 2000.0,
                                  loop_select_id);
     }, 0);
   })()
@@ -778,9 +824,9 @@ First, we create a measurement line at the beginning of the bottleneck:</p>
 </section>
 
 </div>
-<footer class="report-footer">Last updated 2026-12-15</footer>
+<footer class="report-footer">Last updated 2026-12-17</footer>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../index.html" rel="prev"><small>Previous</small>JuPedSim</a><a class="book-pagenav-next" href="../user_guide/index.html" rel="next"><small>Next</small>User guide</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../index.html" rel="prev"><small>Previous</small>Documentation</a><a class="book-pagenav-next" href="../user_guide/index.html" rel="next"><small>Next</small>User guide</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
