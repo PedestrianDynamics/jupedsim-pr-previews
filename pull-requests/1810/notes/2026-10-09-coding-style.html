@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../_static/jupedsim-favicon.svg" type="image/svg+xml">
-    <title>Coding style &#8212; JuPedSim  documentation</title>
+    <title>Coding Style &#8212; JuPedSim Documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -27,7 +27,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Writing for jupedsim.org" href="2026-09-28-writing-guide.html" />
-    <link rel="prev" title="JuPedSim 2.0 released" href="2026-12-04-jupedsim-2-0.html" />
+    <link rel="prev" title="JuPedSim 2.0 Released" href="2026-12-04-jupedsim-2-0.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
 <link rel="alternate" type="application/rss+xml" href="/pull-requests/1810/notes/feed.xml" title="JuPedSim">
@@ -47,7 +47,7 @@
 <li><a class="bracket-label" href="/pull-requests/1810/notes/" aria-current="page">[Dev Notes]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1810/docs/stable/">[Docs]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1810/vv/stable/">[V+V]</a></li>
-<li><a class="bracket-label" href="/pull-requests/1810/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1810/docs/v1x/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
 </ul>
 </nav>
 <label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
@@ -70,15 +70,15 @@
 <li><a class="bracket-label" href="/pull-requests/1810/notes/" aria-current="page">[Dev Notes]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1810/docs/stable/">[Docs]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1810/vv/stable/">[V+V]</a></li>
-<li><a class="bracket-label" href="/pull-requests/1810/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1810/docs/v1x/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
 </ul>
 </nav>
 </aside>
 <div class="book-page">
-<article class="report" data-pagefind-filter="section:Dev note" data-pagefind-meta="title:Coding style">
+<article class="report" data-pagefind-filter="section:Dev note" data-pagefind-meta="title:Coding Style">
 <header class="report-header">
 <p class="report-kicker">Dev note</p>
-<h1 class="report-title">Coding style</h1>
+<h1 class="report-title">Coding Style</h1>
 <p class="report-subtitle">The C++ naming convention of JuPedSim, why it mirrors the Python API, and how clang-format and clang-tidy enforce it.</p>
 <p class="report-meta"><span class="meta-item">JuPedSim team</span><span class="meta-item"><time datetime="2026-10-09" data-pagefind-meta="date[datetime]">2026-10-09</time></span>
 </p>
@@ -86,7 +86,7 @@
 <div class="report-body" data-pagefind-body>
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
 <section class="tex2jax_ignore mathjax_ignore" id="coding-style">
-<h1>Coding style<a class="headerlink" href="#coding-style" title="Link to this heading">#</a></h1>
+<h1>Coding Style<a class="headerlink" href="#coding-style" title="Link to this heading">#</a></h1>
 <p>JuPedSim is a C++ core driven from a Python API. People who work on it switch between the
 two languages all day, so the C++ naming convention follows the Python one wherever C++
 allows it: functions and variables are <code class="docutils literal notranslate"><span class="pre">snake_case</span></code>, a leading underscore marks a member
@@ -95,12 +95,12 @@ for both sides.</p>
 <p>This page is the reference. The rules are enforced by clang-format (layout) and clang-tidy
 (names) in CI, so a pull request that breaks them fails before anyone reads it.</p>
 <section id="the-rules-in-one-line">
-<h2>The rules in one line<a class="headerlink" href="#the-rules-in-one-line" title="Link to this heading">#</a></h2>
+<h2>The Rules in One Line<a class="headerlink" href="#the-rules-in-one-line" title="Link to this heading">#</a></h2>
 <p>Types and template parameters are <code class="docutils literal notranslate"><span class="pre">PascalCase</span></code>; everything you call or read is
 <code class="docutils literal notranslate"><span class="pre">snake_case</span></code>; a leading <code class="docutils literal notranslate"><span class="pre">_</span></code> means private; macros <code class="docutils literal notranslate"><span class="pre">SHOUT</span></code>.</p>
 </section>
 <section id="the-full-table">
-<h2>The full table<a class="headerlink" href="#the-full-table" title="Link to this heading">#</a></h2>
+<h2>The Full Table<a class="headerlink" href="#the-full-table" title="Link to this heading">#</a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Identifier</p></th>
@@ -123,7 +123,7 @@ for both sides.</p>
 </tr>
 <tr class="row-odd"><td><p>parameter, parameter pack, local, global, static local</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">snake_case</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">journey_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">route_id</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>constant at any scope (<code class="docutils literal notranslate"><span class="pre">const</span></code>, <code class="docutils literal notranslate"><span class="pre">constexpr</span></code>, <code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">const</span></code>)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">snake_case</span></code></p></td>
@@ -167,7 +167,7 @@ for both sides.</p>
 reserved for macros. Operators, constructors, destructors and <code class="docutils literal notranslate"><span class="pre">main</span></code> have no name to style.</p>
 </section>
 <section id="acronyms-and-the-exceptions">
-<h2>Acronyms and the exceptions<a class="headerlink" href="#acronyms-and-the-exceptions" title="Link to this heading">#</a></h2>
+<h2>Acronyms and the Exceptions<a class="headerlink" href="#acronyms-and-the-exceptions" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>In <code class="docutils literal notranslate"><span class="pre">snake_case</span></code> an acronym is one lowercase word: <code class="docutils literal notranslate"><span class="pre">get_aabb()</span></code>, <code class="docutils literal notranslate"><span class="pre">dt()</span></code>, <code class="docutils literal notranslate"><span class="pre">agent_id</span></code>.</p></li>
 <li><p>In <code class="docutils literal notranslate"><span class="pre">PascalCase</span></code> an established acronym keeps its casing: <code class="docutils literal notranslate"><span class="pre">AABB</span></code>, <code class="docutils literal notranslate"><span class="pre">ID</span></code>, <code class="docutils literal notranslate"><span class="pre">CDT</span></code>. Both <code class="docutils literal notranslate"><span class="pre">AABBTree</span></code>
@@ -183,7 +183,7 @@ with a comment saying which protocol needs it.</p></li>
 </ul>
 </section>
 <section id="in-code">
-<h2>In code<a class="headerlink" href="#in-code" title="Link to this heading">#</a></h2>
+<h2>In Code<a class="headerlink" href="#in-code" title="Link to this heading">#</a></h2>
 <div class="highlight-cpp notranslate" data-lang="cpp"><div class="highlight"><pre><span></span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Agent</span><span class="o">&gt;</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">NeighborhoodSearch</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">_cell_size</span><span class="p">;</span>
@@ -217,7 +217,7 @@ groups. Every file starts with <code class="docutils literal notranslate"><span 
 <code class="docutils literal notranslate"><span class="pre">#pragma</span> <span class="pre">once</span></code>.</p>
 </section>
 <section id="how-it-is-enforced">
-<h2>How it is enforced<a class="headerlink" href="#how-it-is-enforced" title="Link to this heading">#</a></h2>
+<h2>How It Is Enforced<a class="headerlink" href="#how-it-is-enforced" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">.clang-tidy</span></code> at the repository root holds the naming rules
 (<code class="docutils literal notranslate"><span class="pre">readability-identifier-naming</span></code>) and the other checks that run. It is the only place that
@@ -252,20 +252,20 @@ listed in <code class="docutils literal notranslate"><span class="pre">.git-blam
 
 </div>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="2026-12-04-jupedsim-2-0.html" rel="prev"><small>Previous</small>JuPedSim 2.0 released</a><a class="book-pagenav-next" href="2026-09-28-writing-guide.html" rel="next"><small>Next</small>Writing for jupedsim.org</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="2026-12-04-jupedsim-2-0.html" rel="prev"><small>Previous</small>JuPedSim 2.0 Released</a><a class="book-pagenav-next" href="2026-09-28-writing-guide.html" rel="next"><small>Next</small>Writing for jupedsim.org</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
 <p class="book-toc-title">On this page</p>
 <nav id="TableOfContents">
 <ul>
-<li><a class="reference internal" href="#">Coding style</a><ul>
-<li><a class="reference internal" href="#the-rules-in-one-line">The rules in one line</a></li>
-<li><a class="reference internal" href="#the-full-table">The full table</a></li>
-<li><a class="reference internal" href="#acronyms-and-the-exceptions">Acronyms and the exceptions</a></li>
-<li><a class="reference internal" href="#in-code">In code</a></li>
+<li><a class="reference internal" href="#">Coding Style</a><ul>
+<li><a class="reference internal" href="#the-rules-in-one-line">The Rules in One Line</a></li>
+<li><a class="reference internal" href="#the-full-table">The Full Table</a></li>
+<li><a class="reference internal" href="#acronyms-and-the-exceptions">Acronyms and the Exceptions</a></li>
+<li><a class="reference internal" href="#in-code">In Code</a></li>
 <li><a class="reference internal" href="#layout">Layout</a></li>
-<li><a class="reference internal" href="#how-it-is-enforced">How it is enforced</a></li>
+<li><a class="reference internal" href="#how-it-is-enforced">How It Is Enforced</a></li>
 <li><a class="reference internal" href="#history">History</a></li>
 </ul>
 </li>
@@ -275,7 +275,7 @@ listed in <code class="docutils literal notranslate"><span class="pre">.git-blam
 </aside>
 </main><footer class="site-footer"><div class="site-footer-inner">
 <p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
-<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1810/#cite-jupedsim">Cite</a></li><li><a href="/pull-requests/1810/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1810/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1810/#cite-jupedsim">Cite</a></li><li><a href="/pull-requests/1810/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1810/docs/v1x/">1.x docs</a></li></ul>
 </div></footer>
   </body>
 </html>

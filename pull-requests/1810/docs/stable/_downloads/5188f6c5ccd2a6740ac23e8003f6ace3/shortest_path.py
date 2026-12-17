@@ -16,13 +16,12 @@ import shapely
 
 walkable_area = shapely.box(0, 0, 20, 10).difference(shapely.box(8, 0, 10, 7))
 geo_builder = jps.GeometryBuilder()
-geo_builder.add_region(polygon=walkable_area, height=0.0)
+room = geo_builder.add_region(polygon=walkable_area, height=0.0)
 geometry = geo_builder.build()
 
 engine = jps.SurfaceMeshShortestPathRoutingEngine(geometry)
-start, goal = (2.0, 2.0, 0.0), (18.0, 2.0, 0.0)
+start, goal = room.at(2.0, 2.0), room.at(18.0, 2.0)
 print(f"Wall clearance: {engine.wall_clearance()} m")
-print(f"Is (9, 2) walkable? {engine.is_valid_location((9.0, 2.0, 0.0))}")
 
 path = engine.get_shortest_path(start, goal)
 length = sum(math.dist(a, b) for a, b in zip(path, path[1:]))

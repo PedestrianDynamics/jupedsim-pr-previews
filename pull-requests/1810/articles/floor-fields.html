@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../_static/jupedsim-favicon.svg" type="image/svg+xml">
-    <title>Floor fields in JuPedSim 2.0 &#8212; JuPedSim  documentation</title>
+    <title>Floor Fields in JuPedSim 2.0 &#8212; JuPedSim Documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -26,8 +26,8 @@
     <link rel="canonical" href="https://www.jupedsim.org/articles/floor-fields.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Simulation as a program, not as a set of buttons" href="simulation-as-a-program.html" />
-    <link rel="prev" title="A multi-storey building in JuPedSim 2.0" href="multi-storey-building.html" />
+    <link rel="next" title="Simulation as a Program, Not as a Set of Buttons" href="simulation-as-a-program.html" />
+    <link rel="prev" title="A Multi-Storey Building in JuPedSim 2.0" href="multi-storey-building.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
 <link rel="alternate" type="application/rss+xml" href="/pull-requests/1810/notes/feed.xml" title="JuPedSim">
@@ -47,7 +47,7 @@
 <li><a class="bracket-label" href="/pull-requests/1810/notes/">[Dev Notes]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1810/docs/stable/">[Docs]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1810/vv/stable/">[V+V]</a></li>
-<li><a class="bracket-label" href="/pull-requests/1810/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1810/docs/v1x/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
 </ul>
 </nav>
 <label for="search-control" class="site-bar-btn site-bar-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label>
@@ -70,15 +70,15 @@
 <li><a class="bracket-label" href="/pull-requests/1810/notes/">[Dev Notes]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1810/docs/stable/">[Docs]</a></li>
 <li><a class="bracket-label" href="/pull-requests/1810/vv/stable/">[V+V]</a></li>
-<li><a class="bracket-label" href="/pull-requests/1810/docs/v1x/v1.4.2/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
+<li><a class="bracket-label" href="/pull-requests/1810/docs/v1x/">[Docs v1&nbsp;<span aria-hidden="true">↗</span>]</a></li>
 </ul>
 </nav>
 </aside>
 <div class="book-page">
-<article class="report" data-pagefind-filter="section:Article" data-pagefind-meta="title:Floor fields in JuPedSim 2.0">
+<article class="report" data-pagefind-filter="section:Article" data-pagefind-meta="title:Floor Fields in JuPedSim 2.0">
 <header class="report-header">
 <p class="report-kicker">Article</p>
-<h1 class="report-title">Floor fields in JuPedSim 2.0</h1>
+<h1 class="report-title">Floor Fields in JuPedSim 2.0</h1>
 <p class="report-subtitle">How floor fields guide agents towards waypoints and exits, and how speed fields can redirect them around congestion.</p>
 <p class="report-meta"><span class="meta-item">JuPedSim team</span><span class="meta-item"><time datetime="2026-11-10" data-pagefind-meta="date[datetime]">2026-11-10</time></span><span class="meta-item">1825 words</span><span class="meta-item">9 min read</span>
 </p>
@@ -86,7 +86,7 @@
 <div class="report-body" data-pagefind-body>
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
 <section class="tex2jax_ignore mathjax_ignore" id="floor-fields-in-jupedsim-2-0">
-<h1>Floor fields in JuPedSim 2.0<a class="headerlink" href="#floor-fields-in-jupedsim-2-0" title="Link to this heading">#</a></h1>
+<h1>Floor Fields in JuPedSim 2.0<a class="headerlink" href="#floor-fields-in-jupedsim-2-0" title="Link to this heading">#</a></h1>
 <p>In JuPedSim 2.0, agents use floor fields to reach their targets. A floor field assigns an estimated travel time to each grid cell, based on a prescribed speed field. Agents follow decreasing travel times towards their destination, around obstacles and through connected regions and stairs. Their actual movement is determined by the operational model.</p>
 <p>In this article, we will cover how to look at the fields, and how to change them, for example to reroute agents
 around congestion. It ends with what we chose not to do (yet) and what comes next.</p>
@@ -95,7 +95,7 @@ around congestion. It ends with what we chose not to do (yet) and what comes nex
 <p>Floor fields need JuPedSim 2.0 or later.</p>
 </div>
 <section id="what-a-floor-field-is">
-<h2>What a floor field is<a class="headerlink" href="#what-a-floor-field-is" title="Link to this heading">#</a></h2>
+<h2>What a Floor Field Is<a class="headerlink" href="#what-a-floor-field-is" title="Link to this heading">#</a></h2>
 <p>A destination is the area of a waypoint or an exit; in the API it is the target
 <code class="docutils literal notranslate"><span class="pre">add_target</span></code> returned. For every destination, JuPedSim covers each region of
 your walkable surface with a grid of square cells and computes, for every cell, the
@@ -115,7 +115,7 @@ not count as walls.</p></li>
 still walks the shortest path to that single point.</p>
 </section>
 <section id="tuning-the-grid">
-<h2>Tuning the grid<a class="headerlink" href="#tuning-the-grid" title="Link to this heading">#</a></h2>
+<h2>Tuning the Grid<a class="headerlink" href="#tuning-the-grid" title="Link to this heading">#</a></h2>
 <p>Two parameters control the fields. Both apply to the whole simulation:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
 
@@ -145,7 +145,7 @@ two cells wide.</p>
 </div>
 </section>
 <section id="looking-at-the-fields">
-<h2>Looking at the fields<a class="headerlink" href="#looking-at-the-fields" title="Link to this heading">#</a></h2>
+<h2>Looking at the Fields<a class="headerlink" href="#looking-at-the-fields" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Simulation.travel_times(target)</span></code> returns one grid per region, keyed by region.
 Each grid has its travel times in seconds and the walking direction an agent would
 get in every cell, and plots directly with matplotlib:</p>
@@ -190,14 +190,14 @@ cells of neighbouring regions line up.</p></li>
 <p>Fields are computed when an agent first needs them; <code class="docutils literal notranslate"><span class="pre">travel_times</span></code> computes them on
 demand if no agent has yet.</p>
 <section id="saving-them-with-the-trajectory">
-<h3>Saving them with the trajectory<a class="headerlink" href="#saving-them-with-the-trajectory" title="Link to this heading">#</a></h3>
-<p>The HDF5 writer can store the travel times of every waypoint and exit next to the
+<h3>Saving Them with the Trajectory<a class="headerlink" href="#saving-them-with-the-trajectory" title="Link to this heading">#</a></h3>
+<p>The SQLite writer can store the travel times of every waypoint and exit next to the
 trajectory, and the loader reads them back in the same form as <code class="docutils literal notranslate"><span class="pre">travel_times</span></code>:</p>
-<div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">writer</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Hdf5TrajectoryWriter</span><span class="p">(</span><span class="n">output_file</span><span class="o">=</span><span class="n">path</span><span class="p">,</span> <span class="n">write_travel_times</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">writer</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">SqliteTrajectoryWriter</span><span class="p">(</span><span class="n">output_file</span><span class="o">=</span><span class="n">path</span><span class="p">,</span> <span class="n">write_travel_times</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="c1"># ... run the simulation with trajectory_writer=writer, then</span>
 <span class="n">writer</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
-<span class="k">with</span> <span class="n">jps</span><span class="o">.</span><span class="n">Hdf5TrajectoryLoader</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">loader</span><span class="p">:</span>
+<span class="k">with</span> <span class="n">jps</span><span class="o">.</span><span class="n">SqliteTrajectoryLoader</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">loader</span><span class="p">:</span>
     <span class="k">for</span> <span class="n">target_id</span> <span class="ow">in</span> <span class="n">loader</span><span class="o">.</span><span class="n">load_travel_time_target_ids</span><span class="p">():</span>
         <span class="n">grids</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">load_travel_times</span><span class="p">(</span><span class="n">target_id</span><span class="p">)</span>  <span class="c1"># {region_id: grid}</span>
 </pre></div>
@@ -207,7 +207,7 @@ run are included. They are stored as 32-bit floats.</p>
 </section>
 </section>
 <section id="rerouting-around-congestion-speed-fields">
-<h2>Rerouting around congestion: speed fields<a class="headerlink" href="#rerouting-around-congestion-speed-fields" title="Link to this heading">#</a></h2>
+<h2>Rerouting around Congestion: Speed Fields<a class="headerlink" href="#rerouting-around-congestion-speed-fields" title="Link to this heading">#</a></h2>
 <p>Travel times are computed from a <em>speed field</em>, which assigns a walking speed to each grid cell. The default speed is 1 m/s away from walls and decreases near them, without accounting for other agents. To include congestion, you can periodically estimate local density from agent positions, convert it into a speed using a fundamental diagram, and update the speed field. This increases the estimated travel time through crowded areas, allowing agents to take a longer route to a less congested exit. The speed field affects route choice; the operational model still determines how fast agents move.</p>
 <p>Here 96 agents start in the north half of a room whose exit has two areas, one in
 the north-east and one in the south-east corner. Every 2 s the density around every
@@ -307,7 +307,7 @@ again the next time they are needed, so update a speed field every few seconds
 rather than every iteration: each update costs a new floor field computation.</p>
 </section>
 <section id="implementation-details">
-<h2>Implementation details<a class="headerlink" href="#implementation-details" title="Link to this heading">#</a></h2>
+<h2>Implementation Details<a class="headerlink" href="#implementation-details" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>One grid per region, on a shared lattice.</strong> Every region of a <code class="docutils literal notranslate"><span class="pre">WalkableSurface</span></code>
 gets its own grid, so stacked floors and overlapping regions never mix. Because all
@@ -326,7 +326,7 @@ wrong shape, comes back as an error instead of a crash.</p></li>
 </ul>
 </section>
 <section id="known-limitations">
-<h2>Known limitations<a class="headerlink" href="#known-limitations" title="Link to this heading">#</a></h2>
+<h2>Known Limitations<a class="headerlink" href="#known-limitations" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>The first-order solver introduces errors in travel times and directions, particularly near corners and destinations. Reducing the cell size improves resolution.</p></li>
 <li><p><strong>The first step that needs a field is slower.</strong> Computing a field takes time once,
@@ -338,7 +338,7 @@ For large geometries with many destinations, a coarser <code class="docutils lit
 </ul>
 </section>
 <section id="what-comes-next">
-<h2>What comes next<a class="headerlink" href="#what-comes-next" title="Link to this heading">#</a></h2>
+<h2>What Comes Next<a class="headerlink" href="#what-comes-next" title="Link to this heading">#</a></h2>
 <p>We are considering more accurate direction estimates, parallel computation of fields before a simulation starts, and lower memory use by storing only walkable cells. Adaptive grids or mesh-based solvers are further options.</p>
 <p>If your simulations would benefit from these changes, describe your use case in <a class="reference external" href="https://github.com/PedestrianDynamics/jupedsim/discussions">GitHub discussions</a>.
 Please also report behaviour that differs from this description.</p>
@@ -347,24 +347,24 @@ Please also report behaviour that differs from this description.</p>
 
 </div>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="multi-storey-building.html" rel="prev"><small>Previous</small>A multi-storey building in JuPedSim 2.0</a><a class="book-pagenav-next" href="simulation-as-a-program.html" rel="next"><small>Next</small>Simulation as a program, not as a set of buttons</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="multi-storey-building.html" rel="prev"><small>Previous</small>A Multi-Storey Building in JuPedSim 2.0</a><a class="book-pagenav-next" href="simulation-as-a-program.html" rel="next"><small>Next</small>Simulation as a Program, Not as a Set of Buttons</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
 <p class="book-toc-title">On this page</p>
 <nav id="TableOfContents">
 <ul>
-<li><a class="reference internal" href="#">Floor fields in JuPedSim 2.0</a><ul>
-<li><a class="reference internal" href="#what-a-floor-field-is">What a floor field is</a></li>
-<li><a class="reference internal" href="#tuning-the-grid">Tuning the grid</a></li>
-<li><a class="reference internal" href="#looking-at-the-fields">Looking at the fields</a><ul>
-<li><a class="reference internal" href="#saving-them-with-the-trajectory">Saving them with the trajectory</a></li>
+<li><a class="reference internal" href="#">Floor Fields in JuPedSim 2.0</a><ul>
+<li><a class="reference internal" href="#what-a-floor-field-is">What a Floor Field Is</a></li>
+<li><a class="reference internal" href="#tuning-the-grid">Tuning the Grid</a></li>
+<li><a class="reference internal" href="#looking-at-the-fields">Looking at the Fields</a><ul>
+<li><a class="reference internal" href="#saving-them-with-the-trajectory">Saving Them with the Trajectory</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#rerouting-around-congestion-speed-fields">Rerouting around congestion: speed fields</a></li>
-<li><a class="reference internal" href="#implementation-details">Implementation details</a></li>
-<li><a class="reference internal" href="#known-limitations">Known limitations</a></li>
-<li><a class="reference internal" href="#what-comes-next">What comes next</a></li>
+<li><a class="reference internal" href="#rerouting-around-congestion-speed-fields">Rerouting around Congestion: Speed Fields</a></li>
+<li><a class="reference internal" href="#implementation-details">Implementation Details</a></li>
+<li><a class="reference internal" href="#known-limitations">Known Limitations</a></li>
+<li><a class="reference internal" href="#what-comes-next">What Comes Next</a></li>
 </ul>
 </li>
 </ul>
@@ -373,7 +373,7 @@ Please also report behaviour that differs from this description.</p>
 </aside>
 </main><footer class="site-footer"><div class="site-footer-inner">
 <p class="site-footer-text">© JuPedSim contributors · LGPL-3.0</p>
-<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1810/#cite-jupedsim">Cite</a></li><li><a href="/pull-requests/1810/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1810/docs/v1x/v1.4.2/">1.x docs</a></li></ul>
+<ul class="site-footer-links"><li><a href="https://github.com/PedestrianDynamics/jupedsim">GitHub</a></li><li><a href="/pull-requests/1810/#cite-jupedsim">Cite</a></li><li><a href="/pull-requests/1810/notes/feed.xml">RSS</a></li><li><a href="/pull-requests/1810/docs/v1x/">1.x docs</a></li></ul>
 </div></footer>
   </body>
 </html>
