@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../_static/jupedsim-favicon.svg" type="image/svg+xml">
-    <title>Routing &#8212; JuPedSim  documentation</title>
+    <title>Routing &#8212; JuPedSim Documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -27,7 +27,7 @@
     <link rel="canonical" href="https://www.jupedsim.org/docs/stable/cookbook/routing.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Movement models" href="models.html" />
+    <link rel="next" title="Movement Models" href="models.html" />
     <link rel="prev" title="Agents" href="agents.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
@@ -76,28 +76,28 @@
 <select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1815/docs/versions.json" data-match="v2.0.0" data-page="cookbook/routing.html" hidden></select>
 <nav class="book-tree" aria-label="Documentation">
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../notebooks/getting_started.html">Getting started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../user_guide/index.html">User guide</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_guide/index.html">User Guide</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/simulation.html">Simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/geometry/index.html">Geometry</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/regions.html">Regions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/connecting_regions.html">Connecting regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/connecting_regions.html">Connecting Regions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/locations.html">Locations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/from_files.html">Floor plans from files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/geometry/from_files.html">Floor Plans from Files</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../user_guide/agents/index.html">Agents</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/adding_agents.html">Adding agents</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/changing_agents.html">Changing and removing agents</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/models.html">Pedestrian models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/python_models.html">Python models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/agents/index.html">Agents and Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/adding_agents.html">Adding Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/changing_agents.html">Changing and Removing Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/models.html">Pedestrian Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/agents/python_models.html">Write Your Own Models</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/routing/index.html">Routing</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/targets_and_routes.html">Targets and transitions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/route_branching.html">Strategies for route branching</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/change_navigation.html">Change an agent’s navigation during the simulation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/advanced_navigation.html">Advanced navigation control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/targets_and_routes.html">Targets and Transitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/route_branching.html">Strategies for Route Branching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/change_navigation.html">Change an Agent’s Navigation during the Simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/routing/advanced_navigation.html">Advanced Navigation Control</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/output.html">Output</a></li>
@@ -105,10 +105,10 @@
 <li class="toctree-l3"><a class="reference internal" href="../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../understanding/index.html">Common problems</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../understanding/floor_field_pitfalls.html">Floor fields</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../understanding/time_step.html">Time step</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../understanding/model_parameters.html">Model parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../understanding/index.html">Common Problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../understanding/floor_field_pitfalls.html">Floor Fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../understanding/time_step.html">Time Step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../understanding/model_parameters.html">Model Parameters</a></li>
 </ul>
 </li>
 </ul>
@@ -118,7 +118,7 @@
 <li class="toctree-l2"><a class="reference internal" href="geometry.html">Geometry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="agents.html">Agents</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html">Movement Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="output.html">Output</a></li>
 </ul>
 </li>
@@ -126,15 +126,15 @@
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/corner.html">Movement around Corners</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/route.html">How to Work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/lane-formation.html">Lane Formation in Bi-Directional Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/routing.html">How Route Choice Can Impact Evacuation Times</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/single-file.html">Simulating Single-File Movement</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/jupedsim/index.html">API Reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
 </ul>
 </li>
@@ -159,7 +159,7 @@
 How routes and floor fields work is explained in <a class="reference internal" href="../user_guide/routing/index.html"><span class="doc">Routing</span></a>.
 Each recipe shows the code that matters for its task; the full script runs on its own.</p>
 <section id="send-agents-through-waypoints">
-<h2>Send agents through waypoints<a class="headerlink" href="#send-agents-through-waypoints" title="Link to this heading">#</a></h2>
+<h2>Send Agents through Waypoints<a class="headerlink" href="#send-agents-through-waypoints" title="Link to this heading">#</a></h2>
 <p>A route is a list of transitions between targets.
 A <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.FixedTransition" title="jupedsim.FixedTransition"><code class="xref py py-class docutils literal notranslate"><span class="pre">FixedTransition</span></code></a> always leads to the same next target.
 Here agents walk to waypoint A, then to waypoint B, then to the exit:</p>
@@ -188,7 +188,7 @@ Each of the three agents reaches A, B and the exit, in this order.</p>
 <p>Full script: <a class="reference download internal" download="" href="../_downloads/5a268e1dbea78c03ae7328c20668f74c/waypoints.py"><code class="xref download docutils literal notranslate"><span class="pre">waypoints.py</span></code></a></p>
 </section>
 <section id="split-agents-between-exits-in-a-fixed-ratio">
-<h2>Split agents between exits in a fixed ratio<a class="headerlink" href="#split-agents-between-exits-in-a-fixed-ratio" title="Link to this heading">#</a></h2>
+<h2>Split Agents between Exits in a Fixed Ratio<a class="headerlink" href="#split-agents-between-exits-in-a-fixed-ratio" title="Link to this heading">#</a></h2>
 <p>A <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.RoundRobinTransition" title="jupedsim.RoundRobinTransition"><code class="xref py py-class docutils literal notranslate"><span class="pre">RoundRobinTransition</span></code></a> sends the agents in turn to its targets, in proportion to their weights.
 With weights 2 and 1, two of every three agents take the east exit and one takes the north exit:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">east</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_target</span><span class="p">(</span>
@@ -206,7 +206,7 @@ With weights 2 and 1, two of every three agents take the east exit and one takes
 <p>Full script: <a class="reference download internal" download="" href="../_downloads/97810e3c852237e1e10adaeca393a3d1/round_robin.py"><code class="xref download docutils literal notranslate"><span class="pre">round_robin.py</span></code></a></p>
 </section>
 <section id="send-each-agent-to-the-exit-fewest-agents-head-for">
-<h2>Send each agent to the exit fewest agents head for<a class="headerlink" href="#send-each-agent-to-the-exit-fewest-agents-head-for" title="Link to this heading">#</a></h2>
+<h2>Send Each Agent to the Exit Fewest Agents Head For<a class="headerlink" href="#send-each-agent-to-the-exit-fewest-agents-head-for" title="Link to this heading">#</a></h2>
 <p>A <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.LeastTargetedTransition" title="jupedsim.LeastTargetedTransition"><code class="xref py py-class docutils literal notranslate"><span class="pre">LeastTargetedTransition</span></code></a> picks a target when an agent joins the route: the one with the fewest agents walking to it at that moment.</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_route</span><span class="p">(</span>
     <span class="p">[</span><span class="n">jps</span><span class="o">.</span><span class="n">LeastTargetedTransition</span><span class="p">(</span><span class="n">jps</span><span class="o">.</span><span class="n">AGENT_LOCATION</span><span class="p">,</span> <span class="p">[</span><span class="n">east</span><span class="p">,</span> <span class="n">west</span><span class="p">])]</span>
@@ -217,7 +217,7 @@ With weights 2 and 1, two of every three agents take the east exit and one takes
 <p>Full script: <a class="reference download internal" download="" href="../_downloads/7d832ded0f0efdaf30eeef6e58b6b165/least_targeted.py"><code class="xref download docutils literal notranslate"><span class="pre">least_targeted.py</span></code></a></p>
 </section>
 <section id="let-agents-take-the-nearest-of-several-doors">
-<h2>Let agents take the nearest of several doors<a class="headerlink" href="#let-agents-take-the-nearest-of-several-doors" title="Link to this heading">#</a></h2>
+<h2>Let Agents Take the Nearest of Several Doors<a class="headerlink" href="#let-agents-take-the-nearest-of-several-doors" title="Link to this heading">#</a></h2>
 <p>A waypoint or an exit can have more than one area.
 Agents walk to the area they reach soonest.
 This exit has a door on the west and a door on the east side of the room:</p>
@@ -231,7 +231,7 @@ This exit has a door on the west and a door on the east side of the room:</p>
 <p>Full script: <a class="reference download internal" download="" href="../_downloads/0935796b8486957aa1cc27a6a76e491e/nearest_area.py"><code class="xref download docutils literal notranslate"><span class="pre">nearest_area.py</span></code></a></p>
 </section>
 <section id="change-an-agent-s-route-during-the-run">
-<h2>Change an agent’s route during the run<a class="headerlink" href="#change-an-agent-s-route-during-the-run" title="Link to this heading">#</a></h2>
+<h2>Change an Agent’s Route during the Run<a class="headerlink" href="#change-an-agent-s-route-during-the-run" title="Link to this heading">#</a></h2>
 <p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Agent.reroute" title="jupedsim.Agent.reroute"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Agent.reroute()</span></code></a> puts an agent on another route while the simulation runs.
 Here all agents start towards the east exit, and after 3 s they are sent to the west exit instead:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span>  <span class="c1"># 3 s towards the east exit</span>
@@ -243,7 +243,7 @@ Here all agents start towards the east exit, and after 3 s they are sent to the 
 <p>Full script: <a class="reference download internal" download="" href="../_downloads/936a6b073b20c1275cc6661e87fd37ae/reroute.py"><code class="xref download docutils literal notranslate"><span class="pre">reroute.py</span></code></a></p>
 </section>
 <section id="start-an-agent-in-the-middle-of-a-route">
-<h2>Start an agent in the middle of a route<a class="headerlink" href="#start-an-agent-in-the-middle-of-a-route" title="Link to this heading">#</a></h2>
+<h2>Start an Agent in the Middle of a Route<a class="headerlink" href="#start-an-agent-in-the-middle-of-a-route" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">first_target=</span></code> lets an agent join a route at a later target, here at waypoint B instead of A.
 <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Agent.current_target" title="jupedsim.Agent.current_target"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Agent.current_target</span></code></a> tells where an agent heads now:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">whole_route</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">room</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">route</span><span class="o">=</span><span class="n">route</span><span class="p">)</span>
@@ -260,7 +260,7 @@ In the full script, <code class="docutils literal notranslate"><span class="pre"
 <p>Full script: <a class="reference download internal" download="" href="../_downloads/2402319e4cb9e4b3529b5896d92cd369/first_target.py"><code class="xref download docutils literal notranslate"><span class="pre">first_target.py</span></code></a></p>
 </section>
 <section id="steer-an-agent-to-a-location-without-a-route">
-<h2>Steer an agent to a location without a route<a class="headerlink" href="#steer-an-agent-to-a-location-without-a-route" title="Link to this heading">#</a></h2>
+<h2>Steer an Agent to a Location without a Route<a class="headerlink" href="#steer-an-agent-to-a-location-without-a-route" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">steer_to=</span></code> sends an agent along the shortest path to a location, without a route (see <a class="reference internal" href="../user_guide/routing/index.html"><span class="doc">Routing</span></a>).
 Your code decides where it goes next.
 Here the agent walks the corners of a square, one after another:</p>
@@ -276,8 +276,8 @@ Here the agent walks the corners of a square, one after another:</p>
 <span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
     <span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span>
     <span class="n">geometry</span><span class="o">=</span><span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">(),</span>
-    <span class="n">trajectory_writer</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">Hdf5TrajectoryWriter</span><span class="p">(</span>
-        <span class="n">output_file</span><span class="o">=</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">"direct_steering.h5"</span><span class="p">)</span>
+    <span class="n">trajectory_writer</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">SqliteTrajectoryWriter</span><span class="p">(</span>
+        <span class="n">output_file</span><span class="o">=</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">"direct_steering.sqlite"</span><span class="p">)</span>
     <span class="p">),</span>
 <span class="p">)</span>
 <span class="n">agent</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">add_agent</span><span class="p">(</span><span class="n">room</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">steer_to</span><span class="o">=</span><span class="n">room</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="o">*</span><span class="n">CORNERS</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
@@ -308,7 +308,7 @@ A steered agent never leaves on its own; <a class="reference internal" href="../
 <p>Full script: <a class="reference download internal" download="" href="../_downloads/3892bd12b22cae021c1bc459f2a486a9/direct_steering.py"><code class="xref download docutils literal notranslate"><span class="pre">direct_steering.py</span></code></a></p>
 </section>
 <section id="make-agents-walk-around-a-slow-area">
-<h2>Make agents walk around a slow area<a class="headerlink" href="#make-agents-walk-around-a-slow-area" title="Link to this heading">#</a></h2>
+<h2>Make Agents Walk around a Slow Area<a class="headerlink" href="#make-agents-walk-around-a-slow-area" title="Link to this heading">#</a></h2>
 <p>Agents follow the travel time to their target, computed from a grid of walking speeds.
 Lowering the speeds in an area, for example where there is smoke, makes the way through it look longer, so agents walk around it.
 The speed field changes only the route, not how fast the agents walk.
@@ -325,7 +325,7 @@ The speed field changes only the route, not how fast the agents walk.
 <p>Full script: <a class="reference download internal" download="" href="../_downloads/67984b7677e42d91918477359e83c3d4/speed_fields.py"><code class="xref download docutils literal notranslate"><span class="pre">speed_fields.py</span></code></a></p>
 </section>
 <section id="use-a-speed-field-for-one-target-only">
-<h2>Use a speed field for one target only<a class="headerlink" href="#use-a-speed-field-for-one-target-only" title="Link to this heading">#</a></h2>
+<h2>Use a Speed Field for One Target Only<a class="headerlink" href="#use-a-speed-field-for-one-target-only" title="Link to this heading">#</a></h2>
 <p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.set_custom_speed_field" title="jupedsim.Simulation.set_custom_speed_field"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_custom_speed_field()</span></code></a> changes the speeds for one target; other targets keep the default speed field.
 Here the middle of the room is slow on the way to the exit only:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">default_speed_fields</span><span class="p">()[</span><span class="n">room</span><span class="p">]</span>
@@ -342,10 +342,10 @@ The script also sets the grid with <a class="reference internal" href="../api/ju
 <p>Full script: <a class="reference download internal" download="" href="../_downloads/96ee32c8261a33d249a84c98bbbad31e/custom_speed_field.py"><code class="xref download docutils literal notranslate"><span class="pre">custom_speed_field.py</span></code></a></p>
 </section>
 <section id="plot-travel-times">
-<h2>Plot travel times<a class="headerlink" href="#plot-travel-times" title="Link to this heading">#</a></h2>
+<h2>Plot Travel Times<a class="headerlink" href="#plot-travel-times" title="Link to this heading">#</a></h2>
 <p>Every target has a floor field: for each cell of a grid, the time it takes to walk to the target.
 <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.travel_times" title="jupedsim.Simulation.travel_times"><code class="xref py py-meth docutils literal notranslate"><span class="pre">travel_times()</span></code></a> returns the grid of every region, and <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Simulation.travel_time" title="jupedsim.Simulation.travel_time"><code class="xref py py-meth docutils literal notranslate"><span class="pre">travel_time()</span></code></a> the value at one location.
-<code class="docutils literal notranslate"><span class="pre">Hdf5TrajectoryWriter(write_travel_times=True)</span></code> stores the fields in the trajectory file, where <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.Hdf5TrajectoryLoader" title="jupedsim.Hdf5TrajectoryLoader"><code class="xref py py-class docutils literal notranslate"><span class="pre">Hdf5TrajectoryLoader</span></code></a> reads them back:</p>
+<code class="docutils literal notranslate"><span class="pre">SqliteTrajectoryWriter(write_travel_times=True)</span></code> stores the fields in the trajectory file, where <a class="reference internal" href="../api/jupedsim/index.html#jupedsim.SqliteTrajectoryLoader" title="jupedsim.SqliteTrajectoryLoader"><code class="xref py py-class docutils literal notranslate"><span class="pre">SqliteTrajectoryLoader</span></code></a> reads them back:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">jupedsim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jps</span>
@@ -353,7 +353,7 @@ The script also sets the grid with <a class="reference internal" href="../api/ju
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
 
-<span class="n">output_file</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">"travel_times.h5"</span><span class="p">)</span>
+<span class="n">output_file</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">"travel_times.sqlite"</span><span class="p">)</span>
 
 <span class="n">walkable_area</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
 <span class="n">geo_builder</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">GeometryBuilder</span><span class="p">()</span>
@@ -361,7 +361,7 @@ The script also sets the grid with <a class="reference internal" href="../api/ju
 <span class="n">simulation</span> <span class="o">=</span> <span class="n">jps</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span>
     <span class="n">model</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">CollisionFreeSpeedModel</span><span class="p">(),</span>
     <span class="n">geometry</span><span class="o">=</span><span class="n">geo_builder</span><span class="o">.</span><span class="n">build</span><span class="p">(),</span>
-    <span class="n">trajectory_writer</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">Hdf5TrajectoryWriter</span><span class="p">(</span>
+    <span class="n">trajectory_writer</span><span class="o">=</span><span class="n">jps</span><span class="o">.</span><span class="n">SqliteTrajectoryWriter</span><span class="p">(</span>
         <span class="n">output_file</span><span class="o">=</span><span class="n">output_file</span><span class="p">,</span> <span class="n">write_travel_times</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">),</span>
 <span class="p">)</span>
@@ -378,7 +378,7 @@ The script also sets the grid with <a class="reference internal" href="../api/ju
         <span class="n">simulation</span><span class="o">.</span><span class="n">iterate</span><span class="p">()</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The agent took </span><span class="si">{</span><span class="n">simulation</span><span class="o">.</span><span class="n">elapsed_time</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
 
-<span class="k">with</span> <span class="n">jps</span><span class="o">.</span><span class="n">Hdf5TrajectoryLoader</span><span class="p">(</span><span class="n">output_file</span><span class="p">)</span> <span class="k">as</span> <span class="n">loader</span><span class="p">:</span>
+<span class="k">with</span> <span class="n">jps</span><span class="o">.</span><span class="n">SqliteTrajectoryLoader</span><span class="p">(</span><span class="n">output_file</span><span class="p">)</span> <span class="k">as</span> <span class="n">loader</span><span class="p">:</span>
     <span class="n">target_ids</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">load_travel_time_target_ids</span><span class="p">()</span>
     <span class="n">from_file</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">load_travel_times</span><span class="p">(</span><span class="n">target_ids</span><span class="p">[</span><span class="mi">0</span><span class="p">])[</span><span class="n">room_id</span><span class="p">]</span>
 <span class="n">same</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">from_file</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">equal_nan</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -400,7 +400,7 @@ The script writes <code class="docutils literal notranslate"><span class="pre">t
 <p>Full script: <a class="reference download internal" download="" href="../_downloads/272114e23a1f5b9aa040734e749de2b2/travel_times.py"><code class="xref download docutils literal notranslate"><span class="pre">travel_times.py</span></code></a></p>
 </section>
 <section id="find-the-shortest-path-between-two-points">
-<h2>Find the shortest path between two points<a class="headerlink" href="#find-the-shortest-path-between-two-points" title="Link to this heading">#</a></h2>
+<h2>Find the Shortest Path between Two Points<a class="headerlink" href="#find-the-shortest-path-between-two-points" title="Link to this heading">#</a></h2>
 <p><a class="reference internal" href="../api/jupedsim/index.html#jupedsim.SurfaceMeshShortestPathRoutingEngine" title="jupedsim.SurfaceMeshShortestPathRoutingEngine"><code class="xref py py-class docutils literal notranslate"><span class="pre">SurfaceMeshShortestPathRoutingEngine</span></code></a> finds the shortest path over the walkable area of a geometry, around obstacles and across floors.
 It works without a simulation:</p>
 <div class="highlight-python notranslate" data-lang="python"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
@@ -433,7 +433,7 @@ Here it leads around the obstacle in 4 points and 19.5 m.</p>
 </div>
 <footer class="report-footer">Last updated 2026-12-17</footer>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="agents.html" rel="prev"><small>Previous</small>Agents</a><a class="book-pagenav-next" href="models.html" rel="next"><small>Next</small>Movement models</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="agents.html" rel="prev"><small>Previous</small>Agents</a><a class="book-pagenav-next" href="models.html" rel="next"><small>Next</small>Movement Models</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
@@ -441,17 +441,17 @@ Here it leads around the obstacle in 4 points and 19.5 m.</p>
 <nav id="TableOfContents">
 <ul>
 <li><a class="reference internal" href="#">Routing</a><ul>
-<li><a class="reference internal" href="#send-agents-through-waypoints">Send agents through waypoints</a></li>
-<li><a class="reference internal" href="#split-agents-between-exits-in-a-fixed-ratio">Split agents between exits in a fixed ratio</a></li>
-<li><a class="reference internal" href="#send-each-agent-to-the-exit-fewest-agents-head-for">Send each agent to the exit fewest agents head for</a></li>
-<li><a class="reference internal" href="#let-agents-take-the-nearest-of-several-doors">Let agents take the nearest of several doors</a></li>
-<li><a class="reference internal" href="#change-an-agent-s-route-during-the-run">Change an agent’s route during the run</a></li>
-<li><a class="reference internal" href="#start-an-agent-in-the-middle-of-a-route">Start an agent in the middle of a route</a></li>
-<li><a class="reference internal" href="#steer-an-agent-to-a-location-without-a-route">Steer an agent to a location without a route</a></li>
-<li><a class="reference internal" href="#make-agents-walk-around-a-slow-area">Make agents walk around a slow area</a></li>
-<li><a class="reference internal" href="#use-a-speed-field-for-one-target-only">Use a speed field for one target only</a></li>
-<li><a class="reference internal" href="#plot-travel-times">Plot travel times</a></li>
-<li><a class="reference internal" href="#find-the-shortest-path-between-two-points">Find the shortest path between two points</a></li>
+<li><a class="reference internal" href="#send-agents-through-waypoints">Send Agents through Waypoints</a></li>
+<li><a class="reference internal" href="#split-agents-between-exits-in-a-fixed-ratio">Split Agents between Exits in a Fixed Ratio</a></li>
+<li><a class="reference internal" href="#send-each-agent-to-the-exit-fewest-agents-head-for">Send Each Agent to the Exit Fewest Agents Head For</a></li>
+<li><a class="reference internal" href="#let-agents-take-the-nearest-of-several-doors">Let Agents Take the Nearest of Several Doors</a></li>
+<li><a class="reference internal" href="#change-an-agent-s-route-during-the-run">Change an Agent’s Route during the Run</a></li>
+<li><a class="reference internal" href="#start-an-agent-in-the-middle-of-a-route">Start an Agent in the Middle of a Route</a></li>
+<li><a class="reference internal" href="#steer-an-agent-to-a-location-without-a-route">Steer an Agent to a Location without a Route</a></li>
+<li><a class="reference internal" href="#make-agents-walk-around-a-slow-area">Make Agents Walk around a Slow Area</a></li>
+<li><a class="reference internal" href="#use-a-speed-field-for-one-target-only">Use a Speed Field for One Target Only</a></li>
+<li><a class="reference internal" href="#plot-travel-times">Plot Travel Times</a></li>
+<li><a class="reference internal" href="#find-the-shortest-path-between-two-points">Find the Shortest Path between Two Points</a></li>
 </ul>
 </li>
 </ul>

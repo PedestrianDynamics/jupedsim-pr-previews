@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../_static/jupedsim-favicon.svg" type="image/svg+xml">
-    <title>JuPedSim 2.0 released &#8212; JuPedSim  documentation</title>
+    <title>JuPedSim 2.0 Released &#8212; JuPedSim Documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -26,7 +26,7 @@
     <link rel="canonical" href="https://www.jupedsim.org/notes/2026-12-04-jupedsim-2-0.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Coding style" href="2026-10-09-coding-style.html" />
+    <link rel="next" title="Coding Style" href="2026-10-09-coding-style.html" />
     <link rel="prev" title="Dev Notes" href="index.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
@@ -75,23 +75,23 @@
 </nav>
 </aside>
 <div class="book-page">
-<article class="report" data-pagefind-filter="section:Dev note" data-pagefind-meta="title:JuPedSim 2.0 released">
+<article class="report" data-pagefind-filter="section:Dev note" data-pagefind-meta="title:JuPedSim 2.0 Released">
 <header class="report-header">
 <p class="report-kicker">Dev note</p>
-<h1 class="report-title">JuPedSim 2.0 released</h1>
-<p class="report-subtitle">JuPedSim 2.0 is out: routes instead of journeys, floor fields, buildings with several floors, HDF5 output and recalibrated defaults. It is not backward compatible with 1.x.</p>
+<h1 class="report-title">JuPedSim 2.0 Released</h1>
+<p class="report-subtitle">JuPedSim 2.0 is out: routes instead of journeys, floor fields, buildings with several floors, a new output format and recalibrated defaults. It is not backward compatible with 1.x.</p>
 <p class="report-meta"><span class="meta-item">JuPedSim team</span><span class="meta-item"><time datetime="2026-12-04" data-pagefind-meta="date[datetime]">2026-12-04</time></span>
 </p>
 </header>
 <div class="report-body" data-pagefind-body>
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
 <section class="tex2jax_ignore mathjax_ignore" id="jupedsim-2-0-released">
-<h1>JuPedSim 2.0 released<a class="headerlink" href="#jupedsim-2-0-released" title="Link to this heading">#</a></h1>
+<h1>JuPedSim 2.0 Released<a class="headerlink" href="#jupedsim-2-0-released" title="Link to this heading">#</a></h1>
 <p>JuPedSim 2.0 is available on PyPI [release date?]. It is not backward
 compatible with 1.x, i.e. scripts written for 1.4 have to be adapted. In this
 note, we list the main changes and where to read more.</p>
 <section id="what-changed">
-<h2>What changed<a class="headerlink" href="#what-changed" title="Link to this heading">#</a></h2>
+<h2>What Changed<a class="headerlink" href="#what-changed" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Routes replace journeys.</strong> A route connects targets (waypoints and exits)
 by transitions: fixed, round-robin or least-targeted. An agent without a
@@ -100,16 +100,18 @@ removed.</p></li>
 <li><p><strong>Floor fields.</strong> Agents reach their targets along floor fields, which are
 computed in a new Rust component. Speed fields set from Python change the
 routing, e.g. around congestion. See
-<a class="reference internal" href="../articles/floor-fields.html"><span class="std std-doc">Floor fields in JuPedSim 2.0</span></a>.</p></li>
+<a class="reference internal" href="../articles/floor-fields.html"><span class="std std-doc">Floor Fields in JuPedSim 2.0</span></a>.</p></li>
 <li><p><strong>Several floors.</strong> A geometry can consist of several floors connected by
 stairs.</p></li>
-<li><p><strong>HDF5 output.</strong> Trajectories are written to HDF5 and read back with
-<code class="docutils literal notranslate"><span class="pre">Hdf5TrajectoryLoader</span></code>. The SQLite output was removed.</p></li>
+<li><p><strong>New output format.</strong> <code class="docutils literal notranslate"><span class="pre">SqliteTrajectoryWriter</span></code> writes a new, compressed
+layout, which also holds the geometry of all floors and, if requested, the
+travel times. <code class="docutils literal notranslate"><span class="pre">SqliteTrajectoryLoader</span></code> reads it back. Files written by 1.x
+cannot be read, and the HDF5 output was removed.</p></li>
 <li><p><strong>Models.</strong> The collision-free speed models were renamed, and the defaults
 of <code class="docutils literal notranslate"><span class="pre">CollisionFreeSpeedModel</span></code> were recalibrated against experiments, see
 <a class="reference internal" href="../articles/collision-free-speed-model-defaults.html"><span class="std std-doc">where the defaults come from</span></a>.
 The <code class="docutils literal notranslate"><span class="pre">WarpDriverModel</span></code> is new.</p></li>
-<li><p><strong>Python.</strong> JuPedSim 2.0 supports Python 3.12 to 3.14.</p></li>
+<li><p><strong>Python.</strong> JuPedSim 2.0 supports Python 3.12 to 3.15.</p></li>
 <li><p><strong>Documentation.</strong> A cookbook with one complete script per task, and a
 section that explains behaviour users observe in their own simulations.</p></li>
 </ul>
@@ -122,10 +124,10 @@ section that explains behaviour users observe in their own simulations.</p></li>
 <p>The verification results of this release are in the <a href="/pull-requests/1815/vv/stable/">V+V report</a>.</p>
 </section>
 <section id="why-a-library">
-<h2>Why a library<a class="headerlink" href="#why-a-library" title="Link to this heading">#</a></h2>
+<h2>Why a Library<a class="headerlink" href="#why-a-library" title="Link to this heading">#</a></h2>
 <p>JuPedSim 2.0 is a library that you drive from Python, not an interface with a
 fixed set of functions.
-In <a class="reference internal" href="../articles/simulation-as-a-program.html"><span class="std std-doc">Simulation as a program, not as a set of buttons</span></a>,
+In <a class="reference internal" href="../articles/simulation-as-a-program.html"><span class="std std-doc">Simulation as a Program, Not as a Set of Buttons</span></a>,
 we explain why, what coding agents change, and why the expert still has to read
 the code.</p>
 </section>
@@ -133,17 +135,17 @@ the code.</p>
 
 </div>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="index.html" rel="prev"><small>Previous</small>Dev Notes</a><a class="book-pagenav-next" href="2026-10-09-coding-style.html" rel="next"><small>Next</small>Coding style</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="index.html" rel="prev"><small>Previous</small>Dev Notes</a><a class="book-pagenav-next" href="2026-10-09-coding-style.html" rel="next"><small>Next</small>Coding Style</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
 <p class="book-toc-title">On this page</p>
 <nav id="TableOfContents">
 <ul>
-<li><a class="reference internal" href="#">JuPedSim 2.0 released</a><ul>
-<li><a class="reference internal" href="#what-changed">What changed</a></li>
+<li><a class="reference internal" href="#">JuPedSim 2.0 Released</a><ul>
+<li><a class="reference internal" href="#what-changed">What Changed</a></li>
 <li><a class="reference internal" href="#upgrading">Upgrading</a></li>
-<li><a class="reference internal" href="#why-a-library">Why a library</a></li>
+<li><a class="reference internal" href="#why-a-library">Why a Library</a></li>
 </ul>
 </li>
 </ul>

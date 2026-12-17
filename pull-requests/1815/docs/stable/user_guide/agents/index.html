@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../../_static/jupedsim-favicon.svg" type="image/svg+xml">
-    <title>Agents &#8212; JuPedSim  documentation</title>
+    <title>Agents and Models &#8212; JuPedSim Documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -27,8 +27,8 @@
     <link rel="canonical" href="https://www.jupedsim.org/docs/stable/user_guide/agents/index.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Adding agents" href="adding_agents.html" />
-    <link rel="prev" title="Floor plans from files" href="../geometry/from_files.html" />
+    <link rel="next" title="Adding Agents" href="adding_agents.html" />
+    <link rel="prev" title="Floor Plans from Files" href="../geometry/from_files.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
   </head><body>
@@ -76,28 +76,28 @@
 <select id="book-version-switcher" class="book-version-switcher" aria-label="Documentation version" data-json="/pull-requests/1815/docs/versions.json" data-match="v2.0.0" data-page="user_guide/agents/index.html" hidden></select>
 <nav class="book-tree" aria-label="Documentation">
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting started</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User guide</a><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">User Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../simulation.html">Simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/index.html">Geometry</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../geometry/regions.html">Regions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../geometry/connecting_regions.html">Connecting regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/connecting_regions.html">Connecting Regions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../geometry/locations.html">Locations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../geometry/from_files.html">Floor plans from files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../geometry/from_files.html">Floor Plans from Files</a></li>
 </ul>
 </li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Agents</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="adding_agents.html">Adding agents</a></li>
-<li class="toctree-l3"><a class="reference internal" href="changing_agents.html">Changing and removing agents</a></li>
-<li class="toctree-l3"><a class="reference internal" href="models.html">Pedestrian models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="python_models.html">Python models</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Agents and Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="adding_agents.html">Adding Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="changing_agents.html">Changing and Removing Agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="models.html">Pedestrian Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python_models.html">Write Your Own Models</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../routing/index.html">Routing</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../routing/targets_and_routes.html">Targets and transitions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../routing/route_branching.html">Strategies for route branching</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../routing/change_navigation.html">Change an agent’s navigation during the simulation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../routing/advanced_navigation.html">Advanced navigation control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../routing/targets_and_routes.html">Targets and Transitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../routing/route_branching.html">Strategies for Route Branching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../routing/change_navigation.html">Change an Agent’s Navigation during the Simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../routing/advanced_navigation.html">Advanced Navigation Control</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../output.html">Output</a></li>
@@ -105,10 +105,10 @@
 <li class="toctree-l3"><a class="reference internal" href="../../debugging/profiling_and_timing.html">Profiling and Timing</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common problems</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor fields</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time step</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../understanding/index.html">Common Problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/floor_field_pitfalls.html">Floor Fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/time_step.html">Time Step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../understanding/model_parameters.html">Model Parameters</a></li>
 </ul>
 </li>
 </ul>
@@ -118,7 +118,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/geometry.html">Geometry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/agents.html">Agents</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/routing.html">Routing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../cookbook/models.html">Movement models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cookbook/models.html">Movement Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../cookbook/output.html">Output</a></li>
 </ul>
 </li>
@@ -126,15 +126,15 @@
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/model-comparison.html">Comparative Analysis of Pedestrian Dynamics Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/corner.html">Movement around Corners</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/double-bottleneck.html">Movement through Bottlenecks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/journey.html">How to work with Routes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane formation in bi-directional flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/route.html">How to Work with Routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lane-formation.html">Lane Formation in Bi-Directional Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/motivation.html">Modelling Motivation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice can Impact Evacuation Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/routing.html">How Route Choice Can Impact Evacuation Times</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/direct_steering.html">Leader–Follower Dynamics with Direct Steering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../notebooks/single-file.html">Simulating Single-File Movement</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API reference</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/jupedsim/index.html">API Reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../api/jupedsim/validation_verification/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">jupedsim.validation_verification</span></code></a></li>
 </ul>
 </li>
@@ -147,15 +147,15 @@
 </nav>
 </aside>
 <div class="book-page">
-<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Agents">
+<article class="report" data-pagefind-filter="section:Docs" data-pagefind-meta="title:Agents and Models">
 <header class="report-header">
 <p class="report-kicker">Docs</p>
-<h1 class="report-title">Agents</h1>
+<h1 class="report-title">Agents and Models</h1>
 </header>
 <div class="report-body" data-pagefind-body>
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
-<section class="tex2jax_ignore mathjax_ignore" id="agents">
-<h1>Agents<a class="headerlink" href="#agents" title="Link to this heading">#</a></h1>
+<section class="tex2jax_ignore mathjax_ignore" id="agents-and-models">
+<h1>Agents and Models<a class="headerlink" href="#agents-and-models" title="Link to this heading">#</a></h1>
 <p>An <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Agent" title="jupedsim.Agent"><code class="xref py py-class docutils literal notranslate"><span class="pre">Agent</span></code></a> represents one pedestrian in a
 <a class="reference internal" href="../../api/jupedsim/index.html#jupedsim.Simulation" title="jupedsim.Simulation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Simulation</span></code></a>. Each agent starts at a location, heads toward a
 target, and has its own movement parameters.
@@ -164,7 +164,7 @@ neighbors and walls. All agents in a simulation use the same model. Each agent
 has its own <strong>model state</strong>, which holds settings such as its desired speed and
 radius.</p>
 <section id="pages-in-this-section">
-<h2>Pages in this section<a class="headerlink" href="#pages-in-this-section" title="Link to this heading">#</a></h2>
+<h2>Pages in This Section<a class="headerlink" href="#pages-in-this-section" title="Link to this heading">#</a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Page</p></th>
@@ -173,19 +173,19 @@ radius.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="adding_agents.html"><span class="doc">Adding agents</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="adding_agents.html"><span class="doc">Adding Agents</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">add_agent</span></code>, model state, start positions in areas and on several floors, desired speed profiles</p></td>
 <td><p>you place agents</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="changing_agents.html"><span class="doc">Changing and removing agents</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="changing_agents.html"><span class="doc">Changing and Removing Agents</span></a></p></td>
 <td><p>Agent handles, changing the model state, removing agents</p></td>
 <td><p>you change agents while the simulation runs</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="models.html"><span class="doc">Pedestrian models</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="models.html"><span class="doc">Pedestrian Models</span></a></p></td>
 <td><p>Model and model state, the built-in models, choosing a model</p></td>
 <td><p>you choose a model or set its parameters</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="python_models.html"><span class="doc">Python models</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="python_models.html"><span class="doc">Write Your Own Models</span></a></p></td>
 <td><p>Developing a model step by step, random numbers with a seed, rules, community models</p></td>
 <td><p>you want to write a model of your own or learn about the community models</p></td>
 </tr>
@@ -200,15 +200,15 @@ radius.</p>
 </div>
 <footer class="report-footer">Last updated 2026-12-17</footer>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../geometry/from_files.html" rel="prev"><small>Previous</small>Floor plans from files</a><a class="book-pagenav-next" href="adding_agents.html" rel="next"><small>Next</small>Adding agents</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="../geometry/from_files.html" rel="prev"><small>Previous</small>Floor Plans from Files</a><a class="book-pagenav-next" href="adding_agents.html" rel="next"><small>Next</small>Adding Agents</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
 <p class="book-toc-title">On this page</p>
 <nav id="TableOfContents">
 <ul>
-<li><a class="reference internal" href="#">Agents</a><ul>
-<li><a class="reference internal" href="#pages-in-this-section">Pages in this section</a></li>
+<li><a class="reference internal" href="#">Agents and Models</a><ul>
+<li><a class="reference internal" href="#pages-in-this-section">Pages in This Section</a></li>
 </ul>
 </li>
 </ul>
