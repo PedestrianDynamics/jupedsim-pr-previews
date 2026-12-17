@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../_static/jupedsim-favicon.svg" type="image/svg+xml">
-    <title>A multi-storey building in JuPedSim 2.0 &#8212; JuPedSim  documentation</title>
+    <title>A Multi-Storey Building in JuPedSim 2.0 &#8212; JuPedSim Documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -26,8 +26,8 @@
     <link rel="canonical" href="https://www.jupedsim.org/articles/multi-storey-building.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Floor fields in JuPedSim 2.0" href="floor-fields.html" />
-    <link rel="prev" title="How the CollisionFreeSpeedModel defaults were calibrated" href="collision-free-speed-model-defaults.html" />
+    <link rel="next" title="Floor Fields in JuPedSim 2.0" href="floor-fields.html" />
+    <link rel="prev" title="How the CollisionFreeSpeedModel Defaults Were Calibrated" href="collision-free-speed-model-defaults.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
 <link rel="alternate" type="application/rss+xml" href="/pull-requests/1814/notes/feed.xml" title="JuPedSim">
@@ -75,10 +75,10 @@
 </nav>
 </aside>
 <div class="book-page">
-<article class="report" data-pagefind-filter="section:Article" data-pagefind-meta="title:A multi-storey building in JuPedSim 2.0">
+<article class="report" data-pagefind-filter="section:Article" data-pagefind-meta="title:A Multi-Storey Building in JuPedSim 2.0">
 <header class="report-header">
 <p class="report-kicker">Article</p>
-<h1 class="report-title">A multi-storey building in JuPedSim 2.0</h1>
+<h1 class="report-title">A Multi-Storey Building in JuPedSim 2.0</h1>
 <p class="report-subtitle">How a seven-level office building with a double stair core is built from regions and stair connectors in JuPedSim 2.0, and how 300 occupants walk down it.</p>
 <p class="report-meta"><span class="meta-item">JuPedSim team</span><span class="meta-item"><time datetime="2026-12-05" data-pagefind-meta="date[datetime]">2026-12-05</time></span><span class="meta-item">992 words</span><span class="meta-item">5 min read</span>
 </p>
@@ -86,7 +86,7 @@
 <div class="report-body" data-pagefind-body>
 <!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
 <section class="tex2jax_ignore mathjax_ignore" id="a-multi-storey-building-in-jupedsim-2-0">
-<h1>A multi-storey building in JuPedSim 2.0<a class="headerlink" href="#a-multi-storey-building-in-jupedsim-2-0" title="Link to this heading">#</a></h1>
+<h1>A Multi-Storey Building in JuPedSim 2.0<a class="headerlink" href="#a-multi-storey-building-in-jupedsim-2-0" title="Link to this heading">#</a></h1>
 <p>In JuPedSim 1.x, the walkable area was one polygon in the plane. JuPedSim 2.0
 builds it from flat regions at given heights, joined by inclined connectors
 such as stairs and ramps. Floors and stairs form one connected surface, so
@@ -102,7 +102,7 @@ core and simulate 300 occupants leaving it.</p>
 </div>
 <p style="font-size:0.85rem;">300 occupants, 50 on each of the ground floor and floors 1 to 5, leave the building through its double stair core, at 4× speed. <a href="https://youtu.be/NjOlJdATyOU">Watch on YouTube</a>.</p>
 <section id="the-building-courtesy-of-thunderhead-engineering">
-<h2>The building, courtesy of Thunderhead Engineering<a class="headerlink" href="#the-building-courtesy-of-thunderhead-engineering" title="Link to this heading">#</a></h2>
+<h2>The Building, Courtesy of Thunderhead Engineering<a class="headerlink" href="#the-building-courtesy-of-thunderhead-engineering" title="Link to this heading">#</a></h2>
 <p>The building is inspired by and simplified from the
 <a class="reference external" href="https://www.thunderheadeng.com/docs/2026-2/pathfinder/examples/fundamentals/">Pathfinder fundamentals example</a>.
 We thank Bryan Klein (Thunderhead Engineering and Apex Erudition), who
@@ -116,7 +116,7 @@ From there, two more flights continue to the floor below. Each of the 24
 flights is 1.07 m wide and rises 1.52 m over 2.27 m, i.e. about 34°.</p>
 </section>
 <section id="regions-and-connectors">
-<h2>Regions and connectors<a class="headerlink" href="#regions-and-connectors" title="Link to this heading">#</a></h2>
+<h2>Regions and Connectors<a class="headerlink" href="#regions-and-connectors" title="Link to this heading">#</a></h2>
 <p>In this section, we show how the geometry is built with
 <code class="docutils literal notranslate"><span class="pre">jps.GeometryBuilder</span></code>. Each level and each mid landing is a flat region: a
 polygon with holes at a given height. This gives 13 regions. Each flight is a
@@ -169,7 +169,7 @@ Each stair flight became a connector. The converter needs <code class="docutils 
 is not part of JuPedSim.</p>
 </section>
 <section id="walking-down">
-<h2>Walking down<a class="headerlink" href="#walking-down" title="Link to this heading">#</a></h2>
+<h2>Walking Down<a class="headerlink" href="#walking-down" title="Link to this heading">#</a></h2>
 <p>All agents have the same target: an exit on the ground region, a strip of
 12 m × 1 m south of the core. One route leads from the agent’s location to
 this exit:</p>
@@ -203,7 +203,7 @@ agent moves onto or off a flight:</p>
 of 0.01 s.</p>
 </section>
 <section id="one-evacuation">
-<h2>One evacuation<a class="headerlink" href="#one-evacuation" title="Link to this heading">#</a></h2>
+<h2>One Evacuation<a class="headerlink" href="#one-evacuation" title="Link to this heading">#</a></h2>
 <p>The figure below shows the trajectories of all 300 occupants. The occupants
 of each floor walk to the nearer of the two flights. On every floor below the
 fifth, they join the stream coming down from the floors above.</p>
@@ -232,7 +232,7 @@ short steps between two floors are the mid landings.</span><a class="headerlink"
 </figure>
 </section>
 <section id="further-reading">
-<h2>Further reading<a class="headerlink" href="#further-reading" title="Link to this heading">#</a></h2>
+<h2>Further Reading<a class="headerlink" href="#further-reading" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">building.py</span></code> builds the geometry, <code class="docutils literal notranslate"><span class="pre">make_figures.py</span></code> runs the evacuation
 and draws the figures. Both are next to the source of this article.</p></li>
@@ -249,19 +249,19 @@ Engineering and Apex Erudition) provided the model file.</p></li>
 
 </div>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="collision-free-speed-model-defaults.html" rel="prev"><small>Previous</small>How the CollisionFreeSpeedModel defaults were calibrated</a><a class="book-pagenav-next" href="floor-fields.html" rel="next"><small>Next</small>Floor fields in JuPedSim 2.0</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="collision-free-speed-model-defaults.html" rel="prev"><small>Previous</small>How the CollisionFreeSpeedModel Defaults Were Calibrated</a><a class="book-pagenav-next" href="floor-fields.html" rel="next"><small>Next</small>Floor Fields in JuPedSim 2.0</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
 <p class="book-toc-title">On this page</p>
 <nav id="TableOfContents">
 <ul>
-<li><a class="reference internal" href="#">A multi-storey building in JuPedSim 2.0</a><ul>
-<li><a class="reference internal" href="#the-building-courtesy-of-thunderhead-engineering">The building, courtesy of Thunderhead Engineering</a></li>
-<li><a class="reference internal" href="#regions-and-connectors">Regions and connectors</a></li>
-<li><a class="reference internal" href="#walking-down">Walking down</a></li>
-<li><a class="reference internal" href="#one-evacuation">One evacuation</a></li>
-<li><a class="reference internal" href="#further-reading">Further reading</a></li>
+<li><a class="reference internal" href="#">A Multi-Storey Building in JuPedSim 2.0</a><ul>
+<li><a class="reference internal" href="#the-building-courtesy-of-thunderhead-engineering">The Building, Courtesy of Thunderhead Engineering</a></li>
+<li><a class="reference internal" href="#regions-and-connectors">Regions and Connectors</a></li>
+<li><a class="reference internal" href="#walking-down">Walking Down</a></li>
+<li><a class="reference internal" href="#one-evacuation">One Evacuation</a></li>
+<li><a class="reference internal" href="#further-reading">Further Reading</a></li>
 </ul>
 </li>
 </ul>

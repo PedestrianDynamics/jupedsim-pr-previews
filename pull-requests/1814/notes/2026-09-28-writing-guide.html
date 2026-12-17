@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../_static/jupedsim-favicon.svg" type="image/svg+xml">
-    <title>Writing for jupedsim.org &#8212; JuPedSim  documentation</title>
+    <title>Writing for jupedsim.org &#8212; JuPedSim Documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -26,7 +26,7 @@
     <link rel="canonical" href="https://www.jupedsim.org/notes/2026-09-28-writing-guide.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="prev" title="Coding style" href="2026-10-09-coding-style.html" />
+    <link rel="prev" title="Coding Style" href="2026-10-09-coding-style.html" />
  
 <script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light');r.dataset.themeMode=(s==='light'||s==='dark')?s:'auto';})();</script>
 <link rel="alternate" type="application/rss+xml" href="/pull-requests/1814/notes/feed.xml" title="JuPedSim">
@@ -92,7 +92,7 @@ live in <code class="docutils literal notranslate"><span class="pre">jupedsim.or
 Jupyter notebooks for articles). This page is itself a dev note and shows every
 piece of markup the website supports, so you can compare source and rendering.</p>
 <section id="articles-and-dev-notes">
-<h2>Articles and dev notes<a class="headerlink" href="#articles-and-dev-notes" title="Link to this heading">#</a></h2>
+<h2>Articles and Dev Notes<a class="headerlink" href="#articles-and-dev-notes" title="Link to this heading">#</a></h2>
 <p><strong>Articles</strong> are for everyone who uses JuPedSim: longer, curated pieces and
 release announcements. Add the file to <code class="docutils literal notranslate"><span class="pre">jupedsim.org/www/articles/</span></code> and
 list it in the hidden toctree of <code class="docutils literal notranslate"><span class="pre">jupedsim.org/www/articles/index.md</span></code>; the order there is the
@@ -104,7 +104,7 @@ newest first, and the note appears in the RSS feed at <code class="docutils lite
 the landing page.</p>
 </section>
 <section id="cookbook-recipes">
-<h2>Cookbook recipes<a class="headerlink" href="#cookbook-recipes" title="Link to this heading">#</a></h2>
+<h2>Cookbook Recipes<a class="headerlink" href="#cookbook-recipes" title="Link to this heading">#</a></h2>
 <p>The cookbook in the documentation (<code class="docutils literal notranslate"><span class="pre">jupedsim.org/docs/cookbook/</span></code>) answers
 questions of the form <em>How do I …?</em>. Each recipe solves one task with a
 complete script. Keep the runnable recipe beside its documentation: the script
@@ -126,8 +126,8 @@ that can differ in the last digit between platforms.</p></li>
 </ul>
 </section>
 <section id="pages-that-explain-simulation-behaviour">
-<h2>Pages that explain simulation behaviour<a class="headerlink" href="#pages-that-explain-simulation-behaviour" title="Link to this heading">#</a></h2>
-<p>The user guide section <em>Common problems</em> in the
+<h2>Pages That Explain Simulation Behaviour<a class="headerlink" href="#pages-that-explain-simulation-behaviour" title="Link to this heading">#</a></h2>
+<p>The user guide section <em>Common Problems</em> in the
 documentation (<code class="docutils literal notranslate"><span class="pre">jupedsim.org/docs/understanding/</span></code>) collects pages that start
 from behaviour users see in their own runs. A user brings their own simulation
 and wants to interpret it. A study, in contrast, follows an investigation we
@@ -149,12 +149,12 @@ each result of that check tells them.</p></li>
 <p>Keep figures, clips and parameter sweeps where they help with the check.
 A remedy without the mechanism (“try a smaller <code class="docutils literal notranslate"><span class="pre">dt</span></code>”) can hide the cause and
 leave the reader with a simulation they still misunderstand. Add each new
-symptom as a row to the table <em>What did you observe?</em> on the landing page
+symptom as a row to the table <em>What Did You Observe?</em> on the landing page
 <code class="docutils literal notranslate"><span class="pre">understanding/index.rst</span></code>, and put the script that reproduces the figures and
 numbers next to the page.</p>
 </section>
 <section id="front-matter">
-<h2>Front matter<a class="headerlink" href="#front-matter" title="Link to this heading">#</a></h2>
+<h2>Front Matter<a class="headerlink" href="#front-matter" title="Link to this heading">#</a></h2>
 <p>Every Markdown article and note starts with YAML front matter. All three keys are
 required and are plain strings:</p>
 <div class="highlight-yaml notranslate" data-lang="yaml"><div class="highlight"><pre><span></span><span class="nn">---</span>
@@ -168,7 +168,7 @@ required and are plain strings:</p>
 heading per page. A missing or invalid <code class="docutils literal notranslate"><span class="pre">date</span></code> fails the build.</p>
 </section>
 <section id="notebook-articles">
-<h2>Notebook articles<a class="headerlink" href="#notebook-articles" title="Link to this heading">#</a></h2>
+<h2>Notebook Articles<a class="headerlink" href="#notebook-articles" title="Link to this heading">#</a></h2>
 <p>An article can also be a Jupyter notebook (<code class="docutils literal notranslate"><span class="pre">.ipynb</span></code>). Its front matter goes
 into the notebook metadata instead of a Markdown cell, as top-level keys:</p>
 <div class="highlight-json notranslate" data-lang="json"><div class="highlight"><pre><span></span><span class="p">{</span>
@@ -194,7 +194,7 @@ instead.</p>
 <p>Use <code class="docutils literal notranslate"><span class="pre">##</span></code> for sections and <code class="docutils literal notranslate"><span class="pre">###</span></code> for subsections; they appear in the
 “On this page” table of contents.</p>
 <section id="a-subsection">
-<h3>A subsection<a class="headerlink" href="#a-subsection" title="Link to this heading">#</a></h3>
+<h3>A Subsection<a class="headerlink" href="#a-subsection" title="Link to this heading">#</a></h3>
 <p>Deeper levels work too, but rarely help the reader.</p>
 </section>
 </section>
@@ -525,7 +525,7 @@ the style without loading it.</p>
 
 </div>
 </article>
-<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="2026-10-09-coding-style.html" rel="prev"><small>Previous</small>Coding style</a>
+<nav class="book-pagenav" aria-label="Previous and next page"><a class="book-pagenav-prev" href="2026-10-09-coding-style.html" rel="prev"><small>Previous</small>Coding Style</a>
 </nav>
 </div>
 <aside class="book-toc" id="book-toc">
@@ -533,13 +533,13 @@ the style without loading it.</p>
 <nav id="TableOfContents">
 <ul>
 <li><a class="reference internal" href="#">Writing for jupedsim.org</a><ul>
-<li><a class="reference internal" href="#articles-and-dev-notes">Articles and dev notes</a></li>
-<li><a class="reference internal" href="#cookbook-recipes">Cookbook recipes</a></li>
-<li><a class="reference internal" href="#pages-that-explain-simulation-behaviour">Pages that explain simulation behaviour</a></li>
-<li><a class="reference internal" href="#front-matter">Front matter</a></li>
-<li><a class="reference internal" href="#notebook-articles">Notebook articles</a></li>
+<li><a class="reference internal" href="#articles-and-dev-notes">Articles and Dev Notes</a></li>
+<li><a class="reference internal" href="#cookbook-recipes">Cookbook Recipes</a></li>
+<li><a class="reference internal" href="#pages-that-explain-simulation-behaviour">Pages That Explain Simulation Behaviour</a></li>
+<li><a class="reference internal" href="#front-matter">Front Matter</a></li>
+<li><a class="reference internal" href="#notebook-articles">Notebook Articles</a></li>
 <li><a class="reference internal" href="#headings">Headings</a><ul>
-<li><a class="reference internal" href="#a-subsection">A subsection</a></li>
+<li><a class="reference internal" href="#a-subsection">A Subsection</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#text">Text</a></li>
